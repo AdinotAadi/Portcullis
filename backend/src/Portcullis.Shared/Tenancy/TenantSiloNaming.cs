@@ -7,7 +7,7 @@ public static class TenantSiloNaming
     /// </summary>
     public static string BuildDatabaseName(PortcullisService service, Guid tenantId)
     {
-        var prefix = service switch
+        var serviceSuffix = service switch
         {
             PortcullisService.Identity => "portcullis_identity",
             PortcullisService.Policy => "portcullis_policy",
@@ -17,6 +17,6 @@ public static class TenantSiloNaming
             _ => throw new ArgumentOutOfRangeException(nameof(service), service, "Unsupported service.")
         };
 
-        return $"{prefix}_{tenantId:N}";
+        return $"{tenantId:N}_{serviceSuffix}";
     }
 }
