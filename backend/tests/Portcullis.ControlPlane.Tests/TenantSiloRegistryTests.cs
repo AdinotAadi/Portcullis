@@ -41,7 +41,7 @@ public sealed class TenantSiloRegistryTests
     {
         var tenantId = Guid.Parse("11111111-2222-3333-4444-555555555555");
         var dbName = TenantSiloNaming.BuildDatabaseName(PortcullisService.Identity, tenantId);
-        Assert.Equal("portcullis_identity_11111111222233334444555555555555", dbName);
+        Assert.Equal("11111111222233334444555555555555_portcullis_identity", dbName);
     }
 
     [Fact]
