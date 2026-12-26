@@ -1,6 +1,7 @@
 <Solution>
   <Folder Name="/src/">
     <Project Path="src/Portcullis.ControlPlane/Portcullis.ControlPlane.csproj" />
+    <Project Path="src/Portcullis.Migrator/Portcullis.Migrator.csproj" />
     <Project Path="src/Portcullis.Shared/Portcullis.Shared.csproj" />
   </Folder>
   <Folder Name="/tests/">
