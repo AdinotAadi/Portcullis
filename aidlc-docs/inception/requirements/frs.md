@@ -156,8 +156,8 @@ Text alternative: User requests JIT access, receives approval, is provisioned ta
 | FR-11 | The system shall store privileged credentials using envelope encryption (NIST SP 800-57) in VaultService. | Must | PM-2 |
 | FR-12 | The system shall support automated and on-demand password/key rotation for vaulted target accounts. | Should | Scope |
 | FR-13 | When a user requests privileged access, the system shall enforce a Just-in-Time (JIT) approval workflow with time-bound leases. | Must | OD-6, UF-3 |
-| FR-14 | The system shall proxy all privileged SSH sessions through PamProxyService and record session I/O for audit playback. | Must | OD-6, UF-3 |
-| FR-15 | When Database JIT is approved, the system shall provision ephemeral dynamic DB credentials via VaultService and proxy DB sessions with query recording. | Must | OD-6, OD-7 |
+| FR-14 | The system shall route all privileged SSH traffic through Envoy (L4 TCP / L7 WebSocket) to PamProxyService and record session I/O for audit playback. | Must | OD-6, UF-3 |
+| FR-15 | When Database JIT is approved, the system shall provision ephemeral dynamic DB credentials via VaultService and route DB sessions through Envoy (L4 TCP) to PamProxyService with query recording. | Must | OD-6, OD-7 |
 | FR-16 | When Cloud Provider JIT is approved, the system shall broker short-lived OIDC/SAML STS role assumptions and Vault-managed temporary IAM keys, revoking them at lease expiry. | Must | OD-6, OD-8 |
 | FR-17 | When Web App or Custom API JIT is approved, the system shall grant ephemeral RBAC/OIDC role/scope elevation via PolicyService and enforce reverse-proxied sessions at Envoy. | Must | OD-6, OD-9 |
 | FR-18 | Where emergency access is required, the system shall provide a break-glass workflow that logs all actions and alerts Tenant Admins. | Should | Scope |

@@ -19,9 +19,9 @@ All external traffic enters through **Envoy** as the single API gateway, routing
 
 ```mermaid
 flowchart TB
-  User["User / Admin Browser"] --> Envoy["Envoy API Gateway"]
+  User["User / Admin Browser"] --> Envoy["Envoy API & TCP Gateway"]
   Client["OIDC / API / SCIM Clients"] --> Envoy
-  SSH["Privileged SSH Client"] --> PamProxy
+  SSH["Privileged SSH / DB Clients"] -->|L4 TCP Proxy| Envoy
 
   Envoy --> React["Unified React SPA (9-Dot App Switcher)"]
   Envoy --> Identity["IdentityService (.NET 10)"]
@@ -52,7 +52,7 @@ flowchart TB
 
 ### Infrastructure and Frontends
 
-- **API Gateway**: Envoy (TLS termination, routing, gateway-level API versioning/path rewriting so internal `.NET 10` services stay unversioned, rate-limiting integration, request headers)
+- **API & TCP Gateway**: Envoy (single ingress for all traffic: L7 HTTP/WebSocket routing, gateway-level API versioning/path rewriting so internal `.NET 10` services stay unversioned, L4 TCP proxy for SSH/DB clients, TLS termination, and rate-limiting)
 - **Database**: MySQL (silo-based tenant isolation with per-tenant databases/schemas per service, a control-plane Tenant Registry, and EF Core migrations run across tenant silos via a dedicated pre-deploy migrator using Expand-and-Contract)
 - **Cache & Sessions**: Redis (opaque HTTP-only UI session store, login/API rate-limit counters)
 - **Frontends**: Single unified React + TypeScript SPA hosted behind Envoy, featuring a permission-driven **9-dot App Switcher** (`My Access`, `JIT Access & Sessions`, `Approvals`, `Credential Vault`, `Identity & Policies`, `Audit & Recordings`) with `React.lazy` route-based code splitting
