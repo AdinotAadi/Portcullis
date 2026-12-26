@@ -22,6 +22,7 @@
   <ItemGroup>
     <ProjectReference Include="..\..\src\Portcullis.ControlPlane\Portcullis.ControlPlane.csproj" />
     <ProjectReference Include="..\..\src\Portcullis.Shared\Portcullis.Shared.csproj" />
+    <ProjectReference Include="..\..\src\Portcullis.Migrator\Portcullis.Migrator.csproj" />
   </ItemGroup>
 
 </Project>
