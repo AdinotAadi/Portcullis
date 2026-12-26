@@ -2,7 +2,7 @@
 
 Status: draft
 Requirement prefixes: FR, NFR
-Source: IAM and PAM reference guide.md, frs-questions.md, and frs-questions-jit.md
+Source: IAM and PAM reference guide.md, frs-questions.md, frs-questions-jit.md, and frs-questions-nhi.md
 Form: full
 
 ## Problem
@@ -33,6 +33,7 @@ Strongest objection: Implementing both full IAM and multi-target JIT PAM in one 
 | AS-6 | DECISION | Each microservice owns its own MySQL schema and EF Core migrations, executed via a dedicated pre-deploy migrator using Expand-and-Contract for zero-downtime changes. | Owner architectural decision |
 | AS-7 | DECISION | Tenant data uses silo-based separation: each tenant has isolated per-service MySQL databases/schemas registered in a control-plane Tenant Registry, plus namespaced Redis keys and per-tenant Vault KEKs. | Owner architectural decision |
 | AS-8 | DECISION | Frontend is a single unified React + TypeScript SPA behind Envoy with a permission-driven 9-dot App Switcher and React.lazy feature modules. | Owner architectural decision |
+| AS-9 | DECISION | Engineering follows TDD (unit, integration, and E2E tests for all scenarios) plus SonarQube, VAPT scans, attack-path review, and red-team break-test events. | Owner architectural decision |
 
 | ID | Failure story | Early warning | Mitigation |
 |---|---|---|---|
@@ -51,7 +52,7 @@ Strongest objection: Implementing both full IAM and multi-target JIT PAM in one 
 Recommended: OPT-C because it directly satisfies the monorepo microservice constraint (AS-1), isolates high-risk components (Vault, Proxies) from general auth, and supports all 6 phases and 5 JIT targets cleanly.
 
 ## Scope
-- In: Multi-tenant IAM (users, password, TOTP, WebAuthn/Passkeys, Redis sessions, JWTs, OIDC/OAuth 2.0, RBAC/ABAC, SCIM 2.0, JML, access reviews), PAM (credential vault, password rotation, break-glass, JIT access with approvals for SSH, Databases via dynamic creds + protocol proxy, Cloud Providers via OIDC/SAML STS + temporary IAM keys, and Web Apps/Custom APIs via ephemeral RBAC/OIDC elevation + Envoy reverse proxy), tamper-evident audit log (MySQL hash chain + WORM sink), Envoy gateway, and a unified React SPA with a permission-driven 9-dot App Switcher.
+- In: Multi-tenant IAM (users, password, TOTP, WebAuthn/Passkeys, Redis sessions, JWTs, OIDC/OAuth 2.0, RBAC/ABAC, SCIM 2.0, JML, access reviews), Non-Human Identities (service accounts, SPIFFE/mTLS workloads, AI Agents with RFC 8693 Token Exchange/OBO delegation and JIT human approval, OWASP NHI Top 10 ownership & secretless lifecycle), PAM (credential vault, password rotation, break-glass, JIT access with approvals for SSH, Databases via dynamic creds + protocol proxy, Cloud Providers via OIDC/SAML STS + temporary IAM keys, and Web Apps/Custom APIs via ephemeral RBAC/OIDC elevation + Envoy reverse proxy), tamper-evident audit log (MySQL hash chain + WORM sink), Envoy gateway, and a unified React SPA with a permission-driven 9-dot App Switcher.
 - Won't: Custom-written OAuth/OIDC cryptography, RDP/VNC desktop protocol proxies, or mobile native apps.
 
 ## Owner decisions
@@ -66,6 +67,10 @@ Recommended: OPT-C because it directly satisfies the monorepo microservice const
 | OD-7 | JIT Q2: Database Mechanism | Both Vault dynamic DB credentials and DB protocol proxy recording | frs-questions-jit.md Q2 = C | FR-15 |
 | OD-8 | JIT Q3: Cloud Mechanism | Both OIDC/SAML STS federation and Vault temporary IAM keys | frs-questions-jit.md Q3 = C | FR-16 |
 | OD-9 | JIT Q4: Web App & API Mechanism | Both ephemeral RBAC/OIDC elevation and Envoy reverse-proxy sessions | frs-questions-jit.md Q4 = C | FR-17 |
+| OD-10 | NHI Q1: NHI Types in Scope | Service Accounts, Workloads, and AI Agents as Must | frs-questions-nhi.md Q1 = B | FR-19, FR-20, FR-21 |
+| OD-11 | NHI Q2: Workload Auth Standards | Both OAuth 2.0 client_credentials and SPIFFE/mTLS SVIDs | frs-questions-nhi.md Q2 = C | FR-19 |
+| OD-12 | NHI Q3: AI Agent Delegation | RFC 8693 Token Exchange / OBO with least-privilege scopes and JIT human approval | frs-questions-nhi.md Q3 = B | FR-20 |
+| OD-13 | NHI Q4: NHI Governance | Mandatory human owner, max TTL/rotation, no static long-lived secrets | frs-questions-nhi.md Q4 = A | FR-21 |
 
 ## Users and permissions
 | Role | Can | Cannot |
@@ -74,6 +79,8 @@ Recommended: OPT-C because it directly satisfies the monorepo microservice const
 | Approver | Approve or deny JIT privileged access requests within assigned scope | Self-approve own JIT requests |
 | Standard User | Authenticate, manage own MFA/passkeys, request JIT access, launch approved SSH/DB/Cloud/Web sessions | View raw vault secrets directly or manage other users |
 | Break-Glass Admin | Activate emergency break-glass access with mandatory justification and dual-control alert | Bypass audit logging |
+| Workload / Service Account | Authenticate via SPIFFE SVID mTLS or OAuth 2.0 client_credentials within assigned scope | Persist without a human owner or exceed max TTL |
+| AI Agent | Act via RFC 8693 OBO delegated token and request JIT human approval for high-risk actions | Self-approve JIT requests or escalate beyond delegated user scope |
 
 ## User flows
 ### UF-1 Login and MFA Authentication
@@ -133,6 +140,26 @@ flowchart TD
 ```
 Text alternative: User requests JIT access, receives approval, is provisioned target-specific ephemeral access, and is automatically revoked at lease expiry.
 
+### UF-4 Non-Human Identity (Workload & AI Agent) Authentication and Delegation
+- Entry: Workload or AI Agent initiates an API/tool call through Envoy.
+- Main: 1. Workload authenticates via SPIFFE SVID mTLS or OAuth 2.0 `client_credentials` (or AI Agent exchanges a user token via RFC 8693 OBO). 2. PolicyService verifies NHI owner status, least-privilege scope, and tenant isolation. 3. For high-risk agent actions, PamProxyService pauses execution until a human Approver grants a JIT lease. 4. Action executes and AuditService logs both actor (`sub`) and delegator (`act`).
+- Alternative: Workload fetches short-lived dynamic DB/Cloud credentials from VaultService using its SPIFFE/OIDC identity.
+- Exception: Missing human owner, expired TTL, or unapproved high-risk agent call is denied with HTTP 403 and logged.
+
+```mermaid
+%% Title: NHI and AI Agent Delegation Flow
+flowchart TD
+  A[Workload or AI Agent calls Envoy] --> B{Valid SPIFFE or OAuth/OBO Token?}
+  B -- No --> C[Deny 401 and Log]
+  B -- Yes --> D{Active Owner and Policy Allow?}
+  D -- No --> E[Deny 403 and Log]
+  D -- Yes --> F{High-Risk Agent Action?}
+  F -- No --> G[Execute and Audit sub + act]
+  F -- Yes --> H[Require Human JIT Approval]
+  H --> G
+```
+Text alternative: Workload or AI Agent authenticates via SPIFFE or OAuth/OBO, passes owner and policy checks, obtains human JIT approval if high-risk, and is audited.
+
 ## Experience states
 | Step or screen | Empty | Loading | Offline | Error | Partial | Success |
 |---|---|---|---|---|---|---|
@@ -161,10 +188,15 @@ Text alternative: User requests JIT access, receives approval, is provisioned ta
 | FR-16 | When Cloud Provider JIT is approved, the system shall broker short-lived OIDC/SAML STS role assumptions and Vault-managed temporary IAM keys, revoking them at lease expiry. | Must | OD-6, OD-8 |
 | FR-17 | When Web App or Custom API JIT is approved, the system shall grant ephemeral RBAC/OIDC role/scope elevation via PolicyService and enforce reverse-proxied sessions at Envoy. | Must | OD-6, OD-9 |
 | FR-18 | Where emergency access is required, the system shall provide a break-glass workflow that logs all actions and alerts Tenant Admins. | Should | Scope |
+| FR-19 | The system shall authenticate workloads and service accounts via both OAuth 2.0 `client_credentials` (OpenIddict) and SPIFFE/SPIRE SVID mTLS at Envoy. | Must | OD-10, OD-11, UF-4 |
+| FR-20 | When an AI Agent acts on behalf of a user or autonomously, the system shall enforce OAuth 2.0 Token Exchange (RFC 8693) least-privilege scopes and require human JIT approval for high-risk actions. | Must | OD-10, OD-12, UF-4 |
+| FR-21 | The system shall require every non-human identity to have an assigned human owner, mandatory max TTL/rotation, and ephemeral credentials instead of static long-lived secrets. | Must | OD-10, OD-13 |
 | NFR-1 | The system shall complete password + MFA authentication within 300 ms at p95. | Should | SM-1 |
 | NFR-2 | The system shall evaluate policy decisions within 25 ms at p95. | Should | SM-2 |
 | NFR-3 | The system shall enforce OWASP ASVS 5.0 controls across all Envoy routes and .NET 10 services. | Must | PM-1 |
 | NFR-4 | The system shall encrypt all data in transit (TLS 1.3) and at rest (AES-256-GCM for vault secrets). | Must | PM-2 |
+| NFR-5 | The system shall pass TDD unit, integration, and end-to-end test suites covering 100% of acceptance criteria and edge cases before release. | Must | AS-9 |
+| NFR-6 | The system shall pass SonarQube static analysis, VAPT scans, attack-path review, and red-team break tests with 0 critical or high findings before release. | Must | AS-9 |
 
 ## Decision tables
 | Inputs | Result | Precedence |
@@ -215,6 +247,7 @@ Sensitive data: Password hashes, TOTP secrets, WebAuthn public keys, vaulted cre
 | ABU-2 | Brute-force TOTP/password guessing bypassing rate limits | FR-2, FR-3 | localhost (IdentityService) |
 | ABU-3 | Tampering with MySQL audit_log row | FR-5 | localhost (AuditService) |
 | ABU-4 | Self-approval of JIT privileged access request or using expired Cloud/DB/Web lease | FR-13, FR-15, FR-16, FR-17 | localhost (PamProxyService) |
+| ABU-5 | AI Agent confused-deputy privilege escalation or orphaned NHI without human owner | FR-19, FR-20, FR-21 | localhost (IdentityService) |
 
 ## Limits
 | Name | Value |
@@ -225,6 +258,7 @@ Sensitive data: Password hashes, TOTP secrets, WebAuthn public keys, vaulted cre
 | Refresh token TTL | 24 hours |
 | Max JIT privileged session duration | 4 hours |
 | Max SSH/DB recording chunk size | 10 MB per upload part |
+| Max NHI / AI Agent delegated token TTL | 15 minutes |
 
 ## Risks
 | ID | Risk | Likelihood | Impact | Mitigation |
@@ -234,7 +268,7 @@ Sensitive data: Password hashes, TOTP secrets, WebAuthn public keys, vaulted cre
 | R-3 | Orphaned ephemeral DB/Cloud credentials on network failure | Medium | High | Background lease reaper with idempotent revocation retries (FR-15, FR-16) |
 
 ## Open questions
-N/A: all owner questions in `frs-questions.md` and `frs-questions-jit.md` are answered and recorded in `Owner decisions`.
+N/A: all owner questions in `frs-questions.md`, `frs-questions-jit.md`, and `frs-questions-nhi.md` are answered and recorded in `Owner decisions`.
 
 ## Acceptance criteria
 | ID | Criterion | Traces to |
@@ -246,6 +280,8 @@ N/A: all owner questions in `frs-questions.md` and `frs-questions-jit.md` are an
 | AC-FR-5 | Given a vaulted credential, when stored or rotated, then VaultService encrypts it with AES-256-GCM envelope encryption and supports zero-downtime key rotation. | FR-11, NFR-4, EC-10 |
 | AC-FR-6 | Given an approved SSH or Database JIT lease, when the user connects via PamProxyService, then dynamic DB credentials are provisioned, the SSH/DB session is recorded, concurrent approvals are serialized, and access is revoked at lease expiry. | FR-13, FR-14, FR-15, EC-2, EC-3, ABU-4 |
 | AC-FR-7 | Given an approved Cloud or Web/API JIT lease, when the user accesses the target, then STS/temp IAM keys or OIDC/Envoy elevations are issued and automatically revoked at lease expiry. | FR-16, FR-17, EC-4, EC-5, ABU-4 |
+| AC-FR-8 | Given a workload or AI Agent, when it authenticates via SPIFFE/client_credentials or RFC 8693 OBO without an active human owner or without JIT approval for a high-risk call, then Envoy/PolicyService denies with 403 and logs `sub` + `act`. | FR-19, FR-20, FR-21, ABU-5 |
+| AC-NFR-1 | Given the full codebase and running localhost stack, when TDD unit/E2E suites, SonarQube, VAPT, and red-team break tests (`ABU-1`..`ABU-5`) execute, then all tests pass with 0 critical or high findings. | NFR-5, NFR-6 |
 
 ## Self-check
 | No | Question | Answer | Evidence |
@@ -253,21 +289,21 @@ N/A: all owner questions in `frs-questions.md` and `frs-questions-jit.md` are an
 | 1 | Problem, root cause, and metrics stated | yes | Problem section, SM-1..SM-4 |
 | 2 | Problem challenged with steelman and pre-mortem | yes | Challenge section, PM-1..PM-4 |
 | 3 | At least 3 options compared including do nothing | yes | Options section, OPT-A..OPT-C |
-| 4 | Form (full or spike) declared and within FR cap | yes | Form: full, 18 FRs (<= 40) |
+| 4 | Form (full or spike) declared and within FR cap | yes | Form: full, 21 FRs (<= 40) |
 | 5 | Scope In and Won't list present | yes | Scope section |
-| 6 | Owner decisions mapped to requirements | yes | Owner decisions OD-1..OD-9 |
-| 7 | User flows have Main, Alternative, Exception, Mermaid, Text alternative | yes | UF-1..UF-3 |
+| 6 | Owner decisions mapped to requirements | yes | Owner decisions OD-1..OD-13 |
+| 7 | User flows have Main, Alternative, Exception, Mermaid, Text alternative | yes | UF-1..UF-4 |
 | 8 | Experience states have no empty cells | yes | Experience states table |
-| 9 | Every Must requirement has an acceptance criterion | yes | Acceptance criteria AC-FR-1..AC-FR-7 |
+| 9 | Every Must requirement has an acceptance criterion | yes | Acceptance criteria AC-FR-1..AC-FR-8 |
 | 10 | Decision tables and lifecycle present | yes | Decision tables section |
 | 11 | All 11 edge-case classes covered | yes | Edge cases EC-1..EC-11 |
 | 12 | Data retention, readers, and sensitive data stated | yes | Data and integration section |
-| 13 | Security and abuse cases traced | yes | Security and abuse cases ABU-1..ABU-4 |
+| 13 | Security and abuse cases traced | yes | Security and abuse cases ABU-1..ABU-5 |
 | 14 | No open questions remain | yes | Open questions: N/A |
 
 ## Handoff
-Scope lock candidates: FR-1, FR-2, FR-3, FR-4, FR-5, FR-6, FR-7, FR-8, FR-11, FR-13, FR-14, FR-15, FR-16, FR-17, NFR-3, NFR-4
+Scope lock candidates: FR-1, FR-2, FR-3, FR-4, FR-5, FR-6, FR-7, FR-8, FR-11, FR-13, FR-14, FR-15, FR-16, FR-17, FR-19, FR-20, FR-21, NFR-3, NFR-4, NFR-5, NFR-6
 Won't list for the scope lock: Custom-written OAuth/OIDC cryptography, RDP/VNC desktop protocol proxies, mobile native apps
-Test specs: AC-FR-1, AC-FR-2, AC-FR-3, AC-FR-4, AC-FR-5, AC-FR-6, AC-FR-7
-Break test inputs: ABU-1, ABU-2, ABU-3, ABU-4
+Test specs: AC-FR-1, AC-FR-2, AC-FR-3, AC-FR-4, AC-FR-5, AC-FR-6, AC-FR-7, AC-FR-8, AC-NFR-1
+Break test inputs: ABU-1, ABU-2, ABU-3, ABU-4, ABU-5
 First unit of work: Phase 1 — IdentityService + AuditService + Envoy + React Auth UI (FR-1..FR-6)

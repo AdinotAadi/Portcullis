@@ -6,7 +6,7 @@ Portcullis is an open-source, multi-tenant **Identity and Access Management (IAM
 
 Portcullis is organized around the four pillars of IAM, with PAM applying all four to high-risk and privileged accounts:
 
-1. **Authentication** — Verifying human and non-human identities (Argon2id passwords, TOTP, WebAuthn/Passkeys, OIDC/OAuth 2.0).
+1. **Authentication** — Verifying human and non-human identities (Argon2id passwords, TOTP, WebAuthn/Passkeys, OIDC/OAuth 2.0, SPIFFE/SPIRE SVIDs, and RFC 8693 AI Agent delegation).
 2. **Authorization** — Evaluating access decisions via RBAC/ABAC policies (AuthZEN-style Policy Decision Point) and time-bound Just-in-Time (JIT) leases.
 3. **Administration** — Managing multi-tenant identity lifecycles, SCIM 2.0 provisioning, joiner-mover-leaver (JML) workflows, access reviews, and credential rotation.
 4. **Audit** — Recording every authentication, policy, vault, and privileged session event in a tamper-evident, hash-chained audit trail with WORM export and session playback.
@@ -44,7 +44,7 @@ flowchart TB
 
 | Service | Responsibility | Security Boundary |
 |---|---|---|
-| **`IdentityService`** | Multi-tenant users/realms, Argon2id password hashing, TOTP (RFC 6238), WebAuthn/Passkeys, opaque Redis UI sessions, and OIDC/OAuth 2.0 provider (OpenIddict + PKCE) | Owns credential verifiers, MFA secrets, and signing keys |
+| **`IdentityService`** | Multi-tenant users/realms, Argon2id password hashing, TOTP (RFC 6238), WebAuthn/Passkeys, opaque Redis UI sessions, OIDC/OAuth 2.0 provider (OpenIddict + PKCE), SPIFFE/mTLS workload auth, and RFC 8693 AI Agent Token Exchange | Owns credential verifiers, MFA secrets, NHI ownership metadata, and signing keys |
 | **`PolicyService`** | Centralized RBAC/ABAC Policy Decision Point (AuthZEN-style), SCIM 2.0 provisioning endpoints, JML workflows, and periodic access reviews | Evaluates all entitlement and tenant-isolation checks |
 | **`VaultService`** | Privileged credential storage using AES-256-GCM envelope encryption (NIST SP 800-57) and automated/on-demand password & key rotation | Only service permitted to access master/data encryption keys |
 | **`PamProxyService`** | Just-in-Time (JIT) access approvals, break-glass emergency access, SSH/DB session proxies with recording, and Cloud STS / Web proxy brokering | Enforces time-bound leases, revokes ephemeral credentials, and records all privileged sessions |
@@ -80,7 +80,16 @@ flowchart TB
 - **Identity & Authentication**: NIST SP 800-63-4 (63A/63B/63C), W3C WebAuthn Level 3, TOTP (RFC 6238)
 - **Federation & Tokens**: OAuth 2.0 (RFC 6749), PKCE (RFC 7636), OAuth Security BCP (RFC 9700), OpenID Connect Core, JWT (RFC 7519 / RFC 8725)
 - **Lifecycle & Authorization**: SCIM 2.0 (RFC 7643 / RFC 7644), AuthZEN Authorization API 1.0
+- **Non-Human Identities & Workloads**: SPIFFE/SPIRE, OAuth 2.0 Token Exchange (RFC 8693), OWASP Non-Human Identities Top 10
 - **Security & Key Management**: OWASP ASVS 5.0, NIST SP 800-57 (Key Management), NIST SP 800-53 Rev. 5 (AC, IA, AU)
+
+---
+
+## Engineering, Testing, and Security Gates
+
+- **Test-Driven Development (TDD)**: Red-Green-Refactor unit tests, integration tests, and full end-to-end (E2E) QA suites covering all user flows, edge cases, and tenant-isolation boundaries.
+- **Static Analysis & Quality**: SonarQube quality gates with zero critical/high vulnerabilities or code smells.
+- **VAPT & Red-Team Break Testing**: Automated Vulnerability Assessment and Penetration Testing (VAPT), attack-path reviews, and active red-team break-test events against every abuse case (`ABU-1`–`ABU-5`).
 
 ---
 
@@ -89,3 +98,4 @@ flowchart TB
 - [Functional Requirements Specification (FRS)](aidlc-docs/inception/requirements/frs.md)
 - [FRS Clarification Answers](aidlc-docs/inception/requirements/frs-questions.md)
 - [FRS JIT Clarification Answers](aidlc-docs/inception/requirements/frs-questions-jit.md)
+- [FRS NHI & AI Agent Clarification Answers](aidlc-docs/inception/requirements/frs-questions-nhi.md)
