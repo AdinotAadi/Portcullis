@@ -66,6 +66,7 @@ public sealed class TenantRegistryService(ControlPlaneDbContext db)
         var slug = SubdomainTenantParser.ExtractSlug(hostHeader);
 
         var tenant = await db.Tenants
+            .AsNoTracking()
             .Include(t => t.Silos)
             .FirstOrDefaultAsync(t => t.Slug == slug, ct)
             ?? throw new TenantNotFoundException($"Tenant '{slug}' was not found.");
