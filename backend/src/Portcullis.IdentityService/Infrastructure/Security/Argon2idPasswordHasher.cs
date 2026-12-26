@@ -1,14 +1,9 @@
 using System.Security.Cryptography;
 using System.Text;
 using Konscious.Security.Cryptography;
+using Portcullis.IdentityService.Application.Interfaces;
 
-namespace Portcullis.IdentityService.Security;
-
-public interface IPasswordHasher
-{
-    string HashPassword(string password);
-    bool VerifyPassword(string password, string encodedHash);
-}
+namespace Portcullis.IdentityService.Infrastructure.Security;
 
 /// <summary>
 /// OWASP-aligned Argon2id password hasher producing standard PHC strings.
@@ -17,7 +12,7 @@ public sealed class Argon2idPasswordHasher : IPasswordHasher
 {
     private const int SaltSizeBytes = 16;
     private const int HashSizeBytes = 32;
-    private const int MemorySizeKiB = 19456; // 19 MiB (OWASP minimum recommendation)
+    private const int MemorySizeKiB = 19456;
     private const int Iterations = 2;
     private const int DegreeOfParallelism = 1;
 

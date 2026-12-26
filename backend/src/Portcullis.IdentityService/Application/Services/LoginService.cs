@@ -1,16 +1,11 @@
 using Microsoft.EntityFrameworkCore;
-using Portcullis.IdentityService.Data;
-using Portcullis.IdentityService.Security;
+using Portcullis.IdentityService.Application.DTOs;
+using Portcullis.IdentityService.Application.Interfaces;
+using Portcullis.IdentityService.Domain.Enums;
+using Portcullis.IdentityService.Domain.Exceptions;
+using Portcullis.IdentityService.Infrastructure.Persistence;
 
-namespace Portcullis.IdentityService.Services;
-
-public sealed class InvalidCredentialsException() : Exception("Invalid credentials or MFA.");
-
-public sealed class AccountLockedException(DateTimeOffset lockoutEndUtc)
-    : Exception($"Account is locked until {lockoutEndUtc:O}.")
-{
-    public DateTimeOffset LockoutEndUtc { get; } = lockoutEndUtc;
-}
+namespace Portcullis.IdentityService.Application.Services;
 
 public sealed class LoginService(
     IdentityDbContext db,
@@ -33,13 +28,7 @@ public sealed class LoginService(
         var normalizedEmail = (email ?? string.Empty).Trim().ToUpperInvariant();
         var user = await db.Users.FirstOrDefaultAsync(u => u.NormalizedEmail == normalizedEmail, ct);
 
-        if (user is null)
-        {
-            passwordHasher.VerifyPassword(password ?? string.Empty, _dummyHash);
-            throw new InvalidCredentialsException();
-        }
-
-        if (user.Status != UserStatus.Active)
+        if (user is null || user.Status != UserStatus.Active)
         {
             passwordHasher.VerifyPassword(password ?? string.Empty, _dummyHash);
             throw new InvalidCredentialsException();

@@ -1,7 +1,9 @@
 using Microsoft.EntityFrameworkCore;
-using Portcullis.IdentityService.Data;
-using Portcullis.IdentityService.Security;
-using Portcullis.IdentityService.Services;
+using Portcullis.IdentityService.Application.Services;
+using Portcullis.IdentityService.Domain.Entities;
+using Portcullis.IdentityService.Domain.Exceptions;
+using Portcullis.IdentityService.Infrastructure.Persistence;
+using Portcullis.IdentityService.Infrastructure.Security;
 
 namespace Portcullis.IdentityService.Tests;
 

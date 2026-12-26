@@ -1,12 +1,12 @@
 using Microsoft.EntityFrameworkCore;
-using Portcullis.IdentityService.Data;
-using Portcullis.IdentityService.Security;
+using Portcullis.IdentityService.Application.Interfaces;
+using Portcullis.IdentityService.Domain.Entities;
+using Portcullis.IdentityService.Domain.Enums;
+using Portcullis.IdentityService.Domain.Exceptions;
+using Portcullis.IdentityService.Infrastructure.Persistence;
+using Portcullis.IdentityService.Infrastructure.Security;
 
-namespace Portcullis.IdentityService.Services;
-
-public sealed class WeakPasswordException(string message) : Exception(message);
-
-public sealed class DuplicateUserException(string message) : Exception(message);
+namespace Portcullis.IdentityService.Application.Services;
 
 public sealed class UserRegistrationService(IdentityDbContext db, IPasswordHasher passwordHasher)
 {

@@ -24,6 +24,8 @@
    Do instead: run one agent and one build at a time; read-only agents at most 2 with no builds (common/parallel-agents.md).
 7. **[2026-12-26] Learning-first design before code generation**
    Do instead: before writing any code for a unit or FR, walk the user through the problem, why it matters, possible solutions/trade-offs, why a particular model/DB schema fits, and relevant standards to read; only generate code after the user confirms they understand and approve.
+8. **[2026-12-26] Clean/Onion Architecture with one type per file**
+   Do instead: organize each service into `Domain/`, `Application/`, and `Infrastructure/` layers; put every class, interface, DTO/record, enum, and exception in its own dedicated file (never bundle interfaces, DTOs, or exceptions inside a service file).
 
 ## Execution & Validation (Highest Priority)
 1. **[2026-11-25] Pushing before the MR package is approved breaks the Operations order**

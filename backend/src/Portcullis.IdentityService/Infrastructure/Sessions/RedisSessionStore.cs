@@ -1,46 +1,12 @@
 using System.Security.Cryptography;
 using System.Text.Json;
 using Microsoft.AspNetCore.WebUtilities;
+using Portcullis.IdentityService.Application.DTOs;
+using Portcullis.IdentityService.Application.Interfaces;
+using Portcullis.IdentityService.Domain.Exceptions;
 using StackExchange.Redis;
 
-namespace Portcullis.IdentityService.Services;
-
-public sealed class SessionStoreUnavailableException(string message, Exception? inner = null) : Exception(message, inner);
-
-public sealed record SessionRecord(
-    string SessionId,
-    Guid TenantId,
-    Guid UserId,
-    bool MfaVerified,
-    DateTimeOffset CreatedAtUtc,
-    DateTimeOffset MaxExpiresAtUtc);
-
-public interface ISessionStore
-{
-    Task<SessionRecord> CreateAsync(Guid tenantId, Guid userId, bool mfaVerified, CancellationToken ct);
-    Task<SessionRecord?> GetAsync(Guid tenantId, string sessionId, CancellationToken ct);
-    Task MarkMfaVerifiedAsync(Guid tenantId, string sessionId, CancellationToken ct);
-    Task RevokeAsync(Guid tenantId, string sessionId, CancellationToken ct);
-}
-
-public static class SessionPolicy
-{
-    public static readonly TimeSpan IdleTtl = TimeSpan.FromMinutes(30);
-    public static readonly TimeSpan MaxLifetime = TimeSpan.FromHours(8);
-    public const string CookieName = "portcullis_sid";
-
-    public static string BuildRedisKey(Guid tenantId, string sessionId) =>
-        $"t:{tenantId:N}:sess:{sessionId}";
-
-    public static CookieOptions BuildCookieOptions(DateTimeOffset maxExpiresAtUtc) => new()
-    {
-        HttpOnly = true,
-        Secure = true,
-        SameSite = SameSiteMode.Lax,
-        Expires = maxExpiresAtUtc,
-        Path = "/"
-    };
-}
+namespace Portcullis.IdentityService.Infrastructure.Sessions;
 
 public sealed class RedisSessionStore(IConnectionMultiplexer redis, TimeProvider? timeProvider = null) : ISessionStore
 {

@@ -2,9 +2,13 @@ using System.Collections.Concurrent;
 using System.Security.Cryptography;
 using Microsoft.AspNetCore.WebUtilities;
 using Microsoft.EntityFrameworkCore;
-using Portcullis.IdentityService.Data;
-using Portcullis.IdentityService.Security;
-using Portcullis.IdentityService.Services;
+using Portcullis.IdentityService.Application.DTOs;
+using Portcullis.IdentityService.Application.Interfaces;
+using Portcullis.IdentityService.Application.Services;
+using Portcullis.IdentityService.Domain.Exceptions;
+using Portcullis.IdentityService.Infrastructure.Persistence;
+using Portcullis.IdentityService.Infrastructure.Security;
+using Portcullis.IdentityService.Infrastructure.Sessions;
 
 namespace Portcullis.IdentityService.Tests;
 

@@ -1,29 +1,10 @@
 using Microsoft.EntityFrameworkCore;
+using Portcullis.IdentityService.Domain.Entities;
 
-namespace Portcullis.IdentityService.Data;
-
-public enum UserStatus
-{
-    Active,
-    Disabled
-}
-
-public sealed class UserEntity
-{
-    public Guid Id { get; set; }
-    public string Email { get; set; } = string.Empty;
-    public string NormalizedEmail { get; set; } = string.Empty;
-    public string DisplayName { get; set; } = string.Empty;
-    public string PasswordHash { get; set; } = string.Empty;
-    public UserStatus Status { get; set; } = UserStatus.Active;
-    public int FailedLoginCount { get; set; }
-    public DateTimeOffset? LockoutEndUtc { get; set; }
-    public DateTimeOffset CreatedAt { get; set; } = DateTimeOffset.UtcNow;
-    public DateTimeOffset UpdatedAt { get; set; } = DateTimeOffset.UtcNow;
-}
+namespace Portcullis.IdentityService.Infrastructure.Persistence;
 
 /// <summary>
-/// Per-tenant silo DbContext (<tenantId>_portcullis_identity) with clean unprefixed table names.
+/// Per-tenant silo DbContext (&lt;tenantId&gt;_portcullis_identity) with clean unprefixed table names.
 /// </summary>
 public sealed class IdentityDbContext(DbContextOptions<IdentityDbContext> options) : DbContext(options)
 {

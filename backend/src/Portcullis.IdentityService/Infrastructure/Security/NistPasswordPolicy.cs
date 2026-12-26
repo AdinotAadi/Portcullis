@@ -1,4 +1,4 @@
-namespace Portcullis.IdentityService.Security;
+namespace Portcullis.IdentityService.Infrastructure.Security;
 
 /// <summary>
 /// NIST SP 800-63-4 (63B) memorized secret validator: length + breach blocklist, no arbitrary composition rules.
