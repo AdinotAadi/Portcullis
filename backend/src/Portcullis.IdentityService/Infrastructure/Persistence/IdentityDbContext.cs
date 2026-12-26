@@ -10,6 +10,7 @@ public sealed class IdentityDbContext(DbContextOptions<IdentityDbContext> option
 {
     public DbSet<UserEntity> Users => Set<UserEntity>();
     public DbSet<TotpCredentialEntity> TotpCredentials => Set<TotpCredentialEntity>();
+    public DbSet<WebAuthnCredentialEntity> WebAuthnCredentials => Set<WebAuthnCredentialEntity>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -30,6 +31,26 @@ public sealed class IdentityDbContext(DbContextOptions<IdentityDbContext> option
             entity.HasKey(e => e.Id);
             entity.HasIndex(e => e.UserId).IsUnique();
             entity.Property(e => e.SecretBase32).HasMaxLength(128).IsRequired();
+            entity.HasOne<UserEntity>()
+                .WithMany()
+                .HasForeignKey(e => e.UserId)
+                .OnDelete(DeleteBehavior.Cascade);
+        });
+
+        modelBuilder.Entity<WebAuthnCredentialEntity>(entity =>
+        {
+            entity.ToTable("webauthn_credentials");
+            entity.HasKey(e => e.Id);
+            entity.HasIndex(e => e.CredentialId).IsUnique();
+            entity.HasIndex(e => e.UserId);
+            entity.Property(e => e.CredentialId).HasMaxLength(512).IsRequired();
+            entity.Property(e => e.PublicKeySpkiBase64).HasMaxLength(1024).IsRequired();
+            entity.Property(e => e.RpId).HasMaxLength(253).IsRequired();
+            entity.Property(e => e.DeviceName).HasMaxLength(128).IsRequired();
+            entity.HasOne<UserEntity>()
+                .WithMany()
+                .HasForeignKey(e => e.UserId)
+                .OnDelete(DeleteBehavior.Cascade);
         });
     }
 }
