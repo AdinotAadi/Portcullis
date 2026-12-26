@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Portcullis.ControlPlane/Portcullis.ControlPlane.csproj" />
+    <Project Path="src/Portcullis.Shared/Portcullis.Shared.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Portcullis.ControlPlane.Tests/Portcullis.ControlPlane.Tests.csproj" />
+  </Folder>
+</Solution>
