@@ -1,0 +1,105 @@
+name: Portcullis CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  frs-and-docs-check:
+    name: FRS & Docs Validation
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate FRS
+        run: |
+          python3 scripts/aidlc_frs_check.py aidlc-docs/inception/requirements/frs.md \
+            --answers aidlc-docs/inception/requirements/frs-questions.md \
+            --answers aidlc-docs/inception/requirements/frs-questions-jit.md \
+            --answers aidlc-docs/inception/requirements/frs-questions-nhi.md
+
+  detect-projects:
+    name: Detect Backend & Frontend
+    runs-on: ubuntu-latest
+    outputs:
+      has_dotnet: ${{ steps.detect.outputs.has_dotnet }}
+      has_frontend: ${{ steps.detect.outputs.has_frontend }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: detect
+        run: |
+          if find . -maxdepth 3 \( -name "*.sln" -o -name "*.slnx" -o -name "*.csproj" \) | grep -q .; then
+            echo "has_dotnet=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_dotnet=false" >> "$GITHUB_OUTPUT"
+          fi
+          if [ -f "frontend/package.json" ] || [ -f "web/package.json" ]; then
+            echo "has_frontend=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_frontend=false" >> "$GITHUB_OUTPUT"
+          fi
+
+  dotnet-build-and-test:
+    name: .NET 10 Build & Test
+    needs: detect-projects
+    if: needs.detect-projects.outputs.has_dotnet == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Restore
+        run: dotnet restore
+      - name: Build
+        run: dotnet build --no-restore --configuration Release
+      - name: Test
+        run: dotnet test --no-build --configuration Release --verbosity normal
+
+  react-build-and-test:
+    name: React Build & Test
+    needs: detect-projects
+    if: needs.detect-projects.outputs.has_frontend == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install, Lint, Test & Build
+        run: |
+          FRONT_DIR=$([ -f "frontend/package.json" ] && echo "frontend" || echo "web")
+          cd "$FRONT_DIR"
+          npm ci
+          npm run lint --if-present
+          npm test -- --run || npm test
+          npm run build
+
+  ci-gate:
+    name: CI Gate
+    needs: [frs-and-docs-check, dotnet-build-and-test, react-build-and-test]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check job results
+        run: |
+          if [ "${{ needs.frs-and-docs-check.result }}" != "success" ]; then
+            echo "frs-and-docs-check failed"
+            exit 1
+          fi
+          if [ "${{ needs.dotnet-build-and-test.result }}" != "success" ] && [ "${{ needs.dotnet-build-and-test.result }}" != "skipped" ]; then
+            echo "dotnet-build-and-test failed"
+            exit 1
+          fi
+          if [ "${{ needs.react-build-and-test.result }}" != "success" ] && [ "${{ needs.react-build-and-test.result }}" != "skipped" ]; then
+            echo "react-build-and-test failed"
+            exit 1
+          fi
+          echo "All applicable CI checks passed."
