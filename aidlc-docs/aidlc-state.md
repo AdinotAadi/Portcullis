@@ -15,10 +15,10 @@ Cleaned up on 2026-12-05. The old file is in `aidlc-docs/state-archive/aidlc-sta
 - **Branch**: main, equal to origin/main at 01936a3 (fast-forward merge of fix/aidlc-adv1-trace-check, 2026-12-05)
 
 ## Change Governance
-- **Jira Ticket(s)**: MISSING (standing deviation)
+- **Jira Ticket(s)**: N/A (standing no-ticket exception — personal project)
 - **Ticket Verification**: n/a (no ticket)
-- **Origin**: personal workflow
-- **Exception (no ticket, no customer delivery)**: the user stated on 2026-10-29: "This is not for a project that is to be delivered to a client, this is for my personal workflow." It applies to every change in this repository. The user repeated it on 2026-11-25: "This is a personal development harness, there will never be a ticket for it, and will never be released to a customer."
+- **Origin**: personal open-source IAM/PAM project (Portcullis)
+- **Exception (no ticket, no placeholders)**: the user stated on 2026-12-26: "There is no ticket for this, there never will be, as this is a personal project. Add an exception for this project. We cannot have placeholders in the MR, and the branch names." Applies to every change in Portcullis.
 - **Commit rules (standing user rule, 2026-11-25)**: conventional commits only. Never a `Co-Authored-By` line or any other attribution trailer. One commit per logical change.
 - **Evidence Status (G1)**: Not applicable (non-fix change)
 - **Backport Table**: n/a

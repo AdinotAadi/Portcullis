@@ -12,8 +12,8 @@
    Do instead: write `type(scope): summary` messages with no trailer, in every commit and in every commit script written for the user, even when a tool reminder asks for one.
 2. **[2026-11-25] One commit per logical change, never per file**
    Do instead: group by purpose in a Commit Plan, get approval, then commit in plan order with explicit paths.
-3. **[2026-11-25] The harness repo is personal: no ticket, never released to a customer**
-   Do instead: record the standing no-ticket deviation; never ask for a Jira key for this repo.
+3. **[2026-12-26] Portcullis is a personal open-source project: no Jira ticket, no placeholders in MRs or branch names**
+   Do instead: record the standing no-ticket deviation in `aidlc-state.md`; never ask for a Jira key and never use placeholder text (e.g., `TBD`, `TICKET-XXX`) in MR titles, MR bodies, or branch names.
 4. **[2026-12-04] Skills must be integral and tool-neutral, used on every run**
    Do instead: put behaviour in rule files and plain files under aidlc-docs/, record evidence in aidlc-state.md and run scripts/aidlc_context_check.py.
 
