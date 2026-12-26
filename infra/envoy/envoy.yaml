@@ -17,8 +17,12 @@ static_resources:
               typed_config:
                 "@type": type.googleapis.com/envoy.extensions.filters.network.http_connection_manager.v3.HttpConnectionManager
                 stat_prefix: ingress_http
+                generate_request_id: true
+                use_remote_address: true
                 route_config:
                   name: portcullis_routes
+                  request_headers_to_remove:
+                    - "x-tenant-id"
                   virtual_hosts:
                     - name: portcullis_services
                       domains: ["*"]
@@ -29,7 +33,122 @@ static_resources:
                             status: 200
                             body:
                               inline_string: "ok"
+                        - match:
+                            prefix: "/.well-known/"
+                          route:
+                            cluster: identity_service
+                        - match:
+                            prefix: "/oauth/"
+                          route:
+                            cluster: identity_service
+                        - match:
+                            prefix: "/scim/v2/"
+                          route:
+                            cluster: policy_service
+                        - match:
+                            prefix: "/api/v1/identity/"
+                          route:
+                            cluster: identity_service
+                            prefix_rewrite: "/"
+                        - match:
+                            prefix: "/api/v1/policy/"
+                          route:
+                            cluster: policy_service
+                            prefix_rewrite: "/"
+                        - match:
+                            prefix: "/api/v1/vault/"
+                          route:
+                            cluster: vault_service
+                            prefix_rewrite: "/"
+                        - match:
+                            prefix: "/api/v1/pam/"
+                          route:
+                            cluster: pam_proxy_service
+                            prefix_rewrite: "/"
+                        - match:
+                            prefix: "/api/v1/audit/"
+                          route:
+                            cluster: audit_service
+                            prefix_rewrite: "/"
+                        - match:
+                            prefix: "/"
+                          route:
+                            cluster: frontend_spa
                 http_filters:
                   - name: envoy.filters.http.router
                     typed_config:
                       "@type": type.googleapis.com/envoy.extensions.filters.http.router.v3.Router
+
+  clusters:
+    - name: identity_service
+      type: LOGICAL_DNS
+      lb_policy: ROUND_ROBIN
+      load_assignment:
+        cluster_name: identity_service
+        endpoints:
+          - lb_endpoints:
+              - endpoint:
+                  address:
+                    socket_address:
+                      address: host.docker.internal
+                      port_value: 5001
+    - name: policy_service
+      type: LOGICAL_DNS
+      lb_policy: ROUND_ROBIN
+      load_assignment:
+        cluster_name: policy_service
+        endpoints:
+          - lb_endpoints:
+              - endpoint:
+                  address:
+                    socket_address:
+                      address: host.docker.internal
+                      port_value: 5002
+    - name: vault_service
+      type: LOGICAL_DNS
+      lb_policy: ROUND_ROBIN
+      load_assignment:
+        cluster_name: vault_service
+        endpoints:
+          - lb_endpoints:
+              - endpoint:
+                  address:
+                    socket_address:
+                      address: host.docker.internal
+                      port_value: 5003
+    - name: pam_proxy_service
+      type: LOGICAL_DNS
+      lb_policy: ROUND_ROBIN
+      load_assignment:
+        cluster_name: pam_proxy_service
+        endpoints:
+          - lb_endpoints:
+              - endpoint:
+                  address:
+                    socket_address:
+                      address: host.docker.internal
+                      port_value: 5004
+    - name: audit_service
+      type: LOGICAL_DNS
+      lb_policy: ROUND_ROBIN
+      load_assignment:
+        cluster_name: audit_service
+        endpoints:
+          - lb_endpoints:
+              - endpoint:
+                  address:
+                    socket_address:
+                      address: host.docker.internal
+                      port_value: 5005
+    - name: frontend_spa
+      type: LOGICAL_DNS
+      lb_policy: ROUND_ROBIN
+      load_assignment:
+        cluster_name: frontend_spa
+        endpoints:
+          - lb_endpoints:
+              - endpoint:
+                  address:
+                    socket_address:
+                      address: host.docker.internal
+                      port_value: 5173
