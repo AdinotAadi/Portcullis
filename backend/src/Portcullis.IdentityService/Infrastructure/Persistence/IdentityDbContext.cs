@@ -9,6 +9,7 @@ namespace Portcullis.IdentityService.Infrastructure.Persistence;
 public sealed class IdentityDbContext(DbContextOptions<IdentityDbContext> options) : DbContext(options)
 {
     public DbSet<UserEntity> Users => Set<UserEntity>();
+    public DbSet<TotpCredentialEntity> TotpCredentials => Set<TotpCredentialEntity>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -21,6 +22,14 @@ public sealed class IdentityDbContext(DbContextOptions<IdentityDbContext> option
             entity.Property(e => e.NormalizedEmail).HasMaxLength(256).IsRequired();
             entity.Property(e => e.DisplayName).HasMaxLength(128).IsRequired();
             entity.Property(e => e.PasswordHash).HasMaxLength(256).IsRequired();
+        });
+
+        modelBuilder.Entity<TotpCredentialEntity>(entity =>
+        {
+            entity.ToTable("totp_credentials");
+            entity.HasKey(e => e.Id);
+            entity.HasIndex(e => e.UserId).IsUnique();
+            entity.Property(e => e.SecretBase32).HasMaxLength(128).IsRequired();
         });
     }
 }
