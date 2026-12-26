@@ -1,0 +1,20 @@
+{
+  "name": "ui-graph-kit",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Scans a React frontend into a graph of interactable elements, then measures what the E2E suite actually covers.",
+  "scripts": {
+    "graph": "tsx src/index.ts",
+    "coverage": "tsx src/coverage.ts",
+    "testids": "tsx src/add-testids.ts",
+    "install-into": "node install.mjs"
+  },
+  "dependencies": {
+    "typescript": "^5.9.2"
+  },
+  "devDependencies": {
+    "@angular/compiler": "^14.3.0",
+    "tsx": ">=4.0.0"
+  }
+}

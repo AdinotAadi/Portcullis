@@ -1,0 +1,31 @@
+{
+  "agent_id": "TRC-1",
+  "pass": "first",
+  "commit_sha": "a67c4a7+ae7bfff8",
+  "scope": "scripts/aidlc_trace_check.py",
+  "reviewed_paths": [
+    "scripts/aidlc_trace_check.py"
+  ],
+  "read_outside_scope": [],
+  "not_reviewed": [],
+  "workflows": [
+    {
+      "name": "requirement selection (headings, fences, criteria)",
+      "status": "COMPLETE"
+    },
+    {
+      "name": "inspection marks",
+      "status": "COMPLETE"
+    },
+    {
+      "name": "spec trace and dangling check",
+      "status": "COMPLETE"
+    }
+  ],
+  "tests_run": [
+    "python scripts/aidlc_trace_check.py --selftest (14 cases OK)",
+    "manual probe: a code block with a comment line inside an Acceptance section (found before this state, fixed with a test, row 12)"
+  ],
+  "notes": "Found during my own probing and fixed before the audited state: comment line in a code block reset the acceptance flag. In the audited state no finding. Rejected as by design: a mark needs only 3 characters of evidence (FR-5). Known limits: setext headings, a mark cannot contain a closing bracket.",
+  "findings": []
+}

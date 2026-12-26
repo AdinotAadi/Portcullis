@@ -1,0 +1,2 @@
+scripts/aidlc_ste_check.py
+scripts/aidlc_trace_check.py

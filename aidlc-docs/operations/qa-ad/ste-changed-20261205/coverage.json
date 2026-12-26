@@ -1,0 +1,17 @@
+{
+  "production_files": 1,
+  "production_loc": 501,
+  "reviewed_files": 1,
+  "reviewed_loc": 501,
+  "reviewed_pct": 100.0,
+  "significant_unaccounted": [],
+  "reviewed_paths_not_in_loc": [],
+  "explained_not_reviewed": {},
+  "duplicate_fingerprints": {},
+  "cited_but_unowned": {},
+  "cited_but_unowned_unread_critical_high": [],
+  "merged": {},
+  "findings_total": 0,
+  "findings_distinct": 0,
+  "validation_errors": []
+}

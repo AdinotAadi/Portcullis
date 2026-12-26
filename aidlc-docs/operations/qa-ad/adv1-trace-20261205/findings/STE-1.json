@@ -1,0 +1,27 @@
+{
+  "agent_id": "STE-1",
+  "pass": "first",
+  "commit_sha": "a67c4a7+ae7bfff8",
+  "scope": "scripts/aidlc_ste_check.py",
+  "reviewed_paths": [
+    "scripts/aidlc_ste_check.py"
+  ],
+  "read_outside_scope": [],
+  "not_reviewed": [],
+  "workflows": [
+    {
+      "name": "linter lookup",
+      "status": "COMPLETE"
+    },
+    {
+      "name": "--changed selection (unchanged by this change)",
+      "status": "COMPLETE"
+    }
+  ],
+  "tests_run": [
+    "python scripts/aidlc_ste_check.py --selftest (20 cases OK)",
+    "python scripts/aidlc_hook_selftest.py (ALL OK)"
+  ],
+  "notes": "Second change of the pilot series. Focus on find_linter and HOME_LINTER. Path.home() runs at import as it ran at call time before: same failure mode. No finding.",
+  "findings": []
+}

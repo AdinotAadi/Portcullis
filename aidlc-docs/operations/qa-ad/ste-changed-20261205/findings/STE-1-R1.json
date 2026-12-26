@@ -1,0 +1,32 @@
+{
+  "agent_id": "STE-1-R1",
+  "pass": "first",
+  "commit_sha": "e07eb9f+9d483ceb",
+  "scope": "scripts/aidlc_ste_check.py",
+  "reviewed_paths": [
+    "scripts/aidlc_ste_check.py"
+  ],
+  "read_outside_scope": [],
+  "not_reviewed": [],
+  "workflows": [
+    {
+      "name": "--changed file selection",
+      "status": "COMPLETE"
+    },
+    {
+      "name": "no-commit harness skip",
+      "status": "COMPLETE"
+    },
+    {
+      "name": "per-file check and existing-findings baseline",
+      "status": "COMPLETE"
+    }
+  ],
+  "tests_run": [
+    "python scripts/aidlc_ste_check.py --selftest (19 cases OK)",
+    "python scripts/aidlc_hook_selftest.py (ALL OK)",
+    "sh repro-STE-1-01.sh (now checked 1 files, QA-STE: FAIL for both roots)"
+  ],
+  "notes": "Re-audit of shard STE-1 after the fix for STE-1-01. STE-1-01 is fixed: changed_files runs git status with the pathspec . and removes the show-prefix value. No new finding. Known gap: paths that git quotes with escapes (non-ASCII names) are dropped by the is_file check, as before.",
+  "findings": []
+}

@@ -1,0 +1,4 @@
+
+# Test fixtures need to resolve @angular/compiler from the kit, so they are
+# written here rather than in the system temp dir.
+.tmp-fixtures/

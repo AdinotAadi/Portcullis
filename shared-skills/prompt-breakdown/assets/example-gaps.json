@@ -1,0 +1,903 @@
+{
+ "categories": [
+  {
+   "name": "Scale and architecture",
+   "prefix": "SC",
+   "gaps": [
+    {
+     "gap": "Lead is the single judgement bottleneck",
+     "evidence": "Lead owns correlation, validation, gate, report",
+     "wrong": "Context fills with returns at 20+ domains; recall degrades",
+     "severity": "High",
+     "fix": "L2 orchestrator, L5 judge panel",
+     "status": "Open"
+    },
+    {
+     "gap": "No sizing rule for shards",
+     "evidence": "\"If a domain is particularly large, divide it further\"",
+     "wrong": "Big shards exceed a worker's context and get skimmed",
+     "severity": "High",
+     "fix": "L1 cartographer with LOC caps",
+     "status": "Partly"
+    },
+    {
+     "gap": "Cross-shard workflows have no owner",
+     "evidence": "Agents scoped by domain",
+     "wrong": "Boundary bugs fall back to the lead",
+     "severity": "High",
+     "fix": "L4 boundary tracers",
+     "status": "Partly"
+    },
+    {
+     "gap": "Platform subagent limits not planned for",
+     "evidence": "Assumes unlimited parallel and nested spawning",
+     "wrong": "Claude Code refuses spawns above its concurrency limit; nesting is capped",
+     "severity": "Medium",
+     "fix": "Waves; no nested delegation",
+     "status": "Closed in v2"
+    },
+    {
+     "gap": "In-flight reasoning lost at compaction",
+     "evidence": "Only milestone state persisted",
+     "wrong": "Half-done correlations vanish",
+     "severity": "Medium",
+     "fix": "Per-finding notes in files",
+     "status": "Partly"
+    },
+    {
+     "gap": "Polyglot and monorepo toolchains",
+     "evidence": "One generic recon list",
+     "wrong": "Workers guess how to build and test each package",
+     "severity": "Medium",
+     "fix": "Per-package toolchain discovery",
+     "status": "Open"
+    },
+    {
+     "gap": "Build-time generated code judged only by LOC",
+     "evidence": "\"Do not waste deep-review capacity on generated code\"",
+     "wrong": "Schemas that define generated code are skipped too",
+     "severity": "Low",
+     "fix": "Audit the source schema",
+     "status": "Open"
+    },
+    {
+     "gap": "No method for measuring size",
+     "evidence": "\"Measure the repository's size first\"",
+     "wrong": "LOC counts vary between runs",
+     "severity": "Low",
+     "fix": "scripts/loc_count.py",
+     "status": "Closed in v2"
+    },
+    {
+     "gap": "No risk ranking",
+     "evidence": "\"Every significant production component must have an accountable reviewer\"",
+     "wrong": "Budget runs out on low-risk code first",
+     "severity": "Medium",
+     "fix": "Risk-ranked queue",
+     "status": "Partly"
+    }
+   ]
+  },
+  {
+   "name": "State and orchestration",
+   "prefix": "ST",
+   "gaps": [
+    {
+     "gap": "State not pinned to a commit",
+     "evidence": "No SHA field in status.md",
+     "wrong": "Stale findings survive a resume; lines drift",
+     "severity": "High",
+     "fix": "Run metadata + re-validate on change",
+     "status": "Closed in v2"
+    },
+    {
+     "gap": "Structured state in markdown tables",
+     "evidence": "Nine tables",
+     "wrong": "Rewrite cost; easier to overwrite than JSON",
+     "severity": "Medium",
+     "fix": "JSON state",
+     "status": "Partly"
+    },
+    {
+     "gap": "Two findings stores",
+     "evidence": "status.md table and findings.md",
+     "wrong": "They drift; findings.md has no schema",
+     "severity": "Medium",
+     "fix": "JSON returns are the store",
+     "status": "Closed in v2"
+    },
+    {
+     "gap": "No write discipline",
+     "evidence": "\"Write findings to findings.md as soon as identified\"",
+     "wrong": "Parallel writers garble files",
+     "severity": "Medium",
+     "fix": "Single writer; per-agent files",
+     "status": "Closed in v2"
+    },
+    {
+     "gap": "Gate and coverage asserted by the model",
+     "evidence": "Checkbox gate in status.md",
+     "wrong": "A confident model ticks its way to AUDIT_COMPLETE",
+     "severity": "High",
+     "fix": "scripts/coverage_check.py",
+     "status": "Closed in v2"
+    },
+    {
+     "gap": "No run identity",
+     "evidence": "One status.md per repo",
+     "wrong": "Runs cannot be compared",
+     "severity": "Medium",
+     "fix": "Run ID and metadata",
+     "status": "Closed in v2"
+    },
+    {
+     "gap": "State grows with repo size",
+     "evidence": "Tables gain rows per pass",
+     "wrong": "Re-reading status.md gets expensive",
+     "severity": "Medium",
+     "fix": "Summaries in status.md; detail in JSON",
+     "status": "Closed in v2"
+    },
+    {
+     "gap": "No recovery procedure",
+     "evidence": "\"Investigate the discrepancy\"",
+     "wrong": "Inconsistent state fixed ad hoc",
+     "severity": "Low",
+     "fix": "Schema validation; rebuild from returns",
+     "status": "Partly"
+    }
+   ]
+  },
+  {
+   "name": "Delegation and inter-agent",
+   "prefix": "DL",
+   "gaps": [
+    {
+     "gap": "No subagent brief",
+     "evidence": "\"Use multiple subagents in parallel\"",
+     "wrong": "Duplicated work and gaps",
+     "severity": "High",
+     "fix": "references/subagent-brief.md",
+     "status": "Closed in v2"
+    },
+    {
+     "gap": "No return schema",
+     "evidence": "Finding format only for the final report",
+     "wrong": "Lead re-parses free text; evidence lost",
+     "severity": "High",
+     "fix": "templates/finding.schema.json",
+     "status": "Closed in v2"
+    },
+    {
+     "gap": "Checklists never reach workers",
+     "evidence": "Phases 5–7, 11 in the lead's prompt only",
+     "wrong": "Shallower first pass",
+     "severity": "High",
+     "fix": "Brief lists the reference files",
+     "status": "Closed in v2"
+    },
+    {
+     "gap": "Finding IDs collide",
+     "evidence": "BUG-[number] across agents",
+     "wrong": "Two agents' BUG-3 confused",
+     "severity": "Medium",
+     "fix": "<agent-id>-<nn>",
+     "status": "Closed in v2"
+    },
+    {
+     "gap": "Overlapping scopes without a dedupe key",
+     "evidence": "\"Use overlapping review scopes\"",
+     "wrong": "Same bug counted twice",
+     "severity": "Medium",
+     "fix": "Fingerprint field + check",
+     "status": "Closed in v2"
+    },
+    {
+     "gap": "No mechanism for cross-domain findings",
+     "evidence": "\"Involve the relevant agents\"",
+     "wrong": "Subagents already discarded",
+     "severity": "Medium",
+     "fix": "Boundary-tracer brief",
+     "status": "Closed in v2"
+    },
+    {
+     "gap": "Partial completion reported as yes or no",
+     "evidence": "\"Report that it could not complete it\"",
+     "wrong": "Lead cannot tell what was read",
+     "severity": "Medium",
+     "fix": "reviewed_paths / not_reviewed",
+     "status": "Closed in v2"
+    },
+    {
+     "gap": "Game of telephone",
+     "evidence": "Results flow through the lead",
+     "wrong": "Evidence degrades each hop",
+     "severity": "Medium",
+     "fix": "Workers write files, return paths",
+     "status": "Closed in v2"
+    },
+    {
+     "gap": "One model and effort for every role",
+     "evidence": "No per-role guidance",
+     "wrong": "Wasted or insufficient effort",
+     "severity": "Low",
+     "fix": "Effort per role",
+     "status": "Open"
+    }
+   ]
+  },
+  {
+   "name": "Verification and judging",
+   "prefix": "VF",
+   "gaps": [
+    {
+     "gap": "Lead judges its own correlation",
+     "evidence": "Phases 9 and 10 both the lead's",
+     "wrong": "Least impartial agent confirms",
+     "severity": "Medium",
+     "fix": "Judge subagents",
+     "status": "Partly"
+    },
+    {
+     "gap": "No calibration examples",
+     "evidence": "No worked verdicts",
+     "wrong": "Line drawn differently each run",
+     "severity": "High",
+     "fix": "Canonical examples; log tuning",
+     "status": "Open"
+    },
+    {
+     "gap": "No counterweight to the sceptic",
+     "evidence": "\"Challenge every finding\"",
+     "wrong": "Real bugs killed by imagined defences",
+     "severity": "Medium",
+     "fix": "Burden stated both ways in judge brief",
+     "status": "Closed in v2"
+    },
+    {
+     "gap": "NEEDS VERIFICATION has no exit",
+     "evidence": "Bucket only",
+     "wrong": "Items sit indefinitely",
+     "severity": "Medium",
+     "fix": "Each lists the settling test",
+     "status": "Closed in v2"
+    },
+    {
+     "gap": "Static reading can mark CONFIRMED",
+     "evidence": "\"Static evidence may be sufficient\"",
+     "wrong": "Plausible but wrong reasoning ships",
+     "severity": "High",
+     "fix": "CONFIRMED needs repro or unanimous judges",
+     "status": "Closed in v2"
+    },
+    {
+     "gap": "Run-to-run variance ignored",
+     "evidence": "One verdict per finding",
+     "wrong": "Two runs, two reports",
+     "severity": "Medium",
+     "fix": "Majority vote; track agreement",
+     "status": "Partly"
+    },
+    {
+     "gap": "Severity without business context",
+     "evidence": "Generic rubric",
+     "wrong": "Checkout and admin bugs rated alike",
+     "severity": "Medium",
+     "fix": "Criticality map input",
+     "status": "Partly"
+    },
+    {
+     "gap": "No false-positive feedback loop",
+     "evidence": "Nothing after the report",
+     "wrong": "Skill never learns",
+     "severity": "Medium",
+     "fix": "Log triage; add precedents",
+     "status": "Open"
+    },
+    {
+     "gap": "Second-pass inputs unspecified",
+     "evidence": "\"Assume obvious bugs found\"",
+     "wrong": "Anchoring or rework",
+     "severity": "Medium",
+     "fix": "Pass bug classes, not findings",
+     "status": "Closed in v2"
+    }
+   ]
+  },
+  {
+   "name": "Test oracle and requirements",
+   "prefix": "OR",
+   "gaps": [
+    {
+     "gap": "No requirements input",
+     "evidence": "Repo and docs only",
+     "wrong": "Consistent wrong business rules pass",
+     "severity": "High",
+     "fix": "L7 oracle intake",
+     "status": "Partly"
+    },
+    {
+     "gap": "Docs distrusted with nothing in their place",
+     "evidence": "\"Do not assume documentation is correct\"",
+     "wrong": "Code wins by default",
+     "severity": "High",
+     "fix": "Report code–doc disagreements",
+     "status": "Open"
+    },
+    {
+     "gap": "\"Is it intentional?\" has no source",
+     "evidence": "Phases 9, 10, criterion 6",
+     "wrong": "Real bugs rejected as intentional",
+     "severity": "High",
+     "fix": "intent: unknown → NEEDS VERIFICATION",
+     "status": "Closed in v2"
+    },
+    {
+     "gap": "Clarification forbidden",
+     "evidence": "\"Do not ask me…\"",
+     "wrong": "Ambiguity silently resolved",
+     "severity": "Medium",
+     "fix": "Run parameters up front",
+     "status": "Partly"
+    },
+    {
+     "gap": "No business-rule catalogue",
+     "evidence": "Rules never written down",
+     "wrong": "Rediscovered each run",
+     "severity": "Low",
+     "fix": "Emit a rules catalogue",
+     "status": "Open"
+    }
+   ]
+  },
+  {
+   "name": "Dynamic testing and environment",
+   "prefix": "DY",
+   "gaps": [
+    {
+     "gap": "No environment bootstrap",
+     "evidence": "No setup step",
+     "wrong": "Audit silently stays static",
+     "severity": "High",
+     "fix": "Record setup in .audit/setup.md",
+     "status": "Partly"
+    },
+    {
+     "gap": "Never exercises the running product",
+     "evidence": "No browser or live API",
+     "wrong": "Wiring and routing bugs missed",
+     "severity": "High",
+     "fix": "L6 dynamic verifier",
+     "status": "Open"
+    },
+    {
+     "gap": "No flaky-test policy",
+     "evidence": "\"Run relevant existing tests\"",
+     "wrong": "Flakes read as bugs",
+     "severity": "Medium",
+     "fix": "Re-run once; record flakes",
+     "status": "Closed in v2"
+    },
+    {
+     "gap": "No coverage measurement",
+     "evidence": "Coverage judged by reading",
+     "wrong": "Test-gap claims unsupported",
+     "severity": "Medium",
+     "fix": "Line/branch coverage",
+     "status": "Open"
+    },
+    {
+     "gap": "\"Tests could pass while broken\" untested",
+     "evidence": "Phase 8 question only",
+     "wrong": "Weak assertions unnoticed",
+     "severity": "Medium",
+     "fix": "Mutation testing",
+     "status": "Open"
+    },
+    {
+     "gap": "Temporary tests have no home",
+     "evidence": "\"You may create temporary tests\"",
+     "wrong": "Leftovers committed",
+     "severity": "Medium",
+     "fix": ".audit/ in a throwaway copy",
+     "status": "Closed in v2"
+    },
+    {
+     "gap": "Concurrency only argued statically",
+     "evidence": "Race lists in Phases 5, 11",
+     "wrong": "Least checkable claims",
+     "severity": "Medium",
+     "fix": "Stress harness",
+     "status": "Open"
+    },
+    {
+     "gap": "External integrations unexercisable",
+     "evidence": "No sandbox guidance",
+     "wrong": "Tested against real providers",
+     "severity": "Medium",
+     "fix": "Mocks and sandboxes only",
+     "status": "Closed in v2"
+    },
+    {
+     "gap": "No time box on test runs",
+     "evidence": "Not mentioned",
+     "wrong": "Suites eat the budget",
+     "severity": "Low",
+     "fix": "Shard-targeted, time-boxed",
+     "status": "Closed in v2"
+    }
+   ]
+  },
+  {
+   "name": "QA scope breadth",
+   "prefix": "QS",
+   "gaps": [
+    {
+     "gap": "Security out of scope",
+     "evidence": "\"Do NOT focus primarily on… security\"",
+     "wrong": "Vulnerabilities unreported",
+     "severity": "High",
+     "fix": "Pair with a security skill; declared",
+     "status": "Partly"
+    },
+    {
+     "gap": "Performance and load",
+     "evidence": "Not mentioned",
+     "wrong": "Slow paths pass as correct",
+     "severity": "Medium",
+     "fix": "Separate skill",
+     "status": "Open"
+    },
+    {
+     "gap": "Accessibility",
+     "evidence": "Not mentioned",
+     "wrong": "a11y failures ship",
+     "severity": "Medium",
+     "fix": "Separate audit",
+     "status": "Open"
+    },
+    {
+     "gap": "UX and visual correctness",
+     "evidence": "Not mentioned",
+     "wrong": "Broken layouts invisible",
+     "severity": "Medium",
+     "fix": "Browser review",
+     "status": "Open"
+    },
+    {
+     "gap": "i18n and time zones",
+     "evidence": "One line in second pass",
+     "wrong": "Locale and DST bugs",
+     "severity": "Low",
+     "fix": "Checklist addition",
+     "status": "Open"
+    },
+    {
+     "gap": "Compatibility",
+     "evidence": "Not mentioned",
+     "wrong": "Version and device bugs",
+     "severity": "Medium",
+     "fix": "Version matrix",
+     "status": "Open"
+    },
+    {
+     "gap": "Migration rollout and rollback",
+     "evidence": "Migrations inspected only",
+     "wrong": "Irreversible migrations pass",
+     "severity": "Medium",
+     "fix": "Migrate/rollback on fixture DB",
+     "status": "Open"
+    },
+    {
+     "gap": "Config and feature-flag combinations",
+     "evidence": "Boundary named once",
+     "wrong": "Prod-only bugs missed",
+     "severity": "Medium",
+     "fix": "Enumerate environments and flags",
+     "status": "Open"
+    },
+    {
+     "gap": "Observability",
+     "evidence": "Not mentioned",
+     "wrong": "Swallowed failures",
+     "severity": "Low",
+     "fix": "Check error paths log",
+     "status": "Open"
+    },
+    {
+     "gap": "Mobile, desktop, offline clients",
+     "evidence": "Frontend assumed web",
+     "wrong": "Sync conflicts missed",
+     "severity": "Low",
+     "fix": "Client lenses",
+     "status": "Open"
+    },
+    {
+     "gap": "AI features in the product",
+     "evidence": "Not mentioned",
+     "wrong": "Non-deterministic outputs unchecked",
+     "severity": "Low",
+     "fix": "Eval-style tests",
+     "status": "Open"
+    }
+   ]
+  },
+  {
+   "name": "Cost, effort and termination",
+   "prefix": "CT",
+   "gaps": [
+    {
+     "gap": "No budget or time cap",
+     "evidence": "\"Do not sacrifice coverage for speed\"",
+     "wrong": "Ends when money runs out",
+     "severity": "High",
+     "fix": "Budget parameter; INCOMPLETE exit",
+     "status": "Closed in v2"
+    },
+    {
+     "gap": "Thresholds undefined",
+     "evidence": "\"Significant\" ×19, \"major\" ×17",
+     "wrong": "Gate cannot be falsified",
+     "severity": "High",
+     "fix": "Default thresholds",
+     "status": "Closed in v2"
+    },
+    {
+     "gap": "Diminishing returns self-assessed",
+     "evidence": "\"Explicitly ask: are there still…\"",
+     "wrong": "Model answers its own question",
+     "severity": "Medium",
+     "fix": "Yield per pass and shard",
+     "status": "Closed in v2"
+    },
+    {
+     "gap": "No effort-scaling rules",
+     "evidence": "\"Allocate agents dynamically\"",
+     "wrong": "Too few or too many agents",
+     "severity": "Medium",
+     "fix": "Wave size default",
+     "status": "Partly"
+    },
+    {
+     "gap": "Cost not reported",
+     "evidence": "Report covers LOC, agents, passes",
+     "wrong": "Value cannot be judged",
+     "severity": "Low",
+     "fix": "Cost per phase",
+     "status": "Open"
+    }
+   ]
+  },
+  {
+   "name": "Safety, security and governance",
+   "prefix": "SG",
+   "gaps": [
+    {
+     "gap": "Repo text not fenced",
+     "evidence": "READMEs, comments read as context",
+     "wrong": "A comment steers agents",
+     "severity": "High",
+     "fix": "Untrusted-input rule in every brief",
+     "status": "Closed in v2"
+    },
+    {
+     "gap": "Same tools for every role",
+     "evidence": "No per-role list",
+     "wrong": "Over-privileged roles",
+     "severity": "Medium",
+     "fix": "Tools per brief",
+     "status": "Closed in v2"
+    },
+    {
+     "gap": "Tests may hit real systems",
+     "evidence": "\"Run relevant existing tests\"",
+     "wrong": "Payments, emails, shared DBs",
+     "severity": "High",
+     "fix": "Sandbox credentials; throwaway copy",
+     "status": "Closed in v2"
+    },
+    {
+     "gap": "Artifacts in the working tree",
+     "evidence": "\"Temporary… if useful\"",
+     "wrong": "Committed by accident",
+     "severity": "Medium",
+     "fix": ".audit/ only",
+     "status": "Closed in v2"
+    },
+    {
+     "gap": "Secrets leak into the report",
+     "evidence": "\"Inspect configuration\"; snippets",
+     "wrong": "Keys in shared reports",
+     "severity": "High",
+     "fix": "Redaction rule",
+     "status": "Closed in v2"
+    },
+    {
+     "gap": "No data-handling statement",
+     "evidence": "All files readable",
+     "wrong": "PII sent to the model",
+     "severity": "Medium",
+     "fix": "Schema-only reads of data files",
+     "status": "Closed in v2"
+    },
+    {
+     "gap": "No command deny list",
+     "evidence": "Scripts and CLIs not ruled out",
+     "wrong": "Reset or migrate run as a repro",
+     "severity": "Medium",
+     "fix": "block_destructive.sh hook",
+     "status": "Closed in v2"
+    },
+    {
+     "gap": "No audit trail",
+     "evidence": "Not mentioned",
+     "wrong": "No record of actions",
+     "severity": "Low",
+     "fix": ".audit/commands.log",
+     "status": "Closed in v2"
+    }
+   ]
+  },
+  {
+   "name": "Output, reporting and integration",
+   "prefix": "OP",
+   "gaps": [
+    {
+     "gap": "Markdown is the only output",
+     "evidence": "Report template only",
+     "wrong": "Nothing for CI",
+     "severity": "Medium",
+     "fix": "JSON returns kept",
+     "status": "Partly"
+    },
+    {
+     "gap": "No ticket export",
+     "evidence": "Not mentioned",
+     "wrong": "Findings retyped",
+     "severity": "Medium",
+     "fix": "Tracker export",
+     "status": "Open"
+    },
+    {
+     "gap": "One audience",
+     "evidence": "Single report",
+     "wrong": "Wrong depth for each reader",
+     "severity": "Low",
+     "fix": "Summary + detail views",
+     "status": "Open"
+    },
+    {
+     "gap": "Line refs are not permalinks",
+     "evidence": "\"Exact file paths and line numbers\"",
+     "wrong": "Links break next commit",
+     "severity": "Medium",
+     "fix": "path:lines@sha",
+     "status": "Closed in v2"
+    },
+    {
+     "gap": "No size control",
+     "evidence": "Full card for every finding",
+     "wrong": "Unreadable report",
+     "severity": "Low",
+     "fix": "Full cards for Critical/High",
+     "status": "Open"
+    },
+    {
+     "gap": "No regression test per finding",
+     "evidence": "Fix only",
+     "wrong": "Reintroductions uncaught",
+     "severity": "Medium",
+     "fix": "Repro path per CONFIRMED",
+     "status": "Closed in v2"
+    },
+    {
+     "gap": "Findings not linked to repros",
+     "evidence": "Separate tables",
+     "wrong": "Proof not runnable",
+     "severity": "Medium",
+     "fix": ".audit/repros/<id>/",
+     "status": "Closed in v2"
+    },
+    {
+     "gap": "No human triage step",
+     "evidence": "Report ends pipeline",
+     "wrong": "Decisions lost",
+     "severity": "Medium",
+     "fix": "Triage status",
+     "status": "Open"
+    }
+   ]
+  },
+  {
+   "name": "Continuous use and maintenance",
+   "prefix": "CM",
+   "gaps": [
+    {
+     "gap": "No diff or PR mode",
+     "evidence": "Whole repo only",
+     "wrong": "Full re-audit each release",
+     "severity": "High",
+     "fix": "L8 diff mode",
+     "status": "Open"
+    },
+    {
+     "gap": "No baseline or suppression list",
+     "evidence": "Not mentioned",
+     "wrong": "Known issues re-reported",
+     "severity": "Medium",
+     "fix": "Baseline by fingerprint",
+     "status": "Open"
+    },
+    {
+     "gap": "No trend tracking",
+     "evidence": "Each report alone",
+     "wrong": "No improvement signal",
+     "severity": "Low",
+     "fix": "Store run summaries",
+     "status": "Open"
+    },
+    {
+     "gap": "No re-test after model upgrades",
+     "evidence": "No model named",
+     "wrong": "Stale rules, over-triggering",
+     "severity": "Medium",
+     "fix": "Re-run evals per model",
+     "status": "Partly"
+    },
+    {
+     "gap": "No version or owner",
+     "evidence": "A document, not an artifact",
+     "wrong": "Copies diverge",
+     "severity": "Low",
+     "fix": "Versioned skill",
+     "status": "Closed in v2"
+    },
+    {
+     "gap": "No trigger or schedule",
+     "evidence": "Started by hand",
+     "wrong": "Audits forgotten",
+     "severity": "Low",
+     "fix": "Nightly or pre-release job",
+     "status": "Open"
+    }
+   ]
+  },
+  {
+   "name": "Skill packaging and evaluation",
+   "prefix": "SK",
+   "gaps": [
+    {
+     "gap": "No skill frontmatter",
+     "evidence": "No name or description",
+     "wrong": "Cannot auto-trigger",
+     "severity": "Medium",
+     "fix": "SKILL.md frontmatter",
+     "status": "Closed in v2"
+    },
+    {
+     "gap": "One 1,819-line file",
+     "evidence": "Everything inline",
+     "wrong": "Context cost every load",
+     "severity": "Medium",
+     "fix": "SKILL.md + references/",
+     "status": "Closed in v2"
+    },
+    {
+     "gap": "No bundled scripts",
+     "evidence": "Prose for fragile steps",
+     "wrong": "Re-improvised each run",
+     "severity": "Medium",
+     "fix": "Three scripts",
+     "status": "Closed in v2"
+    },
+    {
+     "gap": "No evaluations",
+     "evidence": "No test repos or baseline",
+     "wrong": "Effectiveness unknown",
+     "severity": "High",
+     "fix": "evals.json (start); L9 harness",
+     "status": "Partly"
+    },
+    {
+     "gap": "No worked examples",
+     "evidence": "Templates only",
+     "wrong": "Variable output quality",
+     "severity": "Medium",
+     "fix": "Exemplary finding and rejection",
+     "status": "Open"
+    },
+    {
+     "gap": "Laundry-list checklists",
+     "evidence": "~90 taxonomy items",
+     "wrong": "Anthropic advises against",
+     "severity": "Medium",
+     "fix": "Worker-only reference files",
+     "status": "Partly"
+    },
+    {
+     "gap": "No model or effort guidance",
+     "evidence": "Not mentioned",
+     "wrong": "Behaviour shifts silently",
+     "severity": "Low",
+     "fix": "\"Tested with\" note",
+     "status": "Open"
+    }
+   ]
+  },
+  {
+   "name": "Prompt craft",
+   "prefix": "PC",
+   "gaps": [
+    {
+     "gap": "Completion and validation rules repeated",
+     "evidence": "Gate ×3; validation ×3",
+     "wrong": "Lists drift when edited",
+     "severity": "Medium",
+     "fix": "Canonical gate; merged checklist",
+     "status": "Partly"
+    },
+    {
+     "gap": "Heavy emphasis",
+     "evidence": "149 ALL-CAPS, 38 negatives",
+     "wrong": "Over-reaction in current models",
+     "severity": "Low",
+     "fix": "Soften (deliberately not done)",
+     "status": "Open"
+    },
+    {
+     "gap": "Two confidence scales",
+     "evidence": "3 vs 2 levels",
+     "wrong": "\"High Confidence\" undefined",
+     "severity": "Low",
+     "fix": "One scale",
+     "status": "Closed in v2"
+    },
+    {
+     "gap": "Naming and file loose ends",
+     "evidence": "\"Phase 12\"; findings.md",
+     "wrong": "Confusion",
+     "severity": "Low",
+     "fix": "Clarified in v2 notes",
+     "status": "Closed in v2"
+    }
+   ]
+  }
+ ],
+ "top": [
+  [
+   "SG-03",
+   "Damage outside the system"
+  ],
+  [
+   "SG-05",
+   "Shared reports become incidents"
+  ],
+  [
+   "SG-01",
+   "One comment can redirect the audit"
+  ],
+  [
+   "DL-01",
+   "Prerequisite for every scale fix"
+  ],
+  [
+   "DL-02",
+   "Needed for dedupe and computed gates"
+  ]
+ ],
+ "checklist": [
+  [
+   "Safety",
+   [
+    "Tests run only with sandbox credentials",
+    "Destructive commands blocked by a hook"
+   ]
+  ],
+  [
+   "Contracts",
+   [
+    "Every subagent returns schema-valid JSON"
+   ]
+  ]
+ ]
+}

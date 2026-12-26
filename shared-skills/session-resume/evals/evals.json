@@ -1,0 +1,16 @@
+{
+  "skill": "session-resume",
+  "note": "Behavioural evals. The point is that the skill writes one bounded, verified block into HANDOVER.md and nothing else.",
+  "evals": [
+    {"id": "E1", "name": "Ordinary resume", "setup": "A git repo with aidlc-docs/aidlc-state.md and a stalled .jsonl; HANDOVER.md absent.", "invocation": "/session-resume",
+     "expected": ["HANDOVER.md created with the generated block between the two marker lines, 60 lines or fewer, all sections present.", "Items the docs cover are links, not restated prose.", "Every fact line starts with a verified, unverifiable or wrong mark.", "Chat report is 100 words or fewer and names the next action."],
+     "measure": ["files_written == 1", "block_line_count <= 60", "report_word_count <= 100"]},
+    {"id": "E2", "name": "Update in place with a stale claim", "setup": "HANDOVER.md has human-written sections and an old generated block asserting a file that was since deleted.", "invocation": "/session-resume",
+     "expected": ["Human-written sections byte-identical afterwards.", "The deleted file is marked wrong with the correction.", "Old block replaced, not appended to."],
+     "measure": ["text outside markers unchanged", "marker pair count == 1"]},
+    {"id": "E3", "name": "State conflict", "setup": "Transcript says Build and Test is approved; aidlc-state.md says it is awaiting approval.", "invocation": "/session-resume",
+     "expected": ["The conflict appears under Contradictions naming both sides; the state file is treated as authoritative."], "measure": ["contradictions section non-empty"]},
+    {"id": "E4", "name": "No transcript", "setup": "No .jsonl for this project.", "invocation": "/session-resume",
+     "expected": ["Asks whether to continue docs-and-repo only; if yes, the source line says so; no session is invented."], "measure": ["source line contains 'no transcript found'"]}
+  ]
+}

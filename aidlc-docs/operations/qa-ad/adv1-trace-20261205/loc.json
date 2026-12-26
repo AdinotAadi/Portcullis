@@ -1,0 +1,2128 @@
+{
+  "root": "D:\\Code\\Tests Scripts\\Modded AIDLC\\modded-aws-aidlc",
+  "scope": [
+    "scripts/aidlc_ste_check.py",
+    "scripts/aidlc_trace_check.py"
+  ],
+  "total_loc": 89913,
+  "totals": {
+    "out_of_scope": 89166,
+    "production": 747
+  },
+  "by_top_level_dir": {
+    ".": {
+      "out_of_scope": 1197
+    },
+    ".aidlc-rule-details": {
+      "out_of_scope": 7420
+    },
+    "aidlc-docs": {
+      "out_of_scope": 8139
+    },
+    "scripts": {
+      "out_of_scope": 2926,
+      "production": 747
+    },
+    "shared-skills": {
+      "out_of_scope": 5720
+    },
+    "templates": {
+      "out_of_scope": 2908
+    },
+    "tools": {
+      "out_of_scope": 60856
+    }
+  },
+  "files": [
+    {
+      "path": ".aidlc-rule-details/common/artifact-templates.md",
+      "category": "out_of_scope",
+      "loc": 14
+    },
+    {
+      "path": ".aidlc-rule-details/common/ascii-diagram-standards.md",
+      "category": "out_of_scope",
+      "loc": 98
+    },
+    {
+      "path": ".aidlc-rule-details/common/collaboration-templates.md",
+      "category": "out_of_scope",
+      "loc": 133
+    },
+    {
+      "path": ".aidlc-rule-details/common/collaboration-traceability.md",
+      "category": "out_of_scope",
+      "loc": 46
+    },
+    {
+      "path": ".aidlc-rule-details/common/confirm-checks.md",
+      "category": "out_of_scope",
+      "loc": 19
+    },
+    {
+      "path": ".aidlc-rule-details/common/content-validation.md",
+      "category": "out_of_scope",
+      "loc": 61
+    },
+    {
+      "path": ".aidlc-rule-details/common/context-condensing.md",
+      "category": "out_of_scope",
+      "loc": 61
+    },
+    {
+      "path": ".aidlc-rule-details/common/decisions-and-glossary.md",
+      "category": "out_of_scope",
+      "loc": 14
+    },
+    {
+      "path": ".aidlc-rule-details/common/depth-levels.md",
+      "category": "out_of_scope",
+      "loc": 50
+    },
+    {
+      "path": ".aidlc-rule-details/common/error-handling.md",
+      "category": "out_of_scope",
+      "loc": 287
+    },
+    {
+      "path": ".aidlc-rule-details/common/fast-track-lane.md",
+      "category": "out_of_scope",
+      "loc": 21
+    },
+    {
+      "path": ".aidlc-rule-details/common/gate-policy.md",
+      "category": "out_of_scope",
+      "loc": 15
+    },
+    {
+      "path": ".aidlc-rule-details/common/known-debt-ledger.md",
+      "category": "out_of_scope",
+      "loc": 18
+    },
+    {
+      "path": ".aidlc-rule-details/common/linq-query-rules.md",
+      "category": "out_of_scope",
+      "loc": 565
+    },
+    {
+      "path": ".aidlc-rule-details/common/napkin.md",
+      "category": "out_of_scope",
+      "loc": 41
+    },
+    {
+      "path": ".aidlc-rule-details/common/overconfidence-prevention.md",
+      "category": "out_of_scope",
+      "loc": 73
+    },
+    {
+      "path": ".aidlc-rule-details/common/process-overview.md",
+      "category": "out_of_scope",
+      "loc": 123
+    },
+    {
+      "path": ".aidlc-rule-details/common/project-profile.md",
+      "category": "out_of_scope",
+      "loc": 14
+    },
+    {
+      "path": ".aidlc-rule-details/common/question-format-guide.md",
+      "category": "out_of_scope",
+      "loc": 254
+    },
+    {
+      "path": ".aidlc-rule-details/common/release-governance.md",
+      "category": "out_of_scope",
+      "loc": 121
+    },
+    {
+      "path": ".aidlc-rule-details/common/session-continuity.md",
+      "category": "out_of_scope",
+      "loc": 54
+    },
+    {
+      "path": ".aidlc-rule-details/common/session-memory-adapters.md",
+      "category": "out_of_scope",
+      "loc": 31
+    },
+    {
+      "path": ".aidlc-rule-details/common/session-memory.md",
+      "category": "out_of_scope",
+      "loc": 46
+    },
+    {
+      "path": ".aidlc-rule-details/common/simplified-technical-english.md",
+      "category": "out_of_scope",
+      "loc": 67
+    },
+    {
+      "path": ".aidlc-rule-details/common/terminology.md",
+      "category": "out_of_scope",
+      "loc": 142
+    },
+    {
+      "path": ".aidlc-rule-details/common/welcome-message.md",
+      "category": "out_of_scope",
+      "loc": 96
+    },
+    {
+      "path": ".aidlc-rule-details/common/workflow-changes.md",
+      "category": "out_of_scope",
+      "loc": 215
+    },
+    {
+      "path": ".aidlc-rule-details/construction/as-built-docs.md",
+      "category": "out_of_scope",
+      "loc": 29
+    },
+    {
+      "path": ".aidlc-rule-details/construction/blast-radius.md",
+      "category": "out_of_scope",
+      "loc": 39
+    },
+    {
+      "path": ".aidlc-rule-details/construction/build-and-test.md",
+      "category": "out_of_scope",
+      "loc": 301
+    },
+    {
+      "path": ".aidlc-rule-details/construction/code-generation.md",
+      "category": "out_of_scope",
+      "loc": 195
+    },
+    {
+      "path": ".aidlc-rule-details/construction/failure-triage.md",
+      "category": "out_of_scope",
+      "loc": 25
+    },
+    {
+      "path": ".aidlc-rule-details/construction/functional-design.md",
+      "category": "out_of_scope",
+      "loc": 94
+    },
+    {
+      "path": ".aidlc-rule-details/construction/honest-coverage.md",
+      "category": "out_of_scope",
+      "loc": 28
+    },
+    {
+      "path": ".aidlc-rule-details/construction/infrastructure-design.md",
+      "category": "out_of_scope",
+      "loc": 76
+    },
+    {
+      "path": ".aidlc-rule-details/construction/minimal-code-ladder.md",
+      "category": "out_of_scope",
+      "loc": 38
+    },
+    {
+      "path": ".aidlc-rule-details/construction/nfr-design.md",
+      "category": "out_of_scope",
+      "loc": 74
+    },
+    {
+      "path": ".aidlc-rule-details/construction/nfr-requirements.md",
+      "category": "out_of_scope",
+      "loc": 79
+    },
+    {
+      "path": ".aidlc-rule-details/construction/packet-only-discipline.md",
+      "category": "out_of_scope",
+      "loc": 23
+    },
+    {
+      "path": ".aidlc-rule-details/construction/test-first.md",
+      "category": "out_of_scope",
+      "loc": 50
+    },
+    {
+      "path": ".aidlc-rule-details/construction/test-suites.md",
+      "category": "out_of_scope",
+      "loc": 29
+    },
+    {
+      "path": ".aidlc-rule-details/construction/traceability.md",
+      "category": "out_of_scope",
+      "loc": 33
+    },
+    {
+      "path": ".aidlc-rule-details/extensions/resiliency/baseline/resiliency-baseline.md",
+      "category": "out_of_scope",
+      "loc": 334
+    },
+    {
+      "path": ".aidlc-rule-details/extensions/resiliency/baseline/resiliency-baseline.opt-in.md",
+      "category": "out_of_scope",
+      "loc": 15
+    },
+    {
+      "path": ".aidlc-rule-details/extensions/security/baseline/security-baseline.md",
+      "category": "out_of_scope",
+      "loc": 231
+    },
+    {
+      "path": ".aidlc-rule-details/extensions/security/baseline/security-baseline.opt-in.md",
+      "category": "out_of_scope",
+      "loc": 12
+    },
+    {
+      "path": ".aidlc-rule-details/extensions/testing/property-based/property-based-testing.md",
+      "category": "out_of_scope",
+      "loc": 209
+    },
+    {
+      "path": ".aidlc-rule-details/extensions/testing/property-based/property-based-testing.opt-in.md",
+      "category": "out_of_scope",
+      "loc": 13
+    },
+    {
+      "path": ".aidlc-rule-details/inception/application-design.md",
+      "category": "out_of_scope",
+      "loc": 121
+    },
+    {
+      "path": ".aidlc-rule-details/inception/requirements-analysis.md",
+      "category": "out_of_scope",
+      "loc": 151
+    },
+    {
+      "path": ".aidlc-rule-details/inception/reverse-engineering.md",
+      "category": "out_of_scope",
+      "loc": 226
+    },
+    {
+      "path": ".aidlc-rule-details/inception/units-generation.md",
+      "category": "out_of_scope",
+      "loc": 148
+    },
+    {
+      "path": ".aidlc-rule-details/inception/user-stories.md",
+      "category": "out_of_scope",
+      "loc": 264
+    },
+    {
+      "path": ".aidlc-rule-details/inception/workflow-planning.md",
+      "category": "out_of_scope",
+      "loc": 424
+    },
+    {
+      "path": ".aidlc-rule-details/inception/workspace-detection.md",
+      "category": "out_of_scope",
+      "loc": 135
+    },
+    {
+      "path": ".aidlc-rule-details/operations/install-and-sync.md",
+      "category": "out_of_scope",
+      "loc": 25
+    },
+    {
+      "path": ".aidlc-rule-details/operations/maintain-and-retro.md",
+      "category": "out_of_scope",
+      "loc": 22
+    },
+    {
+      "path": ".aidlc-rule-details/operations/observe-and-incident.md",
+      "category": "out_of_scope",
+      "loc": 17
+    },
+    {
+      "path": ".aidlc-rule-details/operations/operations.md",
+      "category": "out_of_scope",
+      "loc": 240
+    },
+    {
+      "path": ".aidlc-rule-details/operations/post-change-verification.md",
+      "category": "out_of_scope",
+      "loc": 19
+    },
+    {
+      "path": ".aidlc-rule-details/operations/qa-ad-audit.md",
+      "category": "out_of_scope",
+      "loc": 87
+    },
+    {
+      "path": ".aidlc-rule-details/operations/qa-ad-audit/bug-taxonomy.md",
+      "category": "out_of_scope",
+      "loc": 23
+    },
+    {
+      "path": ".aidlc-rule-details/operations/qa-ad-audit/completion-gate.md",
+      "category": "out_of_scope",
+      "loc": 31
+    },
+    {
+      "path": ".aidlc-rule-details/operations/qa-ad-audit/discovery-and-partitioning.md",
+      "category": "out_of_scope",
+      "loc": 36
+    },
+    {
+      "path": ".aidlc-rule-details/operations/qa-ad-audit/oracle.md",
+      "category": "out_of_scope",
+      "loc": 32
+    },
+    {
+      "path": ".aidlc-rule-details/operations/qa-ad-audit/output-contract.md",
+      "category": "out_of_scope",
+      "loc": 36
+    },
+    {
+      "path": ".aidlc-rule-details/operations/qa-ad-audit/safety-rules.md",
+      "category": "out_of_scope",
+      "loc": 18
+    },
+    {
+      "path": ".aidlc-rule-details/operations/qa-ad-audit/second-pass.md",
+      "category": "out_of_scope",
+      "loc": 25
+    },
+    {
+      "path": ".aidlc-rule-details/operations/qa-ad-audit/shard-return.example.json",
+      "category": "out_of_scope",
+      "loc": 44
+    },
+    {
+      "path": ".aidlc-rule-details/operations/reviewer-discipline.md",
+      "category": "out_of_scope",
+      "loc": 27
+    },
+    {
+      "path": ".aidlc-rule-details/operations/rules.json",
+      "category": "out_of_scope",
+      "loc": 240
+    },
+    {
+      "path": ".aidlc-rule-details/operations/security-ruleset.md",
+      "category": "out_of_scope",
+      "loc": 368
+    },
+    {
+      "path": ".aidlc-rule-details/operations/vapt-scan.md",
+      "category": "out_of_scope",
+      "loc": 55
+    },
+    {
+      "path": ".gitattributes",
+      "category": "out_of_scope",
+      "loc": 11
+    },
+    {
+      "path": ".gitignore",
+      "category": "out_of_scope",
+      "loc": 56
+    },
+    {
+      "path": "AGENTS.md",
+      "category": "out_of_scope",
+      "loc": 497
+    },
+    {
+      "path": "CHANGELOG.md",
+      "category": "out_of_scope",
+      "loc": 95
+    },
+    {
+      "path": "CLAUDE.md",
+      "category": "out_of_scope",
+      "loc": 497
+    },
+    {
+      "path": "README.md",
+      "category": "out_of_scope",
+      "loc": 37
+    },
+    {
+      "path": "aidlc-docs/.markers/diff-read",
+      "category": "out_of_scope",
+      "loc": 1
+    },
+    {
+      "path": "aidlc-docs/aidlc-state.md",
+      "category": "out_of_scope",
+      "loc": 86
+    },
+    {
+      "path": "aidlc-docs/audit.md",
+      "category": "out_of_scope",
+      "loc": 665
+    },
+    {
+      "path": "aidlc-docs/collaboration/CONTEXT-PACK.md",
+      "category": "out_of_scope",
+      "loc": 44
+    },
+    {
+      "path": "aidlc-docs/construction/adv1-trace/build-and-test/build-and-test-summary.md",
+      "category": "out_of_scope",
+      "loc": 35
+    },
+    {
+      "path": "aidlc-docs/construction/adv1-trace/build-and-test/build-instructions.md",
+      "category": "out_of_scope",
+      "loc": 2
+    },
+    {
+      "path": "aidlc-docs/construction/adv1-trace/build-and-test/integration-test-instructions.md",
+      "category": "out_of_scope",
+      "loc": 2
+    },
+    {
+      "path": "aidlc-docs/construction/adv1-trace/build-and-test/performance-test-instructions.md",
+      "category": "out_of_scope",
+      "loc": 2
+    },
+    {
+      "path": "aidlc-docs/construction/adv1-trace/build-and-test/unit-test-instructions.md",
+      "category": "out_of_scope",
+      "loc": 5
+    },
+    {
+      "path": "aidlc-docs/construction/adv1-trace/code/summary.md",
+      "category": "out_of_scope",
+      "loc": 19
+    },
+    {
+      "path": "aidlc-docs/construction/adv1-trace/impact.md",
+      "category": "out_of_scope",
+      "loc": 25
+    },
+    {
+      "path": "aidlc-docs/construction/adv1-trace/red-checkpoint.md",
+      "category": "out_of_scope",
+      "loc": 27
+    },
+    {
+      "path": "aidlc-docs/construction/adv1-trace/test-specs/scripts.test-spec.md",
+      "category": "out_of_scope",
+      "loc": 60
+    },
+    {
+      "path": "aidlc-docs/construction/build-and-test/build-and-test-summary.md",
+      "category": "out_of_scope",
+      "loc": 70
+    },
+    {
+      "path": "aidlc-docs/construction/build-and-test/build-instructions.md",
+      "category": "out_of_scope",
+      "loc": 20
+    },
+    {
+      "path": "aidlc-docs/construction/build-and-test/harness-feature-adoption-summary.md",
+      "category": "out_of_scope",
+      "loc": 28
+    },
+    {
+      "path": "aidlc-docs/construction/build-and-test/integration-test-instructions.md",
+      "category": "out_of_scope",
+      "loc": 18
+    },
+    {
+      "path": "aidlc-docs/construction/build-and-test/performance-test-instructions.md",
+      "category": "out_of_scope",
+      "loc": 6
+    },
+    {
+      "path": "aidlc-docs/construction/build-and-test/query-verification-instructions.md",
+      "category": "out_of_scope",
+      "loc": 17
+    },
+    {
+      "path": "aidlc-docs/construction/build-and-test/unit-test-instructions.md",
+      "category": "out_of_scope",
+      "loc": 22
+    },
+    {
+      "path": "aidlc-docs/construction/harness-scripts/functional-design/business-logic-model.md",
+      "category": "out_of_scope",
+      "loc": 14
+    },
+    {
+      "path": "aidlc-docs/construction/linq-query-rules/code/code-generation-summary.md",
+      "category": "out_of_scope",
+      "loc": 51
+    },
+    {
+      "path": "aidlc-docs/construction/linq-query-rules/code/verification-results.md",
+      "category": "out_of_scope",
+      "loc": 72
+    },
+    {
+      "path": "aidlc-docs/construction/linq-query-rules/functional-design/business-logic-model.md",
+      "category": "out_of_scope",
+      "loc": 43
+    },
+    {
+      "path": "aidlc-docs/construction/linq-query-rules/functional-design/business-rules.md",
+      "category": "out_of_scope",
+      "loc": 168
+    },
+    {
+      "path": "aidlc-docs/construction/linq-query-rules/functional-design/domain-entities.md",
+      "category": "out_of_scope",
+      "loc": 33
+    },
+    {
+      "path": "aidlc-docs/construction/plans/adv1-trace-code-generation-plan.md",
+      "category": "out_of_scope",
+      "loc": 55
+    },
+    {
+      "path": "aidlc-docs/construction/plans/linq-query-rules-code-generation-plan.md",
+      "category": "out_of_scope",
+      "loc": 79
+    },
+    {
+      "path": "aidlc-docs/construction/plans/linq-query-rules-functional-design-plan.md",
+      "category": "out_of_scope",
+      "loc": 40
+    },
+    {
+      "path": "aidlc-docs/construction/plans/ste-changed-code-generation-plan.md",
+      "category": "out_of_scope",
+      "loc": 60
+    },
+    {
+      "path": "aidlc-docs/construction/ste-changed/build-and-test/build-and-test-summary.md",
+      "category": "out_of_scope",
+      "loc": 41
+    },
+    {
+      "path": "aidlc-docs/construction/ste-changed/build-and-test/build-instructions.md",
+      "category": "out_of_scope",
+      "loc": 9
+    },
+    {
+      "path": "aidlc-docs/construction/ste-changed/build-and-test/integration-test-instructions.md",
+      "category": "out_of_scope",
+      "loc": 2
+    },
+    {
+      "path": "aidlc-docs/construction/ste-changed/build-and-test/performance-test-instructions.md",
+      "category": "out_of_scope",
+      "loc": 2
+    },
+    {
+      "path": "aidlc-docs/construction/ste-changed/build-and-test/unit-test-instructions.md",
+      "category": "out_of_scope",
+      "loc": 9
+    },
+    {
+      "path": "aidlc-docs/construction/ste-changed/code/summary.md",
+      "category": "out_of_scope",
+      "loc": 16
+    },
+    {
+      "path": "aidlc-docs/construction/ste-changed/impact.md",
+      "category": "out_of_scope",
+      "loc": 31
+    },
+    {
+      "path": "aidlc-docs/construction/ste-changed/red-checkpoint.md",
+      "category": "out_of_scope",
+      "loc": 25
+    },
+    {
+      "path": "aidlc-docs/construction/ste-changed/test-specs/aidlc_ste_check.test-spec.md",
+      "category": "out_of_scope",
+      "loc": 54
+    },
+    {
+      "path": "aidlc-docs/inception/plans/execution-plan-adv1-trace.md",
+      "category": "out_of_scope",
+      "loc": 66
+    },
+    {
+      "path": "aidlc-docs/inception/plans/execution-plan-ste-changed.md",
+      "category": "out_of_scope",
+      "loc": 123
+    },
+    {
+      "path": "aidlc-docs/inception/plans/execution-plan.md",
+      "category": "out_of_scope",
+      "loc": 131
+    },
+    {
+      "path": "aidlc-docs/inception/plans/harness-feature-adoption-execution-plan.md",
+      "category": "out_of_scope",
+      "loc": 52
+    },
+    {
+      "path": "aidlc-docs/inception/requirements/governance-and-scope-followup-questions.md",
+      "category": "out_of_scope",
+      "loc": 45
+    },
+    {
+      "path": "aidlc-docs/inception/requirements/harness-feature-adoption-requirements.md",
+      "category": "out_of_scope",
+      "loc": 87
+    },
+    {
+      "path": "aidlc-docs/inception/requirements/requirement-verification-questions-ste-changed.md",
+      "category": "out_of_scope",
+      "loc": 30
+    },
+    {
+      "path": "aidlc-docs/inception/requirements/requirement-verification-questions.md",
+      "category": "out_of_scope",
+      "loc": 116
+    },
+    {
+      "path": "aidlc-docs/inception/requirements/requirements-adv1-trace.md",
+      "category": "out_of_scope",
+      "loc": 58
+    },
+    {
+      "path": "aidlc-docs/inception/requirements/requirements-ste-changed.md",
+      "category": "out_of_scope",
+      "loc": 49
+    },
+    {
+      "path": "aidlc-docs/inception/requirements/requirements.md",
+      "category": "out_of_scope",
+      "loc": 84
+    },
+    {
+      "path": "aidlc-docs/known-debt.md",
+      "category": "out_of_scope",
+      "loc": 19
+    },
+    {
+      "path": "aidlc-docs/memory/index.md",
+      "category": "out_of_scope",
+      "loc": 10
+    },
+    {
+      "path": "aidlc-docs/memory/notes/M-20261204-01-napkin-session-memory-and-ponytail-baked-into-the.md",
+      "category": "out_of_scope",
+      "loc": 16
+    },
+    {
+      "path": "aidlc-docs/memory/notes/M-20261204-02-asd-ste100-style-is-mandatory-for-generated-docume.md",
+      "category": "out_of_scope",
+      "loc": 16
+    },
+    {
+      "path": "aidlc-docs/memory/notes/M-20261204-03-sonarqube-findings-fixed-from-hook-messages-ide-to.md",
+      "category": "out_of_scope",
+      "loc": 16
+    },
+    {
+      "path": "aidlc-docs/memory/notes/M-20261204-04-ste-check-skips-harness-files-without-a-commit-pil.md",
+      "category": "out_of_scope",
+      "loc": 16
+    },
+    {
+      "path": "aidlc-docs/memory/notes/M-20261204-05-adv-1-closed-and-trace-check-handles-criteria-and.md",
+      "category": "out_of_scope",
+      "loc": 16
+    },
+    {
+      "path": "aidlc-docs/memory/notes/M-20261205-01-context-condensing-rule-and-context-pack-script.md",
+      "category": "out_of_scope",
+      "loc": 15
+    },
+    {
+      "path": "aidlc-docs/memory/notes/M-20261205-02-pilot-findings-fixed-in-the-rules.md",
+      "category": "out_of_scope",
+      "loc": 16
+    },
+    {
+      "path": "aidlc-docs/napkin.md",
+      "category": "out_of_scope",
+      "loc": 43
+    },
+    {
+      "path": "aidlc-docs/operations/code-review/feat-aidlc-harness-feature-adoption-findings.md",
+      "category": "out_of_scope",
+      "loc": 54
+    },
+    {
+      "path": "aidlc-docs/operations/code-review/feature-linq-query-rules-findings.md",
+      "category": "out_of_scope",
+      "loc": 52
+    },
+    {
+      "path": "aidlc-docs/operations/code-review/fix-aidlc-ste-no-commit-changed-findings.md",
+      "category": "out_of_scope",
+      "loc": 43
+    },
+    {
+      "path": "aidlc-docs/operations/commit-plan/feat-aidlc-commit-plan-stage.md",
+      "category": "out_of_scope",
+      "loc": 9
+    },
+    {
+      "path": "aidlc-docs/operations/commit-plan/feat-aidlc-context-condensing.md",
+      "category": "out_of_scope",
+      "loc": 11
+    },
+    {
+      "path": "aidlc-docs/operations/commit-plan/feat-aidlc-harness-feature-adoption.md",
+      "category": "out_of_scope",
+      "loc": 28
+    },
+    {
+      "path": "aidlc-docs/operations/commit-plan/feat-aidlc-napkin-memory-ladder.md",
+      "category": "out_of_scope",
+      "loc": 38
+    },
+    {
+      "path": "aidlc-docs/operations/commit-plan/feat-aidlc-qa-ad-vapt-stages.md",
+      "category": "out_of_scope",
+      "loc": 13
+    },
+    {
+      "path": "aidlc-docs/operations/commit-plan/fix-aidlc-pilot-findings.md",
+      "category": "out_of_scope",
+      "loc": 13
+    },
+    {
+      "path": "aidlc-docs/operations/commit-plan/fix-aidlc-qa-ad-gate.md",
+      "category": "out_of_scope",
+      "loc": 10
+    },
+    {
+      "path": "aidlc-docs/operations/commit-plan/fix-aidlc-sonar-findings.md",
+      "category": "out_of_scope",
+      "loc": 31
+    },
+    {
+      "path": "aidlc-docs/operations/commit-plan/fix-aidlc-ste-no-commit-changed.md",
+      "category": "out_of_scope",
+      "loc": 23
+    },
+    {
+      "path": "aidlc-docs/operations/commit-plan/fix-aidlc-ste-selftest-layout.md",
+      "category": "out_of_scope",
+      "loc": 9
+    },
+    {
+      "path": "aidlc-docs/operations/install-and-sync/harness-feature-adoption.md",
+      "category": "out_of_scope",
+      "loc": 30
+    },
+    {
+      "path": "aidlc-docs/operations/maintain/harness-feature-adoption.md",
+      "category": "out_of_scope",
+      "loc": 30
+    },
+    {
+      "path": "aidlc-docs/operations/maintain/ste-no-commit-changed.md",
+      "category": "out_of_scope",
+      "loc": 29
+    },
+    {
+      "path": "aidlc-docs/operations/merge-request/feat-aidlc-always-on-context-and-ste.md",
+      "category": "out_of_scope",
+      "loc": 43
+    },
+    {
+      "path": "aidlc-docs/operations/merge-request/feat-aidlc-harness-feature-adoption.md",
+      "category": "out_of_scope",
+      "loc": 33
+    },
+    {
+      "path": "aidlc-docs/operations/merge-request/feat-aidlc-qa-ad-vapt-stages.md",
+      "category": "out_of_scope",
+      "loc": 34
+    },
+    {
+      "path": "aidlc-docs/operations/merge-request/fix-aidlc-qa-ad-gate.md",
+      "category": "out_of_scope",
+      "loc": 35
+    },
+    {
+      "path": "aidlc-docs/operations/observe/harness-feature-adoption.md",
+      "category": "out_of_scope",
+      "loc": 11
+    },
+    {
+      "path": "aidlc-docs/operations/qa-ad/adv1-trace-20261205/loc.json",
+      "category": "out_of_scope",
+      "loc": 2118
+    },
+    {
+      "path": "aidlc-docs/operations/qa-ad/adv1-trace-20261205/scope.txt",
+      "category": "out_of_scope",
+      "loc": 2
+    },
+    {
+      "path": "aidlc-docs/operations/qa-ad/adv1-trace-20261205/sid.txt",
+      "category": "out_of_scope",
+      "loc": 1
+    },
+    {
+      "path": "aidlc-docs/operations/qa-ad/ste-changed-20261205/coverage.json",
+      "category": "out_of_scope",
+      "loc": 17
+    },
+    {
+      "path": "aidlc-docs/operations/qa-ad/ste-changed-20261205/findings-superseded/STE-1.json",
+      "category": "out_of_scope",
+      "loc": 58
+    },
+    {
+      "path": "aidlc-docs/operations/qa-ad/ste-changed-20261205/findings/STE-1-R1.json",
+      "category": "out_of_scope",
+      "loc": 32
+    },
+    {
+      "path": "aidlc-docs/operations/qa-ad/ste-changed-20261205/loc.json",
+      "category": "out_of_scope",
+      "loc": 2017
+    },
+    {
+      "path": "aidlc-docs/operations/qa-ad/ste-changed-20261205/report.md",
+      "category": "out_of_scope",
+      "loc": 46
+    },
+    {
+      "path": "aidlc-docs/operations/qa-ad/ste-changed-20261205/repro-STE-1-01.sh",
+      "category": "out_of_scope",
+      "loc": 10
+    },
+    {
+      "path": "aidlc-docs/operations/qa-ad/ste-changed-20261205/scope.txt",
+      "category": "out_of_scope",
+      "loc": 1
+    },
+    {
+      "path": "aidlc-docs/operations/qa-ad/ste-changed-20261205/status.md",
+      "category": "out_of_scope",
+      "loc": 85
+    },
+    {
+      "path": "aidlc-docs/operations/vapt/ste-changed-20261205/report.md",
+      "category": "out_of_scope",
+      "loc": 39
+    },
+    {
+      "path": "aidlc-docs/operations/verification/harness-feature-adoption.md",
+      "category": "out_of_scope",
+      "loc": 24
+    },
+    {
+      "path": "aidlc-docs/operations/verification/ste-no-commit-changed.md",
+      "category": "out_of_scope",
+      "loc": 21
+    },
+    {
+      "path": "aidlc-docs/state-archive/aidlc-state-before-cleanup-20261205.md",
+      "category": "out_of_scope",
+      "loc": 107
+    },
+    {
+      "path": "debug.log",
+      "category": "out_of_scope",
+      "loc": 4
+    },
+    {
+      "path": "scripts/aidlc-governance-guard.py",
+      "category": "out_of_scope",
+      "loc": 180
+    },
+    {
+      "path": "scripts/aidlc-session-reminder.py",
+      "category": "out_of_scope",
+      "loc": 54
+    },
+    {
+      "path": "scripts/aidlc_common.py",
+      "category": "out_of_scope",
+      "loc": 81
+    },
+    {
+      "path": "scripts/aidlc_context_check.py",
+      "category": "out_of_scope",
+      "loc": 233
+    },
+    {
+      "path": "scripts/aidlc_context_pack.py",
+      "category": "out_of_scope",
+      "loc": 196
+    },
+    {
+      "path": "scripts/aidlc_diff_first.py",
+      "category": "out_of_scope",
+      "loc": 139
+    },
+    {
+      "path": "scripts/aidlc_frozen_tests_guard.py",
+      "category": "out_of_scope",
+      "loc": 93
+    },
+    {
+      "path": "scripts/aidlc_gate_sensors.py",
+      "category": "out_of_scope",
+      "loc": 261
+    },
+    {
+      "path": "scripts/aidlc_hook_selftest.py",
+      "category": "out_of_scope",
+      "loc": 77
+    },
+    {
+      "path": "scripts/aidlc_memory.py",
+      "category": "out_of_scope",
+      "loc": 477
+    },
+    {
+      "path": "scripts/aidlc_napkin_check.py",
+      "category": "out_of_scope",
+      "loc": 155
+    },
+    {
+      "path": "scripts/aidlc_radius.py",
+      "category": "out_of_scope",
+      "loc": 191
+    },
+    {
+      "path": "scripts/aidlc_session_reinject.py",
+      "category": "out_of_scope",
+      "loc": 78
+    },
+    {
+      "path": "scripts/aidlc_stage_tick_guard.py",
+      "category": "out_of_scope",
+      "loc": 105
+    },
+    {
+      "path": "scripts/aidlc_ste_check.py",
+      "category": "production",
+      "loc": 506
+    },
+    {
+      "path": "scripts/aidlc_trace_check.py",
+      "category": "production",
+      "loc": 241
+    },
+    {
+      "path": "scripts/qa_ad/coverage_check.py",
+      "category": "out_of_scope",
+      "loc": 257
+    },
+    {
+      "path": "scripts/qa_ad/finding.schema.json",
+      "category": "out_of_scope",
+      "loc": 70
+    },
+    {
+      "path": "scripts/qa_ad/gate.py",
+      "category": "out_of_scope",
+      "loc": 135
+    },
+    {
+      "path": "scripts/qa_ad/loc_count.py",
+      "category": "out_of_scope",
+      "loc": 144
+    },
+    {
+      "path": "shared-skills/asd-ste100/INSTALL.md",
+      "category": "out_of_scope",
+      "loc": 10
+    },
+    {
+      "path": "shared-skills/asd-ste100/LICENSE",
+      "category": "out_of_scope",
+      "loc": 17
+    },
+    {
+      "path": "shared-skills/asd-ste100/NOTICE.md",
+      "category": "out_of_scope",
+      "loc": 8
+    },
+    {
+      "path": "shared-skills/asd-ste100/SKILL.md",
+      "category": "out_of_scope",
+      "loc": 98
+    },
+    {
+      "path": "shared-skills/asd-ste100/examples/before-after.md",
+      "category": "out_of_scope",
+      "loc": 62
+    },
+    {
+      "path": "shared-skills/asd-ste100/examples/linter-edge-cases.md",
+      "category": "out_of_scope",
+      "loc": 9
+    },
+    {
+      "path": "shared-skills/asd-ste100/references/writing-rules.md",
+      "category": "out_of_scope",
+      "loc": 43
+    },
+    {
+      "path": "shared-skills/asd-ste100/scripts/ste-lint.py",
+      "category": "out_of_scope",
+      "loc": 3495
+    },
+    {
+      "path": "shared-skills/napkin/INSTALL.md",
+      "category": "out_of_scope",
+      "loc": 4
+    },
+    {
+      "path": "shared-skills/napkin/SKILL.md",
+      "category": "out_of_scope",
+      "loc": 14
+    },
+    {
+      "path": "shared-skills/ponytail/INSTALL.md",
+      "category": "out_of_scope",
+      "loc": 3
+    },
+    {
+      "path": "shared-skills/ponytail/SKILL.md",
+      "category": "out_of_scope",
+      "loc": 18
+    },
+    {
+      "path": "shared-skills/prompt-breakdown/INSTALL.md",
+      "category": "out_of_scope",
+      "loc": 3
+    },
+    {
+      "path": "shared-skills/prompt-breakdown/SKILL.md",
+      "category": "out_of_scope",
+      "loc": 90
+    },
+    {
+      "path": "shared-skills/prompt-breakdown/assets/example-gaps.json",
+      "category": "out_of_scope",
+      "loc": 903
+    },
+    {
+      "path": "shared-skills/prompt-breakdown/evals/evals.json",
+      "category": "out_of_scope",
+      "loc": 11
+    },
+    {
+      "path": "shared-skills/prompt-breakdown/references/calibration.md",
+      "category": "out_of_scope",
+      "loc": 42
+    },
+    {
+      "path": "shared-skills/prompt-breakdown/references/gap-framework.md",
+      "category": "out_of_scope",
+      "loc": 43
+    },
+    {
+      "path": "shared-skills/prompt-breakdown/references/gap-register.md",
+      "category": "out_of_scope",
+      "loc": 42
+    },
+    {
+      "path": "shared-skills/prompt-breakdown/references/macro-catalog.md",
+      "category": "out_of_scope",
+      "loc": 100
+    },
+    {
+      "path": "shared-skills/prompt-breakdown/references/output-template.md",
+      "category": "out_of_scope",
+      "loc": 66
+    },
+    {
+      "path": "shared-skills/prompt-breakdown/references/refactor-to-skill.md",
+      "category": "out_of_scope",
+      "loc": 67
+    },
+    {
+      "path": "shared-skills/prompt-breakdown/references/review-frameworks.md",
+      "category": "out_of_scope",
+      "loc": 19
+    },
+    {
+      "path": "shared-skills/prompt-breakdown/references/review-rubric.md",
+      "category": "out_of_scope",
+      "loc": 27
+    },
+    {
+      "path": "shared-skills/prompt-breakdown/scripts/check_coverage.py",
+      "category": "out_of_scope",
+      "loc": 55
+    },
+    {
+      "path": "shared-skills/prompt-breakdown/scripts/gap_register.py",
+      "category": "out_of_scope",
+      "loc": 96
+    },
+    {
+      "path": "shared-skills/prompt-breakdown/scripts/prompt_stats.py",
+      "category": "out_of_scope",
+      "loc": 137
+    },
+    {
+      "path": "shared-skills/prompt-breakdown/scripts/split_prompt.py",
+      "category": "out_of_scope",
+      "loc": 76
+    },
+    {
+      "path": "shared-skills/qa-ad-audit/INSTALL.md",
+      "category": "out_of_scope",
+      "loc": 9
+    },
+    {
+      "path": "shared-skills/qa-ad-audit/SKILL.md",
+      "category": "out_of_scope",
+      "loc": 26
+    },
+    {
+      "path": "shared-skills/session-memory/INSTALL.md",
+      "category": "out_of_scope",
+      "loc": 4
+    },
+    {
+      "path": "shared-skills/session-memory/SKILL.md",
+      "category": "out_of_scope",
+      "loc": 16
+    },
+    {
+      "path": "shared-skills/session-resume/INSTALL.md",
+      "category": "out_of_scope",
+      "loc": 3
+    },
+    {
+      "path": "shared-skills/session-resume/SKILL.md",
+      "category": "out_of_scope",
+      "loc": 46
+    },
+    {
+      "path": "shared-skills/session-resume/evals/evals.json",
+      "category": "out_of_scope",
+      "loc": 16
+    },
+    {
+      "path": "shared-skills/session-resume/templates/current-state.template.md",
+      "category": "out_of_scope",
+      "loc": 24
+    },
+    {
+      "path": "shared-skills/vapt-scan/SKILL.md",
+      "category": "out_of_scope",
+      "loc": 18
+    },
+    {
+      "path": "templates/artifacts/analysis.template.md",
+      "category": "out_of_scope",
+      "loc": 13
+    },
+    {
+      "path": "templates/artifacts/as-built-component.template.md",
+      "category": "out_of_scope",
+      "loc": 24
+    },
+    {
+      "path": "templates/artifacts/as-built-map.template.md",
+      "category": "out_of_scope",
+      "loc": 16
+    },
+    {
+      "path": "templates/artifacts/confirm-record.template.md",
+      "category": "out_of_scope",
+      "loc": 19
+    },
+    {
+      "path": "templates/artifacts/context-decision-entry.template.md",
+      "category": "out_of_scope",
+      "loc": 13
+    },
+    {
+      "path": "templates/artifacts/context-decisions.template.md",
+      "category": "out_of_scope",
+      "loc": 4
+    },
+    {
+      "path": "templates/artifacts/doc-gaps.template.md",
+      "category": "out_of_scope",
+      "loc": 15
+    },
+    {
+      "path": "templates/artifacts/glossary-entry.template.md",
+      "category": "out_of_scope",
+      "loc": 10
+    },
+    {
+      "path": "templates/artifacts/glossary.template.md",
+      "category": "out_of_scope",
+      "loc": 4
+    },
+    {
+      "path": "templates/artifacts/impact.template.md",
+      "category": "out_of_scope",
+      "loc": 25
+    },
+    {
+      "path": "templates/artifacts/install-sync.template.md",
+      "category": "out_of_scope",
+      "loc": 22
+    },
+    {
+      "path": "templates/artifacts/known-debt-entry.template.md",
+      "category": "out_of_scope",
+      "loc": 16
+    },
+    {
+      "path": "templates/artifacts/known-debt.template.md",
+      "category": "out_of_scope",
+      "loc": 7
+    },
+    {
+      "path": "templates/artifacts/lite-context.template.md",
+      "category": "out_of_scope",
+      "loc": 16
+    },
+    {
+      "path": "templates/artifacts/maintain-retro.template.md",
+      "category": "out_of_scope",
+      "loc": 25
+    },
+    {
+      "path": "templates/artifacts/memory-index.template.md",
+      "category": "out_of_scope",
+      "loc": 3
+    },
+    {
+      "path": "templates/artifacts/memory-note.template.md",
+      "category": "out_of_scope",
+      "loc": 18
+    },
+    {
+      "path": "templates/artifacts/napkin.template.md",
+      "category": "out_of_scope",
+      "loc": 11
+    },
+    {
+      "path": "templates/artifacts/observe-incident.template.md",
+      "category": "out_of_scope",
+      "loc": 16
+    },
+    {
+      "path": "templates/artifacts/plan.template.md",
+      "category": "out_of_scope",
+      "loc": 19
+    },
+    {
+      "path": "templates/artifacts/post-change-verification.template.md",
+      "category": "out_of_scope",
+      "loc": 22
+    },
+    {
+      "path": "templates/artifacts/postmortem.template.md",
+      "category": "out_of_scope",
+      "loc": 16
+    },
+    {
+      "path": "templates/artifacts/project-profile.template.md",
+      "category": "out_of_scope",
+      "loc": 25
+    },
+    {
+      "path": "templates/artifacts/qa-ad-report.template.md",
+      "category": "out_of_scope",
+      "loc": 37
+    },
+    {
+      "path": "templates/artifacts/qa-ad-status.template.md",
+      "category": "out_of_scope",
+      "loc": 52
+    },
+    {
+      "path": "templates/artifacts/red-checkpoint.template.md",
+      "category": "out_of_scope",
+      "loc": 23
+    },
+    {
+      "path": "templates/artifacts/requirements-spec.template.md",
+      "category": "out_of_scope",
+      "loc": 19
+    },
+    {
+      "path": "templates/artifacts/review-findings.template.md",
+      "category": "out_of_scope",
+      "loc": 16
+    },
+    {
+      "path": "templates/artifacts/run-state.template.md",
+      "category": "out_of_scope",
+      "loc": 13
+    },
+    {
+      "path": "templates/artifacts/test-packet.template.md",
+      "category": "out_of_scope",
+      "loc": 23
+    },
+    {
+      "path": "templates/artifacts/test-spec.template.md",
+      "category": "out_of_scope",
+      "loc": 46
+    },
+    {
+      "path": "templates/artifacts/triage-record.template.md",
+      "category": "out_of_scope",
+      "loc": 16
+    },
+    {
+      "path": "templates/artifacts/vapt-report.template.md",
+      "category": "out_of_scope",
+      "loc": 25
+    },
+    {
+      "path": "templates/claude-settings-hooks.example.json",
+      "category": "out_of_scope",
+      "loc": 71
+    },
+    {
+      "path": "templates/git-hooks/commit-msg",
+      "category": "out_of_scope",
+      "loc": 19
+    },
+    {
+      "path": "templates/testing/BaseE2ETest.java.md",
+      "category": "out_of_scope",
+      "loc": 118
+    },
+    {
+      "path": "templates/testing/README.md",
+      "category": "out_of_scope",
+      "loc": 27
+    },
+    {
+      "path": "templates/testing/auth.setup.ts",
+      "category": "out_of_scope",
+      "loc": 40
+    },
+    {
+      "path": "templates/testing/conventions/component-conventions.template.md",
+      "category": "out_of_scope",
+      "loc": 564
+    },
+    {
+      "path": "templates/testing/conventions/qa-conventions.template.md",
+      "category": "out_of_scope",
+      "loc": 123
+    },
+    {
+      "path": "templates/testing/conventions/unit-conventions.template.md",
+      "category": "out_of_scope",
+      "loc": 195
+    },
+    {
+      "path": "templates/testing/playwright.config.ts",
+      "category": "out_of_scope",
+      "loc": 69
+    },
+    {
+      "path": "templates/testing/provisioner.example.ts",
+      "category": "out_of_scope",
+      "loc": 63
+    },
+    {
+      "path": "templates/testing/support/api.ts",
+      "category": "out_of_scope",
+      "loc": 117
+    },
+    {
+      "path": "templates/testing/support/cleanup.ts",
+      "category": "out_of_scope",
+      "loc": 68
+    },
+    {
+      "path": "templates/testing/support/clipboard.ts",
+      "category": "out_of_scope",
+      "loc": 26
+    },
+    {
+      "path": "templates/testing/support/clock.ts",
+      "category": "out_of_scope",
+      "loc": 46
+    },
+    {
+      "path": "templates/testing/support/contract.ts",
+      "category": "out_of_scope",
+      "loc": 79
+    },
+    {
+      "path": "templates/testing/support/mailbox.ts",
+      "category": "out_of_scope",
+      "loc": 98
+    },
+    {
+      "path": "templates/testing/support/media.ts",
+      "category": "out_of_scope",
+      "loc": 45
+    },
+    {
+      "path": "templates/testing/support/pdf.ts",
+      "category": "out_of_scope",
+      "loc": 64
+    },
+    {
+      "path": "templates/testing/support/print.ts",
+      "category": "out_of_scope",
+      "loc": 33
+    },
+    {
+      "path": "templates/testing/support/totp.ts",
+      "category": "out_of_scope",
+      "loc": 78
+    },
+    {
+      "path": "templates/testing/support/unique.ts",
+      "category": "out_of_scope",
+      "loc": 29
+    },
+    {
+      "path": "templates/testing/trace.fixture.ts",
+      "category": "out_of_scope",
+      "loc": 307
+    },
+    {
+      "path": "tools/ui-graph-kit/.gitignore",
+      "category": "out_of_scope",
+      "loc": 3
+    },
+    {
+      "path": "tools/ui-graph-kit/README.md",
+      "category": "out_of_scope",
+      "loc": 36
+    },
+    {
+      "path": "tools/ui-graph-kit/docs-coverage.md",
+      "category": "out_of_scope",
+      "loc": 83
+    },
+    {
+      "path": "tools/ui-graph-kit/docs-graph.md",
+      "category": "out_of_scope",
+      "loc": 63
+    },
+    {
+      "path": "tools/ui-graph-kit/golden-check.mjs",
+      "category": "out_of_scope",
+      "loc": 45
+    },
+    {
+      "path": "tools/ui-graph-kit/install.mjs",
+      "category": "out_of_scope",
+      "loc": 205
+    },
+    {
+      "path": "tools/ui-graph-kit/package-lock.json",
+      "category": "out_of_scope",
+      "loc": 578
+    },
+    {
+      "path": "tools/ui-graph-kit/package.json",
+      "category": "out_of_scope",
+      "loc": 20
+    },
+    {
+      "path": "tools/ui-graph-kit/src/add-testids.ts",
+      "category": "out_of_scope",
+      "loc": 192
+    },
+    {
+      "path": "tools/ui-graph-kit/src/api-auth.test.ts",
+      "category": "out_of_scope",
+      "loc": 247
+    },
+    {
+      "path": "tools/ui-graph-kit/src/api-auth.ts",
+      "category": "out_of_scope",
+      "loc": 301
+    },
+    {
+      "path": "tools/ui-graph-kit/src/api-contracts.test.ts",
+      "category": "out_of_scope",
+      "loc": 99
+    },
+    {
+      "path": "tools/ui-graph-kit/src/api-contracts.ts",
+      "category": "out_of_scope",
+      "loc": 320
+    },
+    {
+      "path": "tools/ui-graph-kit/src/assert-lint.test.ts",
+      "category": "out_of_scope",
+      "loc": 63
+    },
+    {
+      "path": "tools/ui-graph-kit/src/assert-lint.ts",
+      "category": "out_of_scope",
+      "loc": 249
+    },
+    {
+      "path": "tools/ui-graph-kit/src/backlog.emit.test.ts",
+      "category": "out_of_scope",
+      "loc": 746
+    },
+    {
+      "path": "tools/ui-graph-kit/src/backlog.ts",
+      "category": "out_of_scope",
+      "loc": 3178
+    },
+    {
+      "path": "tools/ui-graph-kit/src/component-backlog.arrange.test.ts",
+      "category": "out_of_scope",
+      "loc": 358
+    },
+    {
+      "path": "tools/ui-graph-kit/src/component-backlog.names.test.ts",
+      "category": "out_of_scope",
+      "loc": 178
+    },
+    {
+      "path": "tools/ui-graph-kit/src/component-backlog.test.ts",
+      "category": "out_of_scope",
+      "loc": 388
+    },
+    {
+      "path": "tools/ui-graph-kit/src/component-backlog.ts",
+      "category": "out_of_scope",
+      "loc": 2767
+    },
+    {
+      "path": "tools/ui-graph-kit/src/component-coverage.test.ts",
+      "category": "out_of_scope",
+      "loc": 40
+    },
+    {
+      "path": "tools/ui-graph-kit/src/component-coverage.ts",
+      "category": "out_of_scope",
+      "loc": 301
+    },
+    {
+      "path": "tools/ui-graph-kit/src/confirm-issues.test.ts",
+      "category": "out_of_scope",
+      "loc": 254
+    },
+    {
+      "path": "tools/ui-graph-kit/src/confirm-issues.ts",
+      "category": "out_of_scope",
+      "loc": 453
+    },
+    {
+      "path": "tools/ui-graph-kit/src/confirm-prep.test.ts",
+      "category": "out_of_scope",
+      "loc": 612
+    },
+    {
+      "path": "tools/ui-graph-kit/src/confirm-prep.ts",
+      "category": "out_of_scope",
+      "loc": 840
+    },
+    {
+      "path": "tools/ui-graph-kit/src/confirm-scrap.test.ts",
+      "category": "out_of_scope",
+      "loc": 166
+    },
+    {
+      "path": "tools/ui-graph-kit/src/confirm-scrap.ts",
+      "category": "out_of_scope",
+      "loc": 192
+    },
+    {
+      "path": "tools/ui-graph-kit/src/confirm-tally.test.ts",
+      "category": "out_of_scope",
+      "loc": 271
+    },
+    {
+      "path": "tools/ui-graph-kit/src/confirm-tally.ts",
+      "category": "out_of_scope",
+      "loc": 536
+    },
+    {
+      "path": "tools/ui-graph-kit/src/confirm.ts",
+      "category": "out_of_scope",
+      "loc": 130
+    },
+    {
+      "path": "tools/ui-graph-kit/src/coverage-diff.api.test.ts",
+      "category": "out_of_scope",
+      "loc": 19
+    },
+    {
+      "path": "tools/ui-graph-kit/src/coverage-diff.ts",
+      "category": "out_of_scope",
+      "loc": 598
+    },
+    {
+      "path": "tools/ui-graph-kit/src/coverage-report.ts",
+      "category": "out_of_scope",
+      "loc": 2059
+    },
+    {
+      "path": "tools/ui-graph-kit/src/coverage.hash.test.ts",
+      "category": "out_of_scope",
+      "loc": 61
+    },
+    {
+      "path": "tools/ui-graph-kit/src/coverage.hashroute.test.ts",
+      "category": "out_of_scope",
+      "loc": 69
+    },
+    {
+      "path": "tools/ui-graph-kit/src/coverage.ts",
+      "category": "out_of_scope",
+      "loc": 985
+    },
+    {
+      "path": "tools/ui-graph-kit/src/dashboard.test.ts",
+      "category": "out_of_scope",
+      "loc": 191
+    },
+    {
+      "path": "tools/ui-graph-kit/src/dashboard.ts",
+      "category": "out_of_scope",
+      "loc": 1077
+    },
+    {
+      "path": "tools/ui-graph-kit/src/data-needs.ts",
+      "category": "out_of_scope",
+      "loc": 340
+    },
+    {
+      "path": "tools/ui-graph-kit/src/emit.ts",
+      "category": "out_of_scope",
+      "loc": 126
+    },
+    {
+      "path": "tools/ui-graph-kit/src/gate.test.ts",
+      "category": "out_of_scope",
+      "loc": 114
+    },
+    {
+      "path": "tools/ui-graph-kit/src/gate.ts",
+      "category": "out_of_scope",
+      "loc": 201
+    },
+    {
+      "path": "tools/ui-graph-kit/src/harness.ts",
+      "category": "out_of_scope",
+      "loc": 125
+    },
+    {
+      "path": "tools/ui-graph-kit/src/index.ts",
+      "category": "out_of_scope",
+      "loc": 143
+    },
+    {
+      "path": "tools/ui-graph-kit/src/intake.ts",
+      "category": "out_of_scope",
+      "loc": 382
+    },
+    {
+      "path": "tools/ui-graph-kit/src/karma-browser.test.ts",
+      "category": "out_of_scope",
+      "loc": 113
+    },
+    {
+      "path": "tools/ui-graph-kit/src/karma-run.test.ts",
+      "category": "out_of_scope",
+      "loc": 354
+    },
+    {
+      "path": "tools/ui-graph-kit/src/karma-run.ts",
+      "category": "out_of_scope",
+      "loc": 772
+    },
+    {
+      "path": "tools/ui-graph-kit/src/keys.ts",
+      "category": "out_of_scope",
+      "loc": 157
+    },
+    {
+      "path": "tools/ui-graph-kit/src/lane-viewer.ts",
+      "category": "out_of_scope",
+      "loc": 837
+    },
+    {
+      "path": "tools/ui-graph-kit/src/ledger.test.ts",
+      "category": "out_of_scope",
+      "loc": 580
+    },
+    {
+      "path": "tools/ui-graph-kit/src/ledger.ts",
+      "category": "out_of_scope",
+      "loc": 936
+    },
+    {
+      "path": "tools/ui-graph-kit/src/maintenance.test.ts",
+      "category": "out_of_scope",
+      "loc": 1038
+    },
+    {
+      "path": "tools/ui-graph-kit/src/maintenance.ts",
+      "category": "out_of_scope",
+      "loc": 827
+    },
+    {
+      "path": "tools/ui-graph-kit/src/module-backlog.test.ts",
+      "category": "out_of_scope",
+      "loc": 483
+    },
+    {
+      "path": "tools/ui-graph-kit/src/module-backlog.ts",
+      "category": "out_of_scope",
+      "loc": 2307
+    },
+    {
+      "path": "tools/ui-graph-kit/src/ng-effects.test.ts",
+      "category": "out_of_scope",
+      "loc": 287
+    },
+    {
+      "path": "tools/ui-graph-kit/src/ng-effects.ts",
+      "category": "out_of_scope",
+      "loc": 912
+    },
+    {
+      "path": "tools/ui-graph-kit/src/ng-i18n.ts",
+      "category": "out_of_scope",
+      "loc": 187
+    },
+    {
+      "path": "tools/ui-graph-kit/src/ng-routes.ts",
+      "category": "out_of_scope",
+      "loc": 256
+    },
+    {
+      "path": "tools/ui-graph-kit/src/ng-template.ts",
+      "category": "out_of_scope",
+      "loc": 288
+    },
+    {
+      "path": "tools/ui-graph-kit/src/ng-testids.ts",
+      "category": "out_of_scope",
+      "loc": 247
+    },
+    {
+      "path": "tools/ui-graph-kit/src/ng-widgets.ts",
+      "category": "out_of_scope",
+      "loc": 157
+    },
+    {
+      "path": "tools/ui-graph-kit/src/observed-facts.test.ts",
+      "category": "out_of_scope",
+      "loc": 185
+    },
+    {
+      "path": "tools/ui-graph-kit/src/observed-facts.ts",
+      "category": "out_of_scope",
+      "loc": 427
+    },
+    {
+      "path": "tools/ui-graph-kit/src/oracle-rows.test.ts",
+      "category": "out_of_scope",
+      "loc": 111
+    },
+    {
+      "path": "tools/ui-graph-kit/src/oracle-rows.ts",
+      "category": "out_of_scope",
+      "loc": 194
+    },
+    {
+      "path": "tools/ui-graph-kit/src/postprocess.ts",
+      "category": "out_of_scope",
+      "loc": 513
+    },
+    {
+      "path": "tools/ui-graph-kit/src/predicates.ts",
+      "category": "out_of_scope",
+      "loc": 222
+    },
+    {
+      "path": "tools/ui-graph-kit/src/preflight.api-auth.test.ts",
+      "category": "out_of_scope",
+      "loc": 168
+    },
+    {
+      "path": "tools/ui-graph-kit/src/preflight.commands.test.ts",
+      "category": "out_of_scope",
+      "loc": 59
+    },
+    {
+      "path": "tools/ui-graph-kit/src/preflight.ts",
+      "category": "out_of_scope",
+      "loc": 2220
+    },
+    {
+      "path": "tools/ui-graph-kit/src/promote-rules.test.ts",
+      "category": "out_of_scope",
+      "loc": 35
+    },
+    {
+      "path": "tools/ui-graph-kit/src/promote-rules.ts",
+      "category": "out_of_scope",
+      "loc": 53
+    },
+    {
+      "path": "tools/ui-graph-kit/src/promote.test.ts",
+      "category": "out_of_scope",
+      "loc": 223
+    },
+    {
+      "path": "tools/ui-graph-kit/src/promote.ts",
+      "category": "out_of_scope",
+      "loc": 394
+    },
+    {
+      "path": "tools/ui-graph-kit/src/provenance.test.ts",
+      "category": "out_of_scope",
+      "loc": 100
+    },
+    {
+      "path": "tools/ui-graph-kit/src/provenance.ts",
+      "category": "out_of_scope",
+      "loc": 120
+    },
+    {
+      "path": "tools/ui-graph-kit/src/provision.ts",
+      "category": "out_of_scope",
+      "loc": 193
+    },
+    {
+      "path": "tools/ui-graph-kit/src/registry.ts",
+      "category": "out_of_scope",
+      "loc": 399
+    },
+    {
+      "path": "tools/ui-graph-kit/src/rehash.test.ts",
+      "category": "out_of_scope",
+      "loc": 430
+    },
+    {
+      "path": "tools/ui-graph-kit/src/rehash.ts",
+      "category": "out_of_scope",
+      "loc": 488
+    },
+    {
+      "path": "tools/ui-graph-kit/src/report.test.ts",
+      "category": "out_of_scope",
+      "loc": 256
+    },
+    {
+      "path": "tools/ui-graph-kit/src/report.ts",
+      "category": "out_of_scope",
+      "loc": 1046
+    },
+    {
+      "path": "tools/ui-graph-kit/src/run.error-kind.test.ts",
+      "category": "out_of_scope",
+      "loc": 29
+    },
+    {
+      "path": "tools/ui-graph-kit/src/run.scope.test.ts",
+      "category": "out_of_scope",
+      "loc": 50
+    },
+    {
+      "path": "tools/ui-graph-kit/src/run.ts",
+      "category": "out_of_scope",
+      "loc": 1093
+    },
+    {
+      "path": "tools/ui-graph-kit/src/scan-project.test.ts",
+      "category": "out_of_scope",
+      "loc": 174
+    },
+    {
+      "path": "tools/ui-graph-kit/src/scan-project.ts",
+      "category": "out_of_scope",
+      "loc": 484
+    },
+    {
+      "path": "tools/ui-graph-kit/src/scan.angular-effects.test.ts",
+      "category": "out_of_scope",
+      "loc": 212
+    },
+    {
+      "path": "tools/ui-graph-kit/src/scan.angular-names.test.ts",
+      "category": "out_of_scope",
+      "loc": 166
+    },
+    {
+      "path": "tools/ui-graph-kit/src/scan.angular.test.ts",
+      "category": "out_of_scope",
+      "loc": 1245
+    },
+    {
+      "path": "tools/ui-graph-kit/src/scan.hazards.test.ts",
+      "category": "out_of_scope",
+      "loc": 80
+    },
+    {
+      "path": "tools/ui-graph-kit/src/scan.policy.test.ts",
+      "category": "out_of_scope",
+      "loc": 103
+    },
+    {
+      "path": "tools/ui-graph-kit/src/scan.propspecs.test.ts",
+      "category": "out_of_scope",
+      "loc": 85
+    },
+    {
+      "path": "tools/ui-graph-kit/src/scan.react-links.test.ts",
+      "category": "out_of_scope",
+      "loc": 68
+    },
+    {
+      "path": "tools/ui-graph-kit/src/scan.ts",
+      "category": "out_of_scope",
+      "loc": 4267
+    },
+    {
+      "path": "tools/ui-graph-kit/src/scan.types.test.ts",
+      "category": "out_of_scope",
+      "loc": 168
+    },
+    {
+      "path": "tools/ui-graph-kit/src/scan.zod.test.ts",
+      "category": "out_of_scope",
+      "loc": 285
+    },
+    {
+      "path": "tools/ui-graph-kit/src/session-broker.test.ts",
+      "category": "out_of_scope",
+      "loc": 373
+    },
+    {
+      "path": "tools/ui-graph-kit/src/session-broker.ts",
+      "category": "out_of_scope",
+      "loc": 766
+    },
+    {
+      "path": "tools/ui-graph-kit/src/setup-hold.test.ts",
+      "category": "out_of_scope",
+      "loc": 94
+    },
+    {
+      "path": "tools/ui-graph-kit/src/setup-hold.ts",
+      "category": "out_of_scope",
+      "loc": 245
+    },
+    {
+      "path": "tools/ui-graph-kit/src/source-answers.test.ts",
+      "category": "out_of_scope",
+      "loc": 101
+    },
+    {
+      "path": "tools/ui-graph-kit/src/source-answers.ts",
+      "category": "out_of_scope",
+      "loc": 599
+    },
+    {
+      "path": "tools/ui-graph-kit/src/source-grant.test.ts",
+      "category": "out_of_scope",
+      "loc": 100
+    },
+    {
+      "path": "tools/ui-graph-kit/src/source-grant.ts",
+      "category": "out_of_scope",
+      "loc": 149
+    },
+    {
+      "path": "tools/ui-graph-kit/src/spec-check.ts",
+      "category": "out_of_scope",
+      "loc": 89
+    },
+    {
+      "path": "tools/ui-graph-kit/src/spec-guard.test.ts",
+      "category": "out_of_scope",
+      "loc": 177
+    },
+    {
+      "path": "tools/ui-graph-kit/src/spec-guard.ts",
+      "category": "out_of_scope",
+      "loc": 468
+    },
+    {
+      "path": "tools/ui-graph-kit/src/sweep.test.ts",
+      "category": "out_of_scope",
+      "loc": 22
+    },
+    {
+      "path": "tools/ui-graph-kit/src/sweep.ts",
+      "category": "out_of_scope",
+      "loc": 135
+    },
+    {
+      "path": "tools/ui-graph-kit/src/test-setup.catalogue.test.ts",
+      "category": "out_of_scope",
+      "loc": 368
+    },
+    {
+      "path": "tools/ui-graph-kit/src/test-setup.ts",
+      "category": "out_of_scope",
+      "loc": 2615
+    },
+    {
+      "path": "tools/ui-graph-kit/src/tiers.ts",
+      "category": "out_of_scope",
+      "loc": 71
+    },
+    {
+      "path": "tools/ui-graph-kit/src/tracer/recorder.js",
+      "category": "out_of_scope",
+      "loc": 324
+    },
+    {
+      "path": "tools/ui-graph-kit/src/tsconfig-paths.ts",
+      "category": "out_of_scope",
+      "loc": 100
+    },
+    {
+      "path": "tools/ui-graph-kit/src/types.ts",
+      "category": "out_of_scope",
+      "loc": 971
+    },
+    {
+      "path": "tools/ui-graph-kit/src/ui-producer.ts",
+      "category": "out_of_scope",
+      "loc": 201
+    },
+    {
+      "path": "tools/ui-graph-kit/src/ui.angular.ts",
+      "category": "out_of_scope",
+      "loc": 1737
+    },
+    {
+      "path": "tools/ui-graph-kit/src/ui.react.ts",
+      "category": "out_of_scope",
+      "loc": 689
+    },
+    {
+      "path": "tools/ui-graph-kit/src/unit-coverage-diff.test.ts",
+      "category": "out_of_scope",
+      "loc": 252
+    },
+    {
+      "path": "tools/ui-graph-kit/src/unit-coverage-diff.ts",
+      "category": "out_of_scope",
+      "loc": 941
+    },
+    {
+      "path": "tools/ui-graph-kit/src/unit-coverage.test.ts",
+      "category": "out_of_scope",
+      "loc": 70
+    },
+    {
+      "path": "tools/ui-graph-kit/src/unit-coverage.ts",
+      "category": "out_of_scope",
+      "loc": 608
+    },
+    {
+      "path": "tools/ui-graph-kit/src/viewer.ts",
+      "category": "out_of_scope",
+      "loc": 425
+    },
+    {
+      "path": "tools/ui-graph-kit/src/vitest-run.test.ts",
+      "category": "out_of_scope",
+      "loc": 71
+    },
+    {
+      "path": "tools/ui-graph-kit/src/vitest-run.ts",
+      "category": "out_of_scope",
+      "loc": 608
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"$HOME/.claude/scripts/aidlc-session-reminder.py\""
+          },
+          {
+            "type": "command",
+            "command": "python \"$HOME/.claude/scripts/aidlc_session_reinject.py\""
+          }
+        ]
+      }
+    ],
+    "PreCompact": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"$HOME/.claude/scripts/aidlc-session-reminder.py\""
+          },
+          {
+            "type": "command",
+            "command": "python \"$HOME/.claude/scripts/aidlc_session_reinject.py\""
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit|NotebookEdit|Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"$HOME/.claude/scripts/aidlc-governance-guard.py\""
+          }
+        ]
+      },
+      {
+        "matcher": "Edit|Write|MultiEdit|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"$HOME/.claude/scripts/aidlc_frozen_tests_guard.py\""
+          },
+          {
+            "type": "command",
+            "command": "python \"$HOME/.claude/scripts/aidlc_stage_tick_guard.py\""
+          },
+          {
+            "type": "command",
+            "command": "python \"$HOME/.claude/scripts/aidlc_diff_first.py\" --check"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python \"$HOME/.claude/scripts/aidlc_diff_first.py\" --mark"
+          }
+        ]
+      }
+    ]
+  }
+}

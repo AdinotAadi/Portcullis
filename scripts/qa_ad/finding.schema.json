@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "qa-ad-audit: worker return",
+  "description": "One file per worker at qa-audits/<run-id>/findings/<agent_id>.json. Checked by scripts/coverage_check.py --validate.",
+  "type": "object",
+  "required": ["agent_id", "pass", "commit_sha", "scope", "reviewed_paths", "not_reviewed", "workflows", "tests_run", "findings"],
+  "properties": {
+    "agent_id": {"type": "string", "description": "e.g. AUTH-1, AUTH-2A, BND-2"},
+    "pass": {"enum": ["first", "second", "boundary"]},
+    "commit_sha": {"type": "string", "description": "the run's audited SHA (short or full)"},
+    "scope": {"type": "array", "items": {"type": "string"}},
+    "reviewed_paths": {"type": "array", "items": {"type": "string"}, "description": "FILE paths in SCOPE actually read; no directories, no globs"},
+    "read_outside_scope": {"type": "array", "items": {"type": "string"}, "description": "optional: FILE paths OUTSIDE the scope read in full (a caller, a contract); coverage_check.py --loc lists any that loc.json does not hold as production as 'cited but unowned'"},
+    "not_reviewed": {
+      "type": "array",
+      "items": {"type": "object", "required": ["path", "reason"], "properties": {"path": {"type": "string", "description": "file, directory or glob"}, "reason": {"type": "string"}}}
+    },
+    "workflows": {
+      "type": "array",
+      "items": {"type": "object", "required": ["name", "status"], "properties": {
+        "name": {"type": "string"},
+        "status": {"enum": ["COMPLETE", "PARTIAL", "NOT_STARTED"]},
+        "notes": {"type": "string"}}}
+    },
+    "tests_run": {
+      "type": "array",
+      "items": {"type": "object", "required": ["command", "result"], "properties": {
+        "command": {"type": "string"},
+        "result": {"enum": ["pass", "fail", "error", "skipped", "flaky"]},
+        "notes": {"type": "string"}}}
+    },
+    "notes": {"type": "string", "description": "test gaps, prevented scenarios, things judges should see; not findings"},
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "severity", "confidence", "component", "files", "root_cause", "reproduction", "expected", "actual", "impact", "evidence", "fingerprint", "intent"],
+        "properties": {
+          "id": {"type": "string", "description": "<agent_id>-<nn>, e.g. AUTH-1-03"},
+          "title": {"type": "string"},
+          "severity": {"enum": ["Critical", "High", "Medium", "Low"]},
+          "confidence": {"enum": ["CONFIRMED", "HIGH_CONFIDENCE", "NEEDS_VERIFICATION"], "description": "the worker's claim; CONFIRMED requires repro_artifact. The FINAL confidence (tally.json, report) is one of $defs.final_confidence — JUDGED_UNANIMOUS is set by judge_tally.py only, never by a worker"},
+          "component": {"type": "string"},
+          "files": {"type": "array", "items": {"type": "object", "required": ["path", "lines"], "properties": {"path": {"type": "string"}, "lines": {"type": "string"}}}},
+          "workflow": {"type": "string"},
+          "root_cause": {"type": "string"},
+          "execution_flow": {"type": "string"},
+          "reproduction": {"type": "string"},
+          "expected": {"type": "string"},
+          "actual": {"type": "string"},
+          "impact": {"type": "string"},
+          "recommended_fix": {"type": "string"},
+          "evidence": {"type": "string", "description": "minimal snippet or test output; secrets redacted"},
+          "repro_artifact": {"type": "string", "description": "path under aidlc-docs/operations/qa-ad/<name>/repros/ to a failing test or script"},
+          "settles_with": {"type": "string", "description": "required when NEEDS_VERIFICATION: the exact check that would settle it"},
+          "fingerprint": {"type": "string", "description": "path:lines:root-cause-phrase, the dedupe key"},
+          "intent": {"enum": ["clear", "unknown"]}
+        }
+      }
+    }
+  },
+  "$defs": {
+    "final_confidence": {"enum": ["CONFIRMED", "JUDGED_UNANIMOUS", "HIGH_CONFIDENCE", "NEEDS_VERIFICATION"], "description": "tally.json and report: CONFIRMED = a repro that exists failed for the stated reason; JUDGED_UNANIMOUS = three judges TRUE_POSITIVE, nothing executed (references/validation.md)"},
+    "correlation": {"description": "qa-audits/<run-id>/correlation.json, written by the lead at step 6 — never a field in a worker's return",
+      "type": "object", "required": ["merges"], "properties": {"merges": {"type": "array", "items": {"type": "object", "required": ["finding", "merged_into", "reason"], "properties": {
+        "finding": {"type": "string", "description": "the duplicate's id"},
+        "merged_into": {"type": "string", "description": "the id whose judged outcome and severity it inherits"},
+        "reason": {"type": "string", "description": "same root cause — what makes them one defect"}}}}}}
+  }
+}

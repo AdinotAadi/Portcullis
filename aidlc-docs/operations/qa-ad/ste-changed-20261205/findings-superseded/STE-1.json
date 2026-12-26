@@ -1,0 +1,58 @@
+{
+  "agent_id": "STE-1",
+  "pass": "first",
+  "commit_sha": "e07eb9f+d45f657b",
+  "scope": "scripts/aidlc_ste_check.py",
+  "reviewed_paths": [
+    "scripts/aidlc_ste_check.py"
+  ],
+  "read_outside_scope": [],
+  "not_reviewed": [],
+  "workflows": [
+    {
+      "name": "--changed file selection",
+      "status": "COMPLETE"
+    },
+    {
+      "name": "no-commit harness skip",
+      "status": "COMPLETE"
+    },
+    {
+      "name": "per-file check and existing-findings baseline",
+      "status": "COMPLETE"
+    }
+  ],
+  "tests_run": [
+    "python scripts/aidlc_ste_check.py --selftest (18 cases OK)",
+    "python scripts/aidlc_hook_selftest.py (ALL OK)",
+    "manual repro: git repo with --root pointing to a subfolder (checked 0 files, QA-STE: PASS)"
+  ],
+  "notes": "First pass of one shard at Standard depth. Callers of changed_files: run() only (grep). Static reading plus the self-tests and one manual repro.",
+  "findings": [
+    {
+      "id": "STE-1-01",
+      "title": "--changed finds no file and passes when --root is a subfolder of the git repository",
+      "severity": "Medium",
+      "confidence": "CONFIRMED",
+      "component": "scripts/aidlc_ste_check.py",
+      "files": [
+        {
+          "path": "scripts/aidlc_ste_check.py",
+          "lines": "80-100"
+        }
+      ],
+      "workflow": "--changed file selection",
+      "root_cause": "git status --porcelain prints paths relative to the repository top level. The code joins them to --root, so (root / path).is_file() is false when --root is a subfolder. Every file is dropped. The harness skip (split_paths) never sees those paths either",
+      "execution_flow": "run -> select_files -> changed_files -> porcelain lines -> is_file() check fails -> empty list -> QA-STE: PASS",
+      "reproduction": "git init; mkdir -p sub/docs; write a file with a semicolon to sub/docs/a.md; run aidlc_ste_check.py --changed --root sub",
+      "expected": "The file sub/docs/a.md is checked and the check fails with 1 hard finding",
+      "actual": "checked 0 files, 0 hard, 0 diagram, QA-STE: PASS (a false pass). With --root . the same file fails correctly",
+      "impact": "A user who runs the check from a subfolder of a bigger repository gets a false pass. The old code had the same defect, the change did not add it. Normal use (the project root is the git root) is not affected",
+      "recommended_fix": "Resolve the git top level with rev-parse --show-toplevel and join the porcelain paths to it, or use the option that prints paths relative to the folder",
+      "evidence": "Manual repro run on 2026-12-05 in a temporary repository: output above",
+      "fingerprint": "scripts/aidlc_ste_check.py:80-100:porcelain path joined to subfolder root",
+      "intent": "clear",
+      "repro_artifact": "aidlc-docs/operations/qa-ad/ste-changed-20261205/repro-STE-1-01.sh"
+    }
+  ]
+}
