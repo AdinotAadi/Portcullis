@@ -1,2 +1,91 @@
 # Portcullis
-Portcullis: a learning-focused, standards-based Identity and Access Management (IAM) and Privileged Access Management (PAM) platform. Planned: MFA and passkeys, OAuth 2.0/OIDC, SCIM provisioning, role-based access, credential vaulting, just-in-time access, session recording and audit trails.
+
+Portcullis is an open-source, multi-tenant **Identity and Access Management (IAM)** and **Privileged Access Management (PAM)** platform. It is built as a standards-based learning and reference monorepo using **.NET 10 LTS**, **MySQL**, **Redis**, **Envoy**, and **React**.
+
+## Core Model: Four Pillars
+
+Portcullis is organized around the four pillars of IAM, with PAM applying all four to high-risk and privileged accounts:
+
+1. **Authentication** — Verifying human and non-human identities (Argon2id passwords, TOTP, WebAuthn/Passkeys, OIDC/OAuth 2.0).
+2. **Authorization** — Evaluating access decisions via RBAC/ABAC policies (AuthZEN-style Policy Decision Point) and time-bound Just-in-Time (JIT) leases.
+3. **Administration** — Managing multi-tenant identity lifecycles, SCIM 2.0 provisioning, joiner-mover-leaver (JML) workflows, access reviews, and credential rotation.
+4. **Audit** — Recording every authentication, policy, vault, and privileged session event in a tamper-evident, hash-chained audit trail with WORM export and session playback.
+
+---
+
+## Architecture and Stack
+
+All external traffic enters through **Envoy** as the single API gateway, routing requests to **five .NET 10 LTS microservices** and the **React + TypeScript** frontends. Services are split by security responsibility (bounded context) so sensitive primitives—such as vault encryption keys and audit log writes—remain strictly isolated.
+
+```mermaid
+flowchart TB
+  User["User / Admin Browser"] --> Envoy["Envoy API Gateway"]
+  Client["OIDC / API / SCIM Clients"] --> Envoy
+  SSH["Privileged SSH Client"] --> PamProxy
+
+  Envoy --> React["Unified React SPA (9-Dot App Switcher)"]
+  Envoy --> Identity["IdentityService (.NET 10)"]
+  Envoy --> Policy["PolicyService (.NET 10)"]
+  Envoy --> Vault["VaultService (.NET 10)"]
+  Envoy --> PamProxy["PamProxyService (.NET 10)"]
+  Envoy --> Audit["AuditService (.NET 10)"]
+
+  Identity --> Redis[("Redis (Sessions & Rate Limits)")]
+  Identity --> MySQL[("MySQL")]
+  Policy --> MySQL
+  Vault --> MySQL
+  PamProxy --> Vault
+  PamProxy --> MySQL
+  Audit --> MySQL
+  Audit --> WORM[("External WORM Storage")]
+```
+
+### Backend Microservices (.NET 10 LTS / C#)
+
+| Service | Responsibility | Security Boundary |
+|---|---|---|
+| **`IdentityService`** | Multi-tenant users/realms, Argon2id password hashing, TOTP (RFC 6238), WebAuthn/Passkeys, opaque Redis UI sessions, and OIDC/OAuth 2.0 provider (OpenIddict + PKCE) | Owns credential verifiers, MFA secrets, and signing keys |
+| **`PolicyService`** | Centralized RBAC/ABAC Policy Decision Point (AuthZEN-style), SCIM 2.0 provisioning endpoints, JML workflows, and periodic access reviews | Evaluates all entitlement and tenant-isolation checks |
+| **`VaultService`** | Privileged credential storage using AES-256-GCM envelope encryption (NIST SP 800-57) and automated/on-demand password & key rotation | Only service permitted to access master/data encryption keys |
+| **`PamProxyService`** | Just-in-Time (JIT) access approvals, break-glass emergency access, SSH/DB session proxies with recording, and Cloud STS / Web proxy brokering | Enforces time-bound leases, revokes ephemeral credentials, and records all privileged sessions |
+| **`AuditService`** | Append-only MySQL audit log with SHA-256 hash chaining and asynchronous batch shipping to external WORM object storage | Append-only; detects any tampering or row modification |
+
+### Infrastructure and Frontends
+
+- **API Gateway**: Envoy (TLS termination, routing, gateway-level API versioning/path rewriting so internal `.NET 10` services stay unversioned, rate-limiting integration, request headers)
+- **Database**: MySQL (silo-based tenant isolation with per-tenant databases/schemas per service, a control-plane Tenant Registry, and EF Core migrations run across tenant silos via a dedicated pre-deploy migrator using Expand-and-Contract)
+- **Cache & Sessions**: Redis (opaque HTTP-only UI session store, login/API rate-limit counters)
+- **Frontends**: Single unified React + TypeScript SPA hosted behind Envoy, featuring a permission-driven **9-dot App Switcher** (`My Access`, `JIT Access & Sessions`, `Approvals`, `Credential Vault`, `Identity & Policies`, `Audit & Recordings`) with `React.lazy` route-based code splitting
+
+---
+
+## Roadmap (6 Phases)
+
+1. **Phase 1 — Foundation**: Multi-tenant users, Argon2id password + TOTP/WebAuthn login, opaque Redis sessions, Envoy routing, and SHA-256 hash-chained audit log.
+2. **Phase 2 — Federation & Authorization**: OIDC/OAuth 2.0 provider (OpenIddict with PKCE and RFC 9700 compliance) and RBAC/ABAC Policy Decision Point.
+3. **Phase 3 — Lifecycle & Governance**: SCIM 2.0 provisioning, joiner-mover-leaver (JML) workflows, and periodic access reviews.
+4. **Phase 4 — PAM Vault**: Envelope-encrypted credential vault (NIST SP 800-57) and automated password/key rotation.
+5. **Phase 5 — Multi-Target JIT & Session Proxies**: Just-in-Time access approvals with automatic lease revocation across:
+   - **SSH Hosts**: Proxied SSH sessions with I/O recording
+   - **Databases (MySQL/PostgreSQL)**: Vault-generated ephemeral dynamic credentials + DB protocol proxy with query recording
+   - **Cloud Providers (AWS/GCP/Azure)**: Short-lived OIDC/SAML STS role assumption + Vault-managed temporary IAM keys
+   - **Web Applications & Custom APIs**: Ephemeral RBAC/OIDC role/scope elevation (`PolicyService` AuthZEN) + Envoy reverse-proxied sessions
+6. **Phase 6 — Hardening & Scale**: Break-glass emergency access, WORM audit sink integration, high availability, load testing, and OWASP ASVS 5.0 threat model review.
+
+---
+
+## Standards and References
+
+- **Fundamentals & Architecture**: IDPro Body of Knowledge, NIST SP 800-207 (Zero Trust), NIST SP 800-162 (ABAC), NIST SP 1800-18 (PAM)
+- **Identity & Authentication**: NIST SP 800-63-4 (63A/63B/63C), W3C WebAuthn Level 3, TOTP (RFC 6238)
+- **Federation & Tokens**: OAuth 2.0 (RFC 6749), PKCE (RFC 7636), OAuth Security BCP (RFC 9700), OpenID Connect Core, JWT (RFC 7519 / RFC 8725)
+- **Lifecycle & Authorization**: SCIM 2.0 (RFC 7643 / RFC 7644), AuthZEN Authorization API 1.0
+- **Security & Key Management**: OWASP ASVS 5.0, NIST SP 800-57 (Key Management), NIST SP 800-53 Rev. 5 (AC, IA, AU)
+
+---
+
+## Documentation
+
+- [Functional Requirements Specification (FRS)](aidlc-docs/inception/requirements/frs.md)
+- [FRS Clarification Answers](aidlc-docs/inception/requirements/frs-questions.md)
+- [FRS JIT Clarification Answers](aidlc-docs/inception/requirements/frs-questions-jit.md)

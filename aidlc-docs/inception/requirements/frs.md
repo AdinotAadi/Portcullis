@@ -2,51 +2,57 @@
 
 Status: draft
 Requirement prefixes: FR, NFR
-Source: IAM and PAM reference guide.md and owner answers in frs-questions.md
+Source: IAM and PAM reference guide.md, frs-questions.md, and frs-questions-jit.md
 Form: full
 
 ## Problem
 Given: "Build an opensource IAM/PAM solution, to learn more about the industry standards, and the fundamentals of IAM/PAM products in the industry."
-Restated: Engineers need a standards-compliant, open-source, multi-tenant IAM and PAM monorepo built on .NET 10 LTS, MySQL, Redis, Envoy, and React to unify authentication, authorization, identity lifecycle, credential vaulting, and privileged session management.
-Root cause: ASSUMPTION — Existing open-source tools split IAM (e.g., Casdoor, OpenAM) and PAM (e.g., JumpServer) into separate stacks, making it hard to study and operate an end-to-end zero-trust identity and privileged access architecture in one codebase.
+Restated: Engineers need a standards-compliant, open-source, multi-tenant IAM and PAM monorepo built on .NET 10 LTS, MySQL, Redis, Envoy, and React to unify authentication, authorization, identity lifecycle, credential vaulting, and Just-in-Time (JIT) privileged access across SSH, databases, cloud providers, web applications, and custom APIs.
+Root cause: ASSUMPTION — Existing open-source tools split IAM (e.g., Casdoor, OpenAM) and PAM (e.g., JumpServer) into separate stacks, making it hard to study and operate an end-to-end zero-trust identity and JIT privileged access architecture in one codebase.
 Affected: Platform engineers, security teams, and developers managing human and non-human identities across multi-tenant environments.
-Cost of doing nothing: Fragmented identity silos, inconsistent MFA/RBAC enforcement, unmonitored privileged access, and no unified learning reference.
+Cost of doing nothing: Fragmented identity silos, standing privileged access, inconsistent MFA/RBAC enforcement, and no unified learning reference.
 
 | ID | Metric | Baseline | Target |
 |---|---|---|---|
 | SM-1 | Authentication latency (p95, password + MFA) | unknown | <= 300 ms |
 | SM-2 | Policy decision latency (p95, AuthZEN PDP) | unknown | <= 25 ms |
 | SM-3 | Audit log tamper-detection coverage | 0% | 100% of auth and PAM events |
+| SM-4 | Standing privileged access reduction via JIT | 0% | 100% time-bound leases |
 
 ## Challenge
-Steelman: Building a unified IAM/PAM platform from first principles against NIST SP 800-63-4, OAuth 2.0/OIDC (RFC 9700), SCIM, and NIST SP 800-57 teaches every layer of modern identity security while producing a modular, production-grade reference architecture.
-Strongest objection: Implementing both full IAM and PAM in one platform risks scope creep and security bugs if cryptographic or protocol primitives are hand-rolled instead of using vetted libraries (e.g., OpenIddict).
+Steelman: Building a unified IAM/PAM platform from first principles against NIST SP 800-63-4, OAuth 2.0/OIDC (RFC 9700), SCIM, AuthZEN, and NIST SP 800-57 teaches every layer of modern identity security while eliminating standing privileges across infrastructure, databases, cloud, and apps.
+Strongest objection: Implementing both full IAM and multi-target JIT PAM in one platform risks scope creep and security bugs if cryptographic or protocol primitives are hand-rolled instead of using vetted libraries (e.g., OpenIddict).
 
 | ID | Tag | Statement | Source or owner |
 |---|---|---|---|
 | AS-1 | FACT | Backend uses .NET 10 LTS, MySQL, Redis, and Envoy gateway; frontends use React. | Owner architectural constraint |
 | AS-2 | DECISION | OIDC/OAuth 2.0 provider will use OpenIddict rather than custom protocol code. | Owner architectural decision |
 | AS-3 | ASSUMPTION | Single-region active-active MySQL + Redis deployment is sufficient for initial HA targets. | Architecture baseline |
-| AS-4 | DECISION | All 6 phases are specified in this full FRS, delivered incrementally by phase. | Owner answer Q1 (OPT-C) |
+| AS-4 | DECISION | All 6 phases and all 5 JIT target classes are specified in this full FRS, delivered incrementally by phase. | Owner answers (frs-questions.md Q1=C, frs-questions-jit.md Q1=C) |
+| AS-5 | DECISION | API versioning is handled at the Envoy gateway layer; internal .NET 10 microservices expose unversioned routes. | Owner architectural decision |
+| AS-6 | DECISION | Each microservice owns its own MySQL schema and EF Core migrations, executed via a dedicated pre-deploy migrator using Expand-and-Contract for zero-downtime changes. | Owner architectural decision |
+| AS-7 | DECISION | Tenant data uses silo-based separation: each tenant has isolated per-service MySQL databases/schemas registered in a control-plane Tenant Registry, plus namespaced Redis keys and per-tenant Vault KEKs. | Owner architectural decision |
+| AS-8 | DECISION | Frontend is a single unified React + TypeScript SPA behind Envoy with a permission-driven 9-dot App Switcher and React.lazy feature modules. | Owner architectural decision |
 
 | ID | Failure story | Early warning | Mitigation |
 |---|---|---|---|
 | PM-1 | Custom OAuth/JWT code introduces token forgery or CSRF vulnerabilities. | Security review flags non-standard token handling. | FR-7, NFR-3 (use OpenIddict + RFC 9700) |
-| PM-2 | Vault master key compromise exposes all stored privileged credentials. | Key rotation or envelope encryption is skipped. | FR-13, NFR-4 (NIST SP 800-57 envelope encryption) |
+| PM-2 | Vault master key compromise exposes all stored privileged credentials. | Key rotation or envelope encryption is skipped. | FR-11, NFR-4 (NIST SP 800-57 envelope encryption) |
 | PM-3 | Audit log is truncated or altered during an incident, destroying forensics. | Hash chain verification fails or WORM sink lags. | FR-5, FR-6 (SHA-256 chain + WORM sink) |
+| PM-4 | Expired JIT lease leaves orphaned DB user, cloud IAM key, or active proxy session. | Lease reaper job fails or revocation is not atomic. | FR-13, FR-15, FR-16, FR-17 |
 
 ## Options
 | ID | Option | Benefit | Cost | Risk | Reversible |
 |---|---|---|---|---|---|
 | OPT-A | Do nothing (study existing repos only) | Zero build effort | 0 | No hands-on architecture or .NET/React integration | Yes |
-| OPT-B | Single-service monolith MVP | Faster initial setup | Low-Medium | Tight coupling between IAM, Vault, and SSH Proxy | Partial (requires later split) |
+| OPT-B | Single-service monolith MVP | Faster initial setup | Low-Medium | Tight coupling between IAM, Vault, and JIT Proxies | Partial (requires later split) |
 | OPT-C | Multi-tenant microservices (.NET 10 + Envoy + React) | Clean domain boundaries, independent scaling, mirrors enterprise IAM/PAM | Medium-High | Higher orchestration and operational complexity | Yes (services can be co-hosted) |
 
-Recommended: OPT-C because it directly satisfies the monorepo microservice constraint (AS-1), isolates high-risk components (Vault, SSH Proxy) from general auth, and supports all 6 phases cleanly.
+Recommended: OPT-C because it directly satisfies the monorepo microservice constraint (AS-1), isolates high-risk components (Vault, Proxies) from general auth, and supports all 6 phases and 5 JIT targets cleanly.
 
 ## Scope
-- In: Multi-tenant IAM (users, password, TOTP, WebAuthn/Passkeys, Redis sessions, JWTs, OIDC/OAuth 2.0, RBAC/ABAC, SCIM 2.0, JML, access reviews), PAM (credential vault, password rotation, JIT access with approvals, break-glass, SSH session proxy with recording), tamper-evident audit log (MySQL hash chain + WORM sink), Envoy gateway, and React Admin/User portals.
-- Won't: Custom-written OAuth/OIDC cryptography, RDP/VNC/database protocol proxies in Phase 1-5 (SSH first), or mobile native apps.
+- In: Multi-tenant IAM (users, password, TOTP, WebAuthn/Passkeys, Redis sessions, JWTs, OIDC/OAuth 2.0, RBAC/ABAC, SCIM 2.0, JML, access reviews), PAM (credential vault, password rotation, break-glass, JIT access with approvals for SSH, Databases via dynamic creds + protocol proxy, Cloud Providers via OIDC/SAML STS + temporary IAM keys, and Web Apps/Custom APIs via ephemeral RBAC/OIDC elevation + Envoy reverse proxy), tamper-evident audit log (MySQL hash chain + WORM sink), Envoy gateway, and a unified React SPA with a permission-driven 9-dot App Switcher.
+- Won't: Custom-written OAuth/OIDC cryptography, RDP/VNC desktop protocol proxies, or mobile native apps.
 
 ## Owner decisions
 | ID | Question | Decision | Source | Carried by |
@@ -56,13 +62,17 @@ Recommended: OPT-C because it directly satisfies the monorepo microservice const
 | OD-3 | Q3: Authentication Methods | Password + TOTP + WebAuthn/Passkeys | frs-questions.md Q3 = B | FR-2, FR-3 |
 | OD-4 | Q4: Session and Token Model | Both opaque Redis sessions for UI and JWTs for API clients | frs-questions.md Q4 = C | FR-4, FR-7 |
 | OD-5 | Q5: Audit Log Tamper-Evidence | External WORM/object storage sink in addition to MySQL | frs-questions.md Q5 = C | FR-5, FR-6 |
+| OD-6 | JIT Q1: Target Priority | All five targets (SSH, DB, Cloud, Web Apps, Custom APIs) as Must | frs-questions-jit.md Q1 = C | FR-13, FR-14, FR-15, FR-16, FR-17 |
+| OD-7 | JIT Q2: Database Mechanism | Both Vault dynamic DB credentials and DB protocol proxy recording | frs-questions-jit.md Q2 = C | FR-15 |
+| OD-8 | JIT Q3: Cloud Mechanism | Both OIDC/SAML STS federation and Vault temporary IAM keys | frs-questions-jit.md Q3 = C | FR-16 |
+| OD-9 | JIT Q4: Web App & API Mechanism | Both ephemeral RBAC/OIDC elevation and Envoy reverse-proxy sessions | frs-questions-jit.md Q4 = C | FR-17 |
 
 ## Users and permissions
 | Role | Can | Cannot |
 |---|---|---|
-| Tenant Admin | Manage users, roles, policies, OIDC clients, SCIM, vault items, and view audit logs within their tenant | Access other tenants' data or alter/delete audit logs |
+| Tenant Admin | Manage users, roles, policies, OIDC clients, SCIM, vault items, JIT targets, and view audit logs within their tenant | Access other tenants' data or alter/delete audit logs |
 | Approver | Approve or deny JIT privileged access requests within assigned scope | Self-approve own JIT requests |
-| Standard User | Authenticate, manage own MFA/passkeys, request JIT access, launch approved SSH sessions | View vault secrets directly or manage other users |
+| Standard User | Authenticate, manage own MFA/passkeys, request JIT access, launch approved SSH/DB/Cloud/Web sessions | View raw vault secrets directly or manage other users |
 | Break-Glass Admin | Activate emergency break-glass access with mandatory justification and dual-control alert | Bypass audit logging |
 
 ## User flows
@@ -102,34 +112,38 @@ flowchart TD
 ```
 Text alternative: Client redirects to the authorize endpoint, validates PKCE, authenticates the user, and exchanges the code for JWTs.
 
-### UF-3 JIT Privileged Access and SSH Session
-- Entry: Authenticated user requests access to a target SSH asset.
-- Main: 1. User submits JIT request with target, role, duration, and justification. 2. Approver reviews and approves request. 3. System retrieves/rotates credential from VaultService. 4. PamProxyService opens proxied SSH session, records I/O, and streams audit events.
+### UF-3 Multi-Target JIT Privileged Access Flow
+- Entry: Authenticated user requests JIT access to a target (SSH host, Database, Cloud Provider, Web App, or Custom API).
+- Main: 1. User submits JIT request with target, role/scope, duration, and justification. 2. Approver reviews and approves request. 3. System provisions target access: SSH proxy session, dynamic DB user/proxy, Cloud STS token or temp IAM key, or ephemeral OIDC/Envoy elevation. 4. System records all actions and auto-revokes access at lease expiry.
 - Alternative: User invokes Break-Glass flow for emergency access, triggering immediate high-severity alerts.
-- Exception: Request denied or expired; session is blocked and logged.
+- Exception: Request denied or expired; access is blocked, temporary credentials are revoked, and the event is logged.
 
 ```mermaid
-%% Title: JIT Privileged Access and SSH Session
+%% Title: Multi-Target JIT Privileged Access
 flowchart TD
   A[User submits JIT Request] --> B{Approved?}
   B -- No --> C[Deny and Log]
-  B -- Yes --> D[Fetch Credential from Vault]
-  D --> E[Open Proxied SSH Session]
-  E --> F[Record Session and Audit]
+  B -- Yes --> D{Target Type}
+  D -- SSH or DB --> E[Provision Dynamic Creds and Proxy]
+  D -- Cloud --> F[Issue STS Token or Temp IAM Key]
+  D -- Web or API --> G[Elevate OIDC/AuthZEN or Envoy Proxy]
+  E --> H[Record and Auto-Revoke at Expiry]
+  F --> H
+  G --> H
 ```
-Text alternative: User requests JIT access, receives approval, and connects through the SSH proxy while the session is recorded and audited.
+Text alternative: User requests JIT access, receives approval, is provisioned target-specific ephemeral access, and is automatically revoked at lease expiry.
 
 ## Experience states
 | Step or screen | Empty | Loading | Offline | Error | Partial | Success |
 |---|---|---|---|---|---|---|
 | Login / MFA | Blank tenant and credential inputs | Spinner with disabled submit button | Banner: "Network unavailable; retry" | Inline error: "Invalid credentials or MFA" | Password accepted, awaiting MFA step | Redirect to Portal dashboard |
-| Admin Console (Users/Vault) | "No records found" with Create CTA | Skeleton table rows | Cached read-only banner; writes disabled | Toast with retry action | Some microservices degraded; banner shown | Updated table with confirmation toast |
-| SSH Web Terminal | "No active sessions" | "Connecting to proxy..." | "Connection lost; reconnecting..." | "Session terminated or denied" | Terminal open, recording indicator active | Interactive SSH session with timer |
+| 9-Dot App Switcher & Admin Modules | "No records found" with Create CTA | Skeleton table rows | Cached read-only banner; writes disabled | Toast with retry action | Some microservices degraded; banner shown | Updated table with confirmation toast |
+| JIT & Session Launcher | "No active JIT leases" | "Provisioning ephemeral access..." | "Connection lost; reconnecting..." | "Lease expired or denied" | Lease active, recording/timer visible | Connected to SSH/DB/Cloud/Web target |
 
 ## Requirements
 | ID | Requirement | Priority | Source |
 |---|---|---|---|
-| FR-1 | The system shall isolate all tenants, users, roles, policies, vault items, and audit logs by `tenant_id`. | Must | OD-2 |
+| FR-1 | The system shall isolate all tenants, users, roles, policies, vault items, and audit logs using silo-based per-tenant MySQL databases, namespaced Redis keys, and per-tenant Vault KEKs keyed by `tenant_id`. | Must | OD-2, AS-7 |
 | FR-2 | When a user registers or updates a password, the system shall hash it using Argon2id and enforce NIST SP 800-63-4 complexity/breach rules. | Must | UF-1 |
 | FR-3 | The system shall support TOTP (RFC 6238) and WebAuthn/Passkeys (Level 3) for multi-factor authentication. | Must | OD-3 |
 | FR-4 | When a user authenticates via the UI, the system shall create an opaque session in Redis with an HTTP-only, TLS-only, SameSite=Lax cookie. | Must | OD-4 |
@@ -141,9 +155,12 @@ Text alternative: User requests JIT access, receives approval, and connects thro
 | FR-10 | The system shall support joiner-mover-leaver (JML) workflows and periodic access reviews to certify or revoke entitlements. | Should | Scope |
 | FR-11 | The system shall store privileged credentials using envelope encryption (NIST SP 800-57) in VaultService. | Must | PM-2 |
 | FR-12 | The system shall support automated and on-demand password/key rotation for vaulted target accounts. | Should | Scope |
-| FR-13 | When a user requests privileged access, the system shall enforce a Just-in-Time (JIT) approval workflow with time-bound leases. | Must | UF-3 |
-| FR-14 | The system shall proxy all privileged SSH sessions through PamProxyService and record session I/O for audit playback. | Must | UF-3 |
-| FR-15 | Where emergency access is required, the system shall provide a break-glass workflow that logs all actions and alerts Tenant Admins. | Should | Scope |
+| FR-13 | When a user requests privileged access, the system shall enforce a Just-in-Time (JIT) approval workflow with time-bound leases. | Must | OD-6, UF-3 |
+| FR-14 | The system shall proxy all privileged SSH sessions through PamProxyService and record session I/O for audit playback. | Must | OD-6, UF-3 |
+| FR-15 | When Database JIT is approved, the system shall provision ephemeral dynamic DB credentials via VaultService and proxy DB sessions with query recording. | Must | OD-6, OD-7 |
+| FR-16 | When Cloud Provider JIT is approved, the system shall broker short-lived OIDC/SAML STS role assumptions and Vault-managed temporary IAM keys, revoking them at lease expiry. | Must | OD-6, OD-8 |
+| FR-17 | When Web App or Custom API JIT is approved, the system shall grant ephemeral RBAC/OIDC role/scope elevation via PolicyService and enforce reverse-proxied sessions at Envoy. | Must | OD-6, OD-9 |
+| FR-18 | Where emergency access is required, the system shall provide a break-glass workflow that logs all actions and alerts Tenant Admins. | Should | Scope |
 | NFR-1 | The system shall complete password + MFA authentication within 300 ms at p95. | Should | SM-1 |
 | NFR-2 | The system shall evaluate policy decisions within 25 ms at p95. | Should | SM-2 |
 | NFR-3 | The system shall enforce OWASP ASVS 5.0 controls across all Envoy routes and .NET 10 services. | Must | PM-1 |
@@ -152,25 +169,25 @@ Text alternative: User requests JIT access, receives approval, and connects thro
 ## Decision tables
 | Inputs | Result | Precedence |
 |---|---|---|
-| Tenant suspended or user disabled | Deny access, revoke Redis session | 1 |
+| Tenant suspended or user disabled | Deny access, revoke Redis session and active JIT leases | 1 |
 | Account locked due to failed MFA/password | Deny access until lockout expires or admin unlocks | 2 |
-| Valid session/JWT + Policy ALLOW + (if PAM) active JIT lease | Allow access | 3 |
+| Valid session/JWT + Policy ALLOW + (if PAM) active JIT lease | Allow access to target (SSH, DB, Cloud, Web, API) | 3 |
 | Any other case | Deny access and log event | 4 |
 
 Lifecycle:
 Start triggers: User login (UF-1), OIDC token exchange (UF-2), or JIT approval (UF-3).
-End triggers: Explicit logout, session/JWT TTL expiration, admin revocation, or JIT lease expiration.
-At the limit: When max concurrent sessions or max JIT duration is reached, the oldest session is revoked or the SSH proxy terminates the connection.
+End triggers: Explicit logout, session/JWT TTL expiration, admin revocation, or JIT lease expiration (triggering credential/key revocation and proxy termination).
+At the limit: When max concurrent sessions or max JIT duration is reached, the oldest session is revoked or the active proxy/lease is terminated.
 
 ## Edge cases
 | ID | Class | Case | Handled by | Status |
 |---|---|---|---|---|
 | EC-1 | boundary | Empty or max-length username/password/tenant_id | FR-1, FR-2 | covered |
 | EC-2 | duplicate | Duplicate user email or SCIM externalId within same tenant | FR-1, FR-9 | covered |
-| EC-3 | concurrency | Concurrent JIT approvals or simultaneous password rotations | FR-12, FR-13 | covered |
-| EC-4 | partial-failure | WORM sink unavailable while MySQL audit write succeeds | FR-5, FR-6 | covered |
-| EC-5 | time | Clock skew on TOTP (allow +/- 1 step) or expired JIT lease mid-session | FR-3, FR-13 | covered |
-| EC-6 | permission | User attempts cross-tenant access or self-approves JIT request | FR-1, FR-8 | covered |
+| EC-3 | concurrency | Concurrent JIT approvals or simultaneous password/DB credential rotations | FR-12, FR-13, FR-15 | covered |
+| EC-4 | partial-failure | WORM sink unavailable while MySQL audit write succeeds, or cloud/DB revocation fails on lease expiry | FR-5, FR-6, FR-15, FR-16 | covered |
+| EC-5 | time | Clock skew on TOTP (allow +/- 1 step) or expired JIT lease mid-session | FR-3, FR-13, FR-14, FR-17 | covered |
+| EC-6 | permission | User attempts cross-tenant access or self-approves JIT request | FR-1, FR-8, FR-13 | covered |
 | EC-7 | volume | Burst of login/audit events exceeding normal rate | NFR-1, Limits | covered |
 | EC-8 | hostile-input | SQLi, XSS, or malformed JWT/PKCE payloads | FR-7, NFR-3 | covered |
 | EC-9 | outage | Redis unavailable during login or session check | FR-4 | covered |
@@ -182,22 +199,22 @@ At the limit: When max concurrent sessions or max JIT duration is reached, the o
 |---|---|---|---|
 | Invalid credentials or MFA | Increment failure counter, log event | "Invalid credentials or MFA" | Retry or reset password |
 | Rate limit exceeded | Return HTTP 429 from Envoy/Redis | "Too many attempts; wait before retrying" | Wait for cooldown |
-| JIT lease expired | Terminate SSH proxy session, log event | "Privileged session expired" | Submit new JIT request |
+| JIT lease expired | Terminate SSH/DB/Web proxy session, revoke dynamic creds/IAM keys | "Privileged lease expired" | Submit new JIT request |
 | WORM sink unreachable | Queue batch for retry, alert ops | No user-facing error (logged) | Background worker retries |
 
 ## Data and integration
-Reads and writes: Tenant, User, Credential/MFA, Role/Policy, Vault Secret (encrypted), JIT Request, SSH Recording, and Audit Log in MySQL; Sessions and rate-limit counters in Redis; Audit archives in external WORM object storage.
-Retention: Audit logs retained for 365 days in MySQL and per compliance policy in WORM storage; SSH recordings retained for 180 days; Redis sessions expire at TTL.
+Reads and writes: Tenant, User, Credential/MFA, Role/Policy, Vault Secret (encrypted), JIT Request/Lease, SSH/DB Recording, and Audit Log in MySQL; Sessions and rate-limit counters in Redis; Audit archives in external WORM object storage; External integrations with Cloud Provider STS/IAM APIs and target Databases.
+Retention: Audit logs retained for 365 days in MySQL and per compliance policy in WORM storage; SSH/DB recordings retained for 180 days; Redis sessions expire at TTL.
 Readers: Tenant Admins (own tenant), Auditors (read-only audit/recordings), and backend services via Envoy.
-Sensitive data: Password hashes, TOTP secrets, WebAuthn public keys, vaulted credentials, and SSH session recordings.
+Sensitive data: Password hashes, TOTP secrets, WebAuthn public keys, vaulted credentials, ephemeral DB/Cloud keys, and SSH/DB session recordings.
 
 ## Security and abuse cases
 | ID | Abuse case | Traces to | Sandbox target |
 |---|---|---|---|
-| AC-1 | Cross-tenant IDOR attempt on `/api/v1/users` or `/api/v1/vault` | FR-1, FR-8 | localhost (Envoy) |
-| AC-2 | Brute-force TOTP/password guessing bypassing rate limits | FR-2, FR-3 | localhost (IdentityService) |
-| AC-3 | Tampering with MySQL audit_log row | FR-5 | localhost (AuditService) |
-| AC-4 | Self-approval of JIT privileged access request | FR-13 | localhost (PamProxyService) |
+| ABU-1 | Cross-tenant IDOR attempt on `/users` or `/vault` | FR-1, FR-8 | localhost (Envoy) |
+| ABU-2 | Brute-force TOTP/password guessing bypassing rate limits | FR-2, FR-3 | localhost (IdentityService) |
+| ABU-3 | Tampering with MySQL audit_log row | FR-5 | localhost (AuditService) |
+| ABU-4 | Self-approval of JIT privileged access request or using expired Cloud/DB/Web lease | FR-13, FR-15, FR-16, FR-17 | localhost (PamProxyService) |
 
 ## Limits
 | Name | Value |
@@ -207,49 +224,50 @@ Sensitive data: Password hashes, TOTP secrets, WebAuthn public keys, vaulted cre
 | Access JWT TTL | 5 minutes |
 | Refresh token TTL | 24 hours |
 | Max JIT privileged session duration | 4 hours |
-| Max SSH recording chunk size | 10 MB per upload part |
+| Max SSH/DB recording chunk size | 10 MB per upload part |
 
 ## Risks
 | ID | Risk | Likelihood | Impact | Mitigation |
 |---|---|---|---|---|
-| R-1 | Scope creep across 6 phases delays Phase 1 MVP | Medium | High | Deliver phase-by-phase; lock Phase 1 behind FR-1..FR-6 |
+| R-1 | Scope creep across 6 phases and 5 JIT targets delays Phase 1 MVP | Medium | High | Deliver phase-by-phase; lock Phase 1 behind FR-1..FR-6 |
 | R-2 | Cryptographic or protocol flaw in auth/vault | Low | Critical | Use OpenIddict (FR-7) and NIST SP 800-57 envelope encryption (FR-11) |
-| R-3 | WORM sink outage causes audit log backlog | Medium | Medium | Local MySQL hash-chained log + async retry worker (FR-5, FR-6) |
+| R-3 | Orphaned ephemeral DB/Cloud credentials on network failure | Medium | High | Background lease reaper with idempotent revocation retries (FR-15, FR-16) |
 
 ## Open questions
-N/A: all 5 owner questions in `frs-questions.md` are answered and recorded in `Owner decisions`.
+N/A: all owner questions in `frs-questions.md` and `frs-questions-jit.md` are answered and recorded in `Owner decisions`.
 
 ## Acceptance criteria
-| ID | Given | When | Then | Traces to |
-|---|---|---|---|---|
-| AC-FR-1 | An authenticated user in Tenant A | The user requests a Tenant B resource or self-approves a JIT request | Envoy/Service returns HTTP 403 and logs the attempt | FR-1, FR-8, EC-6, AC-1 |
-| AC-FR-2 | A user with Argon2id password and TOTP/WebAuthn | The user submits valid credentials within 5 attempts and +/- 1 TOTP step | IdentityService creates a Redis session, sets an HTTP-only cookie, and returns 200; if Redis is down, login fails closed with 503 | FR-2, FR-3, FR-4, EC-1, EC-5, EC-9, EC-11, AC-2 |
-| AC-FR-3 | An append-only MySQL audit table and WORM sink | Events arrive or a MySQL row is altered | SHA-256 hash-chain verification detects tampering and WORM sync retries on sink outage | FR-5, FR-6, EC-4, EC-7, AC-3 |
-| AC-FR-4 | A registered OIDC client with PKCE | The client completes the auth code flow with valid inputs | OpenIddict issues a 5-minute JWT; malformed payloads return 400 | FR-7, NFR-3, EC-8 |
-| AC-FR-5 | A vaulted credential | Stored or rotated | VaultService encrypts it with AES-256-GCM envelope encryption and supports zero-downtime key rotation | FR-11, NFR-4, EC-10 |
-| AC-FR-6 | An approved JIT lease | The user connects via PamProxyService | The SSH session is recorded, concurrent approvals are serialized, and the session terminates at lease expiry | FR-13, FR-14, EC-2, EC-3, AC-4 |
+| ID | Criterion | Traces to |
+|---|---|---|
+| AC-FR-1 | Given an authenticated user in Tenant A, when the user requests a Tenant B resource or self-approves a JIT request, then Envoy/Service returns HTTP 403 and logs the attempt. | FR-1, FR-8, EC-6, ABU-1 |
+| AC-FR-2 | Given a user with Argon2id password and TOTP/WebAuthn, when the user submits valid credentials within 5 attempts and +/- 1 TOTP step, then IdentityService creates a Redis session, sets an HTTP-only cookie, and returns 200; if Redis is down, login fails closed with 503. | FR-2, FR-3, FR-4, EC-1, EC-5, EC-9, EC-11, ABU-2 |
+| AC-FR-3 | Given an append-only MySQL audit table and WORM sink, when events arrive or a MySQL row is altered, then SHA-256 hash-chain verification detects tampering and WORM sync retries on sink outage. | FR-5, FR-6, EC-4, EC-7, ABU-3 |
+| AC-FR-4 | Given a registered OIDC client with PKCE, when the client completes the auth code flow with valid inputs, then OpenIddict issues a 5-minute JWT; malformed payloads return 400. | FR-7, NFR-3, EC-8 |
+| AC-FR-5 | Given a vaulted credential, when stored or rotated, then VaultService encrypts it with AES-256-GCM envelope encryption and supports zero-downtime key rotation. | FR-11, NFR-4, EC-10 |
+| AC-FR-6 | Given an approved SSH or Database JIT lease, when the user connects via PamProxyService, then dynamic DB credentials are provisioned, the SSH/DB session is recorded, concurrent approvals are serialized, and access is revoked at lease expiry. | FR-13, FR-14, FR-15, EC-2, EC-3, ABU-4 |
+| AC-FR-7 | Given an approved Cloud or Web/API JIT lease, when the user accesses the target, then STS/temp IAM keys or OIDC/Envoy elevations are issued and automatically revoked at lease expiry. | FR-16, FR-17, EC-4, EC-5, ABU-4 |
 
 ## Self-check
-| # | Item | Answer | Evidence |
+| No | Question | Answer | Evidence |
 |---|---|---|---|
-| 1 | Problem, root cause, and metrics stated | yes | Problem section, SM-1..SM-3 |
-| 2 | Problem challenged with steelman and pre-mortem | yes | Challenge section, PM-1..PM-3 |
+| 1 | Problem, root cause, and metrics stated | yes | Problem section, SM-1..SM-4 |
+| 2 | Problem challenged with steelman and pre-mortem | yes | Challenge section, PM-1..PM-4 |
 | 3 | At least 3 options compared including do nothing | yes | Options section, OPT-A..OPT-C |
-| 4 | Form (full or spike) declared and within FR cap | yes | Form: full, 15 FRs (<= 40) |
+| 4 | Form (full or spike) declared and within FR cap | yes | Form: full, 18 FRs (<= 40) |
 | 5 | Scope In and Won't list present | yes | Scope section |
-| 6 | Owner decisions mapped to requirements | yes | Owner decisions OD-1..OD-5 |
+| 6 | Owner decisions mapped to requirements | yes | Owner decisions OD-1..OD-9 |
 | 7 | User flows have Main, Alternative, Exception, Mermaid, Text alternative | yes | UF-1..UF-3 |
 | 8 | Experience states have no empty cells | yes | Experience states table |
-| 9 | Every Must requirement has an acceptance criterion | yes | Acceptance criteria AC-FR-1..AC-FR-6 |
+| 9 | Every Must requirement has an acceptance criterion | yes | Acceptance criteria AC-FR-1..AC-FR-7 |
 | 10 | Decision tables and lifecycle present | yes | Decision tables section |
 | 11 | All 11 edge-case classes covered | yes | Edge cases EC-1..EC-11 |
 | 12 | Data retention, readers, and sensitive data stated | yes | Data and integration section |
-| 13 | Security and abuse cases traced | yes | Security and abuse cases AC-1..AC-4 |
+| 13 | Security and abuse cases traced | yes | Security and abuse cases ABU-1..ABU-4 |
 | 14 | No open questions remain | yes | Open questions: N/A |
 
 ## Handoff
-Scope lock candidates: FR-1, FR-2, FR-3, FR-4, FR-5, FR-6, FR-7, FR-8, FR-11, FR-13, FR-14, NFR-3, NFR-4
-Won't list for the scope lock: Custom-written OAuth/OIDC cryptography, RDP/VNC/database protocol proxies in Phase 1-5, mobile native apps
-Test specs: AC-FR-1, AC-FR-2, AC-FR-3, AC-FR-4, AC-FR-5, AC-FR-6
-Break test inputs: AC-1, AC-2, AC-3, AC-4
+Scope lock candidates: FR-1, FR-2, FR-3, FR-4, FR-5, FR-6, FR-7, FR-8, FR-11, FR-13, FR-14, FR-15, FR-16, FR-17, NFR-3, NFR-4
+Won't list for the scope lock: Custom-written OAuth/OIDC cryptography, RDP/VNC desktop protocol proxies, mobile native apps
+Test specs: AC-FR-1, AC-FR-2, AC-FR-3, AC-FR-4, AC-FR-5, AC-FR-6, AC-FR-7
+Break test inputs: ABU-1, ABU-2, ABU-3, ABU-4
 First unit of work: Phase 1 — IdentityService + AuditService + Envoy + React Auth UI (FR-1..FR-6)
