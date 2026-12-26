@@ -15,10 +15,11 @@ Cleaned up on 2026-12-05. The old file is in `aidlc-docs/state-archive/aidlc-sta
 - **Branch**: main, equal to origin/main at 01936a3 (fast-forward merge of fix/aidlc-adv1-trace-check, 2026-12-05)
 
 ## Change Governance
-- **Jira Ticket(s)**: N/A (standing no-ticket exception — personal project)
-- **Ticket Verification**: n/a (no ticket)
+- **Jira Ticket(s)**: N/A (GitHub Issues used instead of Jira)
+- **Issue Tracker**: GitHub Issues (`https://github.com/AdinotAadi/Portcullis/issues`)
+- **Ticket Verification**: n/a (GitHub Issues)
 - **Origin**: personal open-source IAM/PAM project (Portcullis)
-- **Exception (no ticket, no placeholders)**: the user stated on 2026-12-26: "There is no ticket for this, there never will be, as this is a personal project. Add an exception for this project. We cannot have placeholders in the MR, and the branch names." Applies to every change in Portcullis.
+- **Exception (GitHub Issues instead of Jira, no placeholders)**: the user stated on 2026-12-26 that there will never be Jira tickets for Portcullis and that work will be tracked using GitHub Issues (`#<id>`), with zero placeholders in MRs/PRs or branch names. Applies to every change in Portcullis.
 - **Commit rules (standing user rule, 2026-11-25)**: conventional commits only. Never a `Co-Authored-By` line or any other attribution trailer. One commit per logical change.
 - **Evidence Status (G1)**: Not applicable (non-fix change)
 - **Backport Table**: n/a
