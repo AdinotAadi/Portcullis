@@ -9,6 +9,7 @@ namespace Portcullis.AuditService.Infrastructure.Persistence;
 public sealed class AuditDbContext(DbContextOptions<AuditDbContext> options) : DbContext(options)
 {
     public DbSet<AuditLogEntity> AuditLogs => Set<AuditLogEntity>();
+    public DbSet<WormCheckpointEntity> WormCheckpoints => Set<WormCheckpointEntity>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
