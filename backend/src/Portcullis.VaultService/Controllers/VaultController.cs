@@ -80,6 +80,26 @@ public sealed class VaultController(
         }
     }
 
+    [HttpGet("secrets/{secretId:guid}/metadata")]
+    public async Task<IActionResult> GetSecretMetadata(Guid tenantId, Guid secretId, CancellationToken ct)
+    {
+        _ = tenantId;
+        var metadata = await db.VaultSecrets
+            .AsNoTracking()
+            .Where(s => s.Id == secretId)
+            .Select(s => new VaultSecretMetadataResponse(
+                s.Id,
+                s.Name,
+                s.TargetType,
+                s.KeyVersion,
+                s.SecretVersion,
+                s.NextRotationAtUtc,
+                s.UpdatedAtUtc))
+            .FirstOrDefaultAsync(ct);
+
+        return metadata is null ? NotFound() : Ok(metadata);
+    }
+
     [HttpPost("secrets/{secretId:guid}/rotate")]
     public async Task<IActionResult> RotateSecret(
         Guid tenantId,

@@ -79,7 +79,7 @@ public sealed class MySqlSiloMigrationExecutor(IConfiguration configuration) : I
                 var b = new DbContextOptionsBuilder<PamDbContext>();
                 MySqlSiloOptionsBuilder.TryUseMySql(b, configuration, silo.DatabaseName);
                 await using var db = new PamDbContext(b.Options);
-                await db.Database.EnsureCreatedAsync(ct);
+                await db.Database.MigrateAsync(ct);
                 break;
             }
             case PortcullisService.Audit:

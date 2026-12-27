@@ -103,6 +103,10 @@ echo "PORTCULLIS_VAULT_MASTER_KEY=$(openssl rand -base64 32)" >> .env
 
 Keep this value. If you lose it or change it, VaultService cannot decrypt the stored secrets. Run the Migrator again to create the `tenant_keks` table.
 
+PamProxyService calls VaultService at `PORTCULLIS_VAULT_URL` (default `http://127.0.0.1:5003`).
+
+PamProxyService uses EF Core migrations. If your tenant PAM database is older than the migrations, the Migrator fails on it. Back up its records, drop that database and run the Migrator again.
+
 ## Documentation
 
 - [Functional Requirements Specification (FRS)](aidlc-docs/inception/requirements/frs.md)

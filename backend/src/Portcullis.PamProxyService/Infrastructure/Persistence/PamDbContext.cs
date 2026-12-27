@@ -8,6 +8,7 @@ namespace Portcullis.PamProxyService.Infrastructure.Persistence;
 /// </summary>
 public sealed class PamDbContext(DbContextOptions<PamDbContext> options) : DbContext(options)
 {
+    public DbSet<PamTargetEntity> PamTargets => Set<PamTargetEntity>();
     public DbSet<JitAccessRequestEntity> JitAccessRequests => Set<JitAccessRequestEntity>();
     public DbSet<PamSessionEntity> PamSessions => Set<PamSessionEntity>();
     public DbSet<PamSessionEventEntity> PamSessionEvents => Set<PamSessionEventEntity>();
