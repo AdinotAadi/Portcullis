@@ -12,6 +12,9 @@ public sealed class PolicyDbContext(DbContextOptions<PolicyDbContext> options) :
     public DbSet<RolePermissionEntity> RolePermissions => Set<RolePermissionEntity>();
     public DbSet<RoleAssignmentEntity> RoleAssignments => Set<RoleAssignmentEntity>();
     public DbSet<AbacPolicyEntity> AbacPolicies => Set<AbacPolicyEntity>();
+    public DbSet<ScimUserEntity> ScimUsers => Set<ScimUserEntity>();
+    public DbSet<ScimGroupEntity> ScimGroups => Set<ScimGroupEntity>();
+    public DbSet<ScimGroupMemberEntity> ScimGroupMembers => Set<ScimGroupMemberEntity>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -61,6 +64,44 @@ public sealed class PolicyDbContext(DbContextOptions<PolicyDbContext> options) :
             entity.Property(e => e.Action).HasMaxLength(64).IsRequired();
             entity.Property(e => e.ConditionKey).HasMaxLength(64).IsRequired();
             entity.Property(e => e.ConditionValue).HasMaxLength(256).IsRequired();
+        });
+
+        modelBuilder.Entity<ScimUserEntity>(entity =>
+        {
+            entity.ToTable("scim_users");
+            entity.HasKey(e => e.Id);
+            entity.HasIndex(e => e.ExternalId).IsUnique();
+            entity.HasIndex(e => e.UserName).IsUnique();
+            entity.HasIndex(e => e.Department);
+            entity.Property(e => e.ExternalId).HasMaxLength(128).IsRequired();
+            entity.Property(e => e.UserName).HasMaxLength(256).IsRequired();
+            entity.Property(e => e.DisplayName).HasMaxLength(128).IsRequired();
+            entity.Property(e => e.Department).HasMaxLength(64).IsRequired();
+        });
+
+        modelBuilder.Entity<ScimGroupEntity>(entity =>
+        {
+            entity.ToTable("scim_groups");
+            entity.HasKey(e => e.Id);
+            entity.HasIndex(e => e.ExternalId).IsUnique();
+            entity.HasIndex(e => e.DisplayName).IsUnique();
+            entity.Property(e => e.ExternalId).HasMaxLength(128).IsRequired();
+            entity.Property(e => e.DisplayName).HasMaxLength(128).IsRequired();
+        });
+
+        modelBuilder.Entity<ScimGroupMemberEntity>(entity =>
+        {
+            entity.ToTable("scim_group_members");
+            entity.HasKey(e => e.Id);
+            entity.HasIndex(e => new { e.GroupId, e.UserId }).IsUnique();
+            entity.HasOne<ScimGroupEntity>()
+                .WithMany()
+                .HasForeignKey(e => e.GroupId)
+                .OnDelete(DeleteBehavior.Cascade);
+            entity.HasOne<ScimUserEntity>()
+                .WithMany()
+                .HasForeignKey(e => e.UserId)
+                .OnDelete(DeleteBehavior.Cascade);
         });
     }
 }
