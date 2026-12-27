@@ -1,4 +1,5 @@
 using Microsoft.EntityFrameworkCore;
+using OpenIddict.EntityFrameworkCore.Models;
 using Portcullis.IdentityService.Domain.Entities;
 
 namespace Portcullis.IdentityService.Infrastructure.Persistence;
@@ -18,6 +19,18 @@ public sealed class IdentityDbContext(DbContextOptions<IdentityDbContext> option
     {
         base.OnModelCreating(modelBuilder);
         modelBuilder.UseOpenIddict();
+        modelBuilder.Entity<OpenIddictEntityFrameworkCoreApplication>(b => b.Property(x => x.Id).HasMaxLength(128));
+        modelBuilder.Entity<OpenIddictEntityFrameworkCoreAuthorization>(b =>
+        {
+            b.Property(x => x.Id).HasMaxLength(128);
+            b.Property(x => x.Subject).HasMaxLength(191);
+        });
+        modelBuilder.Entity<OpenIddictEntityFrameworkCoreToken>(b =>
+        {
+            b.Property(x => x.Id).HasMaxLength(128);
+            b.Property(x => x.Subject).HasMaxLength(191);
+        });
+        modelBuilder.Entity<OpenIddictEntityFrameworkCoreScope>(b => b.Property(x => x.Id).HasMaxLength(128));
         modelBuilder.ApplyConfigurationsFromAssembly(typeof(IdentityDbContext).Assembly);
     }
 }
