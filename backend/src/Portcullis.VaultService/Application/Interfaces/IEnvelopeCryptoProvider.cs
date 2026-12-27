@@ -19,4 +19,14 @@ public interface IEnvelopeCryptoProvider
         Guid secretId,
         byte[] kek,
         EnvelopeEncryptResult envelope);
+
+    RewrapResult RewrapDek(
+        Guid tenantId,
+        Guid secretId,
+        byte[] oldKek,
+        byte[] newKek,
+        int newKeyVersion,
+        byte[] encryptedDek,
+        byte[] dekNonce,
+        byte[] dekTag);
 }
