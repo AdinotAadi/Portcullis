@@ -4,6 +4,7 @@ using Portcullis.VaultService.Application.DTOs;
 using Portcullis.VaultService.Application.Interfaces;
 using Portcullis.VaultService.Application.Services;
 using Portcullis.VaultService.Domain.Exceptions;
+using Portcullis.VaultService.Infrastructure.Concurrency;
 using Portcullis.VaultService.Infrastructure.Crypto;
 using Portcullis.VaultService.Infrastructure.Persistence;
 
@@ -12,7 +13,10 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddDbContext<VaultDbContext>(_ => { });
 builder.Services.AddSingleton<ITenantKeyRing, InMemoryTenantKeyRing>();
 builder.Services.AddSingleton<IEnvelopeCryptoProvider, AesGcmEnvelopeCryptoProvider>();
+builder.Services.AddSingleton<ISecretGenerator, CryptographicSecretGenerator>();
+builder.Services.AddSingleton<IRotationLockProvider, InMemoryRotationLockProvider>();
 builder.Services.AddScoped<VaultSecretService>();
+builder.Services.AddScoped<VaultRotationService>();
 
 var app = builder.Build();
 
@@ -57,6 +61,35 @@ app.MapGet("/api/vault/{tenantId:guid}/secrets/{secretId:guid}", async (
     {
         return Results.Forbid();
     }
+});
+
+app.MapPost("/api/vault/{tenantId:guid}/secrets/{secretId:guid}/rotate", async (
+    Guid tenantId,
+    Guid secretId,
+    RotateSecretRequest? request,
+    VaultRotationService rotation,
+    CancellationToken ct) =>
+{
+    try
+    {
+        return Results.Ok(await rotation.RotateSecretAsync(tenantId, secretId, request, ct));
+    }
+    catch (VaultSecretNotFoundException ex)
+    {
+        return Results.NotFound(new { error = ex.Message });
+    }
+    catch (SecretRotationInProgressException ex)
+    {
+        return Results.Conflict(new { error = ex.Message });
+    }
+});
+
+app.MapPost("/api/vault/{tenantId:guid}/kek/rotate", async (
+    Guid tenantId,
+    VaultRotationService rotation,
+    CancellationToken ct) =>
+{
+    return Results.Ok(await rotation.RotateTenantKekAsync(tenantId, ct));
 });
 
 app.Run();

@@ -38,6 +38,12 @@ public sealed class InMemoryTenantKeyRing : ITenantKeyRing
         return Task.FromResult(kek.ToArray());
     }
 
+    public Task<int> RotateKekAsync(Guid tenantId, CancellationToken ct = default)
+    {
+        ct.ThrowIfCancellationRequested();
+        return Task.FromResult(ProvisionNextKekVersion(tenantId));
+    }
+
     public int ProvisionNextKekVersion(Guid tenantId)
     {
         int nextVersion = _activeVersions.AddOrUpdate(
