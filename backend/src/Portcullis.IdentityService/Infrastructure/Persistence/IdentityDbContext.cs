@@ -14,6 +14,9 @@ public sealed class IdentityDbContext(DbContextOptions<IdentityDbContext> option
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
+        base.OnModelCreating(modelBuilder);
+        modelBuilder.UseOpenIddict();
+
         modelBuilder.Entity<UserEntity>(entity =>
         {
             entity.ToTable("users");
