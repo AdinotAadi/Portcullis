@@ -62,54 +62,64 @@ export function AuthLoginPanel({
   }
 
   return (
-    <section aria-label="Sign in">
+    <section aria-label="Sign in" className="pc-login-wrap">
       <h1>Portcullis</h1>
       <p>Tenant: <strong>{tenantSlug}</strong></p>
 
-      {error && <div role="alert">{error}</div>}
+      {error && <div role="alert" className="pc-banner pc-banner-error">{error}</div>}
 
       {step === 'credentials' ? (
         <form onSubmit={handleCredentials}>
-          <label htmlFor="email">Email</label>
-          <input
-            id="email"
-            type="email"
-            required
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-          />
+          <div className="pc-field">
+            <label htmlFor="email">Email</label>
+            <input
+              id="email"
+              type="email"
+              required
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+            />
+          </div>
 
-          <label htmlFor="password">Password</label>
-          <input
-            id="password"
-            type="password"
-            required
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-          />
+          <div className="pc-field">
+            <label htmlFor="password">Password</label>
+            <input
+              id="password"
+              type="password"
+              required
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+            />
+          </div>
 
-          <button type="submit" disabled={loading}>
-            {loading ? 'Signing in...' : 'Sign in'}
-          </button>
-          <button type="button" disabled={loading} onClick={handlePasskey}>
-            Sign in with Passkey
-          </button>
+          <div className="pc-actions">
+            <button type="submit" className="pc-btn-primary" disabled={loading}>
+              {loading ? 'Signing in...' : 'Sign in'}
+            </button>
+            <button type="button" className="pc-btn-secondary" disabled={loading} onClick={handlePasskey}>
+              Sign in with Passkey
+            </button>
+          </div>
         </form>
       ) : (
         <form onSubmit={handleTotp}>
-          <label htmlFor="totp">Authenticator Code (TOTP)</label>
-          <input
-            id="totp"
-            type="text"
-            inputMode="numeric"
-            maxLength={6}
-            required
-            value={totpCode}
-            onChange={(e) => setTotpCode(e.target.value)}
-          />
-          <button type="submit" disabled={loading}>
-            {loading ? 'Verifying...' : 'Verify MFA'}
-          </button>
+          <div className="pc-field">
+            <label htmlFor="totp">Authenticator Code (TOTP)</label>
+            <input
+              id="totp"
+              type="text"
+              inputMode="numeric"
+              maxLength={6}
+              required
+              value={totpCode}
+              onChange={(e) => setTotpCode(e.target.value)}
+            />
+          </div>
+          <div className="pc-actions">
+            <button type="submit" className="pc-btn-primary" disabled={loading}>
+              {loading ? 'Verifying...' : 'Verify MFA'}
+            </button>
+          </div>
         </form>
       )}
     </section>

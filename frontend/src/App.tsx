@@ -42,19 +42,21 @@ export function App({
 
   return (
     <div>
-      <header>
-        <span>Portcullis ({tenantSlug})</span>
+      <header className="pc-shell-header">
+        <span className="pc-brand">Portcullis ({tenantSlug})</span>
         <AppSwitcher9Dot
           allowedModules={initialModules}
           activeModule={activeModule}
           onSelectModule={setActiveModule}
         />
       </header>
-      <main>
+      <main className="pc-main">
         <ExperienceStateBanner status={status} onRetry={() => setStatus('success')} />
-        <Suspense fallback={<div role="status">Loading module...</div>}>
-          <ActiveComponent />
-        </Suspense>
+        <div className="pc-card">
+          <Suspense fallback={<div role="status" className="pc-banner">Loading module...</div>}>
+            <ActiveComponent />
+          </Suspense>
+        </div>
       </main>
     </div>
   );

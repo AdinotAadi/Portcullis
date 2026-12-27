@@ -16,6 +16,7 @@ export function AppSwitcher9Dot({ allowedModules, activeModule, onSelectModule }
     <div style={{ position: 'relative', display: 'inline-block' }}>
       <button
         type="button"
+        className="pc-switcher-btn"
         aria-label="Open app switcher"
         aria-expanded={open}
         aria-haspopup="menu"
@@ -25,7 +26,7 @@ export function AppSwitcher9Dot({ allowedModules, activeModule, onSelectModule }
       </button>
 
       {open && (
-        <div role="menu" aria-label="Authorized applications">
+        <div role="menu" className="pc-switcher-menu" aria-label="Authorized applications">
           {visibleModules.length === 0 ? (
             <p>No authorized modules assigned.</p>
           ) : (
@@ -34,6 +35,7 @@ export function AppSwitcher9Dot({ allowedModules, activeModule, onSelectModule }
                 key={mod.id}
                 type="button"
                 role="menuitem"
+                className="pc-switcher-item"
                 aria-current={mod.id === activeModule ? 'page' : undefined}
                 onClick={() => {
                   onSelectModule(mod.id);

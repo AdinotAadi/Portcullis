@@ -12,15 +12,15 @@ export function ExperienceStateBanner({ status, errorMessage, onRetry }: Experie
   }
 
   if (status === 'loading') {
-    return <div role="status">Loading workspace...</div>;
+    return <div role="status" className="pc-banner">Loading workspace...</div>;
   }
 
   if (status === 'offline') {
     return (
-      <div role="alert">
+      <div role="alert" className="pc-banner pc-banner-error">
         Network unavailable; retry when connection is restored.
         {onRetry && (
-          <button type="button" onClick={onRetry}>
+          <button type="button" className="pc-btn-secondary" onClick={onRetry}>
             Retry
           </button>
         )}
@@ -30,10 +30,10 @@ export function ExperienceStateBanner({ status, errorMessage, onRetry }: Experie
 
   if (status === 'error') {
     return (
-      <div role="alert">
+      <div role="alert" className="pc-banner pc-banner-error">
         {errorMessage || 'An unexpected error occurred.'}
         {onRetry && (
-          <button type="button" onClick={onRetry}>
+          <button type="button" className="pc-btn-secondary" onClick={onRetry}>
             Retry
           </button>
         )}
@@ -43,11 +43,11 @@ export function ExperienceStateBanner({ status, errorMessage, onRetry }: Experie
 
   if (status === 'partial') {
     return (
-      <div role="status">
+      <div role="status" className="pc-banner pc-banner-warning">
         Some microservices are degraded; read-only mode may apply.
       </div>
     );
   }
 
-  return <div role="status">No records found.</div>;
+  return <div role="status" className="pc-banner">No records found.</div>;
 }
