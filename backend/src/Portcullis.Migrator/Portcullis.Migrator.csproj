@@ -3,6 +3,11 @@
   <ItemGroup>
     <ProjectReference Include="..\Portcullis.ControlPlane\Portcullis.ControlPlane.csproj" />
     <ProjectReference Include="..\Portcullis.Shared\Portcullis.Shared.csproj" />
+    <ProjectReference Include="..\Portcullis.IdentityService\Portcullis.IdentityService.csproj" />
+    <ProjectReference Include="..\Portcullis.PolicyService\Portcullis.PolicyService.csproj" />
+    <ProjectReference Include="..\Portcullis.VaultService\Portcullis.VaultService.csproj" />
+    <ProjectReference Include="..\Portcullis.PamProxyService\Portcullis.PamProxyService.csproj" />
+    <ProjectReference Include="..\Portcullis.AuditService\Portcullis.AuditService.csproj" />
   </ItemGroup>
 
   <ItemGroup>

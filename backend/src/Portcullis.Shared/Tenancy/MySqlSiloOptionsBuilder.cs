@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
+using MySql.Data.MySqlClient;
 
 namespace Portcullis.Shared.Tenancy;
 
@@ -44,5 +45,74 @@ public static class MySqlSiloOptionsBuilder
 
         options.UseMySQL(conn);
         return true;
+    }
+
+    public static string? ResolveDefaultSiloDatabase(IConfiguration configuration, PortcullisService service, string tenantSlug = "demo")
+    {
+        string? controlConn = BuildConnectionString(configuration, "portcullis_control");
+        if (string.IsNullOrWhiteSpace(controlConn))
+        {
+            return null;
+        }
+
+        using var conn = new MySqlConnection(controlConn);
+        conn.Open();
+        using var cmd = conn.CreateCommand();
+        cmd.CommandText = @"
+            SELECT ts.DatabaseName
+            FROM tenant_silos ts
+            INNER JOIN tenants t ON t.Id = ts.TenantId
+            WHERE t.Slug = @slug AND ts.Service = @service
+            LIMIT 1;";
+        cmd.Parameters.AddWithValue("@slug", tenantSlug);
+        cmd.Parameters.AddWithValue("@service", (int)service);
+        return cmd.ExecuteScalar() as string;
+    }
+
+    public static Guid? ResolveTenantId(IConfiguration configuration, string tenantSlug = "demo")
+    {
+        string? controlConn = BuildConnectionString(configuration, "portcullis_control");
+        if (string.IsNullOrWhiteSpace(controlConn))
+        {
+            return null;
+        }
+
+        using var conn = new MySqlConnection(controlConn);
+        conn.Open();
+        using var cmd = conn.CreateCommand();
+        cmd.CommandText = "SELECT Id FROM tenants WHERE Slug = @slug LIMIT 1;";
+        cmd.Parameters.AddWithValue("@slug", tenantSlug);
+        object? raw = cmd.ExecuteScalar();
+        if (raw is null || raw == DBNull.Value)
+        {
+            return null;
+        }
+
+        if (raw is Guid g)
+        {
+            return g;
+        }
+
+        if (raw is byte[] bytes && bytes.Length == 16)
+        {
+            return new Guid(bytes);
+        }
+
+        return Guid.TryParse(raw.ToString(), out Guid parsed) ? parsed : null;
+    }
+
+    public static void ConfigureSiloDbContext(
+        DbContextOptionsBuilder options,
+        IConfiguration configuration,
+        PortcullisService service,
+        string inMemoryFallbackName)
+    {
+        string? dbName = ResolveDefaultSiloDatabase(configuration, service);
+        if (!string.IsNullOrWhiteSpace(dbName) && TryUseMySql(options, configuration, dbName))
+        {
+            return;
+        }
+
+        options.UseInMemoryDatabase(inMemoryFallbackName);
     }
 }

@@ -210,3 +210,175 @@ body {
 .pc-banner-warning {
   border-left-color: var(--pc-warning);
 }
+
+/* IBM Carbon Workspace Layout, Tiles, DataTables & Tags */
+.pc-page-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--pc-hairline);
+}
+
+.pc-page-header h1 {
+  margin: 0 0 4px;
+  font-size: 28px;
+  font-weight: 400;
+  line-height: 1.25;
+}
+
+.pc-page-subtitle {
+  margin: 0;
+  font-size: 14px;
+  color: var(--pc-ink-muted);
+}
+
+.pc-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.pc-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.pc-tile {
+  background-color: var(--pc-surface-1);
+  border: 1px solid var(--pc-hairline);
+  padding: 16px 20px;
+}
+
+.pc-tile-label {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.32px;
+  color: var(--pc-ink-muted);
+  margin-bottom: 6px;
+}
+
+.pc-tile-value {
+  font-size: 22px;
+  font-weight: 400;
+  color: var(--pc-ink);
+  word-break: break-all;
+}
+
+.pc-form-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  align-items: end;
+  margin-bottom: 16px;
+}
+
+.pc-field select {
+  height: 40px;
+  padding: 0 12px;
+  background-color: var(--pc-canvas);
+  border: 1px solid var(--pc-hairline);
+  border-bottom: 1px solid var(--pc-ink-muted);
+  border-radius: 0;
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--pc-ink);
+}
+
+.pc-btn-sm {
+  height: 32px;
+  padding: 0 12px;
+  font-size: 13px;
+}
+
+.pc-btn-danger {
+  height: 32px;
+  padding: 0 12px;
+  background-color: var(--pc-error);
+  color: var(--pc-on-primary);
+  border: none;
+  border-radius: 0;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pc-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--pc-hairline);
+}
+
+.pc-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  text-align: left;
+}
+
+.pc-table th {
+  background-color: var(--pc-surface-2);
+  color: var(--pc-ink);
+  font-weight: 600;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--pc-hairline);
+  white-space: nowrap;
+}
+
+.pc-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--pc-hairline);
+  background-color: var(--pc-canvas);
+  vertical-align: middle;
+}
+
+.pc-table tr:hover td {
+  background-color: var(--pc-surface-1);
+}
+
+.pc-tag {
+  display: inline-block;
+  padding: 2px 8px;
+  font-size: 12px;
+  font-weight: 600;
+  background-color: var(--pc-surface-2);
+  color: var(--pc-ink);
+}
+
+.pc-tag-success {
+  background-color: #defbe6;
+  color: #0e6027;
+}
+
+.pc-tag-warn {
+  background-color: #fcf4d6;
+  color: #684e00;
+}
+
+.pc-tag-danger {
+  background-color: #fff1f1;
+  color: #a2191f;
+}
+
+.pc-tag-info {
+  background-color: #edf5ff;
+  color: #0043ce;
+}
+
+.pc-inline-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.pc-mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12px;
+}

@@ -1,8 +1,13 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using MySql.Data.MySqlClient;
+using Portcullis.AuditService.Infrastructure.Persistence;
 using Portcullis.ControlPlane;
+using Portcullis.IdentityService.Infrastructure.Persistence;
+using Portcullis.PamProxyService.Infrastructure.Persistence;
+using Portcullis.PolicyService.Infrastructure.Persistence;
 using Portcullis.Shared.Tenancy;
+using Portcullis.VaultService.Infrastructure.Persistence;
 
 namespace Portcullis.Migrator;
 
@@ -28,6 +33,51 @@ public sealed class MySqlSiloMigrationExecutor(IConfiguration configuration) : I
     public async Task MigrateSiloAsync(TenantSiloContext silo, CancellationToken ct)
     {
         await EnsureDatabaseExistsAsync(silo.DatabaseName, ct);
+
+        switch (silo.Service)
+        {
+            case PortcullisService.Identity:
+            {
+                var b = new DbContextOptionsBuilder<IdentityDbContext>();
+                MySqlSiloOptionsBuilder.TryUseMySql(b, configuration, silo.DatabaseName);
+                b.UseOpenIddict();
+                await using var db = new IdentityDbContext(b.Options);
+                await db.Database.EnsureCreatedAsync(ct);
+                break;
+            }
+            case PortcullisService.Policy:
+            {
+                var b = new DbContextOptionsBuilder<PolicyDbContext>();
+                MySqlSiloOptionsBuilder.TryUseMySql(b, configuration, silo.DatabaseName);
+                await using var db = new PolicyDbContext(b.Options);
+                await db.Database.EnsureCreatedAsync(ct);
+                break;
+            }
+            case PortcullisService.Vault:
+            {
+                var b = new DbContextOptionsBuilder<VaultDbContext>();
+                MySqlSiloOptionsBuilder.TryUseMySql(b, configuration, silo.DatabaseName);
+                await using var db = new VaultDbContext(b.Options);
+                await db.Database.EnsureCreatedAsync(ct);
+                break;
+            }
+            case PortcullisService.Pam:
+            {
+                var b = new DbContextOptionsBuilder<PamDbContext>();
+                MySqlSiloOptionsBuilder.TryUseMySql(b, configuration, silo.DatabaseName);
+                await using var db = new PamDbContext(b.Options);
+                await db.Database.EnsureCreatedAsync(ct);
+                break;
+            }
+            case PortcullisService.Audit:
+            {
+                var b = new DbContextOptionsBuilder<AuditDbContext>();
+                MySqlSiloOptionsBuilder.TryUseMySql(b, configuration, silo.DatabaseName);
+                await using var db = new AuditDbContext(b.Options);
+                await db.Database.EnsureCreatedAsync(ct);
+                break;
+            }
+        }
     }
 
     private async Task EnsureDatabaseExistsAsync(string databaseName, CancellationToken ct)
