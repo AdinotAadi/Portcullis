@@ -65,7 +65,7 @@ public static class MySqlSiloOptionsBuilder
             WHERE t.Slug = @slug AND ts.Service = @service
             LIMIT 1;";
         cmd.Parameters.AddWithValue("@slug", tenantSlug);
-        cmd.Parameters.AddWithValue("@service", service.ToString());
+        cmd.Parameters.AddWithValue("@service", (int)service);
         return cmd.ExecuteScalar() as string;
     }
 
