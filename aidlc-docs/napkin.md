@@ -28,6 +28,8 @@
    Do instead: organize each service into `Domain/`, `Application/`, and `Infrastructure/` layers; put every class, interface, DTO/record, enum, and exception in its own dedicated file (never bundle interfaces, DTOs, or exceptions inside a service file).
 9. **[2026-12-26] Involve user in DB entity modeling and optimize queries/indexes**
    Do instead: review new DB entity columns, foreign keys, and indexes with the user before implementing; add unique/lookup indexes for every query path and use `AsNoTracking()` on read-only EF Core queries.
+10. **[2026-12-27] Split EF Core entity configurations into IEntityTypeConfiguration<T> files**
+   Do instead: keep each `*DbContext.cs` minimal with `ApplyConfigurationsFromAssembly(...)` and place each entity's fluent mapping in its own `Configurations/<Entity>Configuration.cs` file.
 
 ## Execution & Validation (Highest Priority)
 1. **[2026-11-25] Pushing before the MR package is approved breaks the Operations order**
