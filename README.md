@@ -93,6 +93,16 @@ flowchart TB
 
 ---
 
+## Local Configuration
+
+With MySQL configured, VaultService needs `PORTCULLIS_VAULT_MASTER_KEY`, a base64 value of 32 random bytes. It wraps the tenant keys. Add it to your `.env` file one time:
+
+```bash
+echo "PORTCULLIS_VAULT_MASTER_KEY=$(openssl rand -base64 32)" >> .env
+```
+
+Keep this value. If you lose it or change it, VaultService cannot decrypt the stored secrets. Run the Migrator again to create the `tenant_keks` table.
+
 ## Documentation
 
 - [Functional Requirements Specification (FRS)](aidlc-docs/inception/requirements/frs.md)

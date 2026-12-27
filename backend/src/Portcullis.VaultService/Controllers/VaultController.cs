@@ -57,6 +57,10 @@ public sealed class VaultController(
         {
             return BadRequest(new { error = ex.Message });
         }
+        catch (CryptographicException)
+        {
+            return Forbid();
+        }
     }
 
     [HttpGet("secrets/{secretId:guid}")]

@@ -9,6 +9,7 @@ namespace Portcullis.VaultService.Infrastructure.Persistence;
 public sealed class VaultDbContext(DbContextOptions<VaultDbContext> options) : DbContext(options)
 {
     public DbSet<VaultSecretEntity> VaultSecrets => Set<VaultSecretEntity>();
+    public DbSet<TenantKekEntity> TenantKeks => Set<TenantKekEntity>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
