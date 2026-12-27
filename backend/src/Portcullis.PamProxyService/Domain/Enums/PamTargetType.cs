@@ -8,5 +8,6 @@ public enum PamTargetType
     Ssh = 1,
     Database = 2,
     Cloud = 3,
-    WebApp = 4
+    WebApp = 4,
+    CustomApi = 5
 }

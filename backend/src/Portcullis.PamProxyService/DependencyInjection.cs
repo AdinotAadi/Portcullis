@@ -32,6 +32,13 @@ public static class DependencyInjection
         services.AddSingleton<ITargetProxyAdapter>(_ => new TargetProxyAdapter(PamTargetType.Database));
         services.AddSingleton<ITargetProxyAdapter>(_ => new TargetProxyAdapter(PamTargetType.Cloud));
         services.AddSingleton<ITargetProxyAdapter>(_ => new TargetProxyAdapter(PamTargetType.WebApp));
+        services.AddSingleton<ITargetProxyAdapter>(_ => new TargetProxyAdapter(PamTargetType.CustomApi));
+        services.AddHttpClient<IVaultSecretCatalog, HttpVaultSecretCatalog>(client =>
+        {
+            client.BaseAddress = new Uri(configuration["PORTCULLIS_VAULT_URL"] ?? "http://127.0.0.1:5003");
+            client.Timeout = TimeSpan.FromSeconds(5);
+        });
+        services.AddScoped<PamTargetService>();
         services.AddScoped<JitAccessService>();
         services.AddScoped<PamSessionService>();
 
