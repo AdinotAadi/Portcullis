@@ -15,6 +15,8 @@ public sealed class PolicyDbContext(DbContextOptions<PolicyDbContext> options) :
     public DbSet<ScimUserEntity> ScimUsers => Set<ScimUserEntity>();
     public DbSet<ScimGroupEntity> ScimGroups => Set<ScimGroupEntity>();
     public DbSet<ScimGroupMemberEntity> ScimGroupMembers => Set<ScimGroupMemberEntity>();
+    public DbSet<AccessReviewCampaignEntity> AccessReviewCampaigns => Set<AccessReviewCampaignEntity>();
+    public DbSet<AccessReviewItemEntity> AccessReviewItems => Set<AccessReviewItemEntity>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -101,6 +103,27 @@ public sealed class PolicyDbContext(DbContextOptions<PolicyDbContext> options) :
             entity.HasOne<ScimUserEntity>()
                 .WithMany()
                 .HasForeignKey(e => e.UserId)
+                .OnDelete(DeleteBehavior.Cascade);
+        });
+
+        modelBuilder.Entity<AccessReviewCampaignEntity>(entity =>
+        {
+            entity.ToTable("access_review_campaigns");
+            entity.HasKey(e => e.Id);
+            entity.Property(e => e.Name).HasMaxLength(128).IsRequired();
+        });
+
+        modelBuilder.Entity<AccessReviewItemEntity>(entity =>
+        {
+            entity.ToTable("access_review_items");
+            entity.HasKey(e => e.Id);
+            entity.HasIndex(e => e.SubjectId);
+            entity.HasIndex(e => new { e.CampaignId, e.Decision });
+            entity.Property(e => e.SubjectId).HasMaxLength(128).IsRequired();
+            entity.Property(e => e.ReviewerId).HasMaxLength(128);
+            entity.HasOne<AccessReviewCampaignEntity>()
+                .WithMany()
+                .HasForeignKey(e => e.CampaignId)
                 .OnDelete(DeleteBehavior.Cascade);
         });
     }
