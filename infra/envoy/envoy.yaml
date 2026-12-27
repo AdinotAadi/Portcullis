@@ -1,185 +1,133 @@
-admin:
-  address:
-    socket_address:
-      address: 0.0.0.0
-      port_value: 9901
-
 static_resources:
   listeners:
-    - name: portcullis_http_listener
+    - name: l7_http_ingress
       address:
-        socket_address:
-          address: 0.0.0.0
-          port_value: 8080
+        socket_address: { address: 0.0.0.0, port_value: 8080 }
       filter_chains:
         - filters:
             - name: envoy.filters.network.http_connection_manager
               typed_config:
                 "@type": type.googleapis.com/envoy.extensions.filters.network.http_connection_manager.v3.HttpConnectionManager
-                stat_prefix: ingress_http
-                generate_request_id: true
-                use_remote_address: true
+                stat_prefix: portcullis_http
                 route_config:
                   name: portcullis_routes
-                  request_headers_to_remove:
-                    - "x-tenant-id"
                   virtual_hosts:
-                    - name: portcullis_services
+                    - name: portcullis_all
                       domains: ["*"]
                       routes:
-                        - match:
-                            prefix: "/healthz"
-                          direct_response:
-                            status: 200
-                            body:
-                              inline_string: "ok"
-                          typed_per_filter_config:
-                            envoy.filters.http.ext_authz:
-                              "@type": type.googleapis.com/envoy.extensions.filters.http.ext_authz.v3.ExtAuthzPerRoute
-                              disabled: true
-                        - match:
-                            prefix: "/.well-known/"
-                          route:
-                            cluster: identity_service
-                          typed_per_filter_config:
-                            envoy.filters.http.ext_authz:
-                              "@type": type.googleapis.com/envoy.extensions.filters.http.ext_authz.v3.ExtAuthzPerRoute
-                              disabled: true
-                        - match:
-                            prefix: "/oauth/"
-                          route:
-                            cluster: identity_service
-                          typed_per_filter_config:
-                            envoy.filters.http.ext_authz:
-                              "@type": type.googleapis.com/envoy.extensions.filters.http.ext_authz.v3.ExtAuthzPerRoute
-                              disabled: true
-                        - match:
-                            prefix: "/scim/v2/"
-                          route:
-                            cluster: policy_service
-                        - match:
-                            prefix: "/api/v1/identity/"
-                          route:
-                            cluster: identity_service
-                            prefix_rewrite: "/"
-                          typed_per_filter_config:
-                            envoy.filters.http.ext_authz:
-                              "@type": type.googleapis.com/envoy.extensions.filters.http.ext_authz.v3.ExtAuthzPerRoute
-                              disabled: true
-                        - match:
-                            prefix: "/api/v1/policy/"
-                          route:
-                            cluster: policy_service
-                            prefix_rewrite: "/"
-                        - match:
-                            prefix: "/api/v1/vault/"
-                          route:
-                            cluster: vault_service
-                            prefix_rewrite: "/"
-                        - match:
-                            prefix: "/api/v1/pam/"
-                          route:
-                            cluster: pam_proxy_service
-                            prefix_rewrite: "/"
-                        - match:
-                            prefix: "/api/v1/audit/"
-                          route:
-                            cluster: audit_service
-                            prefix_rewrite: "/"
-                        - match:
-                            prefix: "/"
-                          route:
-                            cluster: frontend_spa
-                          typed_per_filter_config:
-                            envoy.filters.http.ext_authz:
-                              "@type": type.googleapis.com/envoy.extensions.filters.http.ext_authz.v3.ExtAuthzPerRoute
-                              disabled: true
+                        - match: { prefix: "/oidc/" }
+                          route: { cluster: identity_service }
+                        - match: { prefix: "/api/identity/" }
+                          route: { cluster: identity_service }
+                        - match: { prefix: "/access/v1/" }
+                          route: { cluster: policy_service }
+                        - match: { prefix: "/scim/v2/" }
+                          route: { cluster: policy_service }
+                        - match: { prefix: "/api/vault/" }
+                          route: { cluster: vault_service }
+                        - match: { prefix: "/api/pam/" }
+                          route: { cluster: pam_proxy_service }
+                        - match: { prefix: "/api/audit/" }
+                          route: { cluster: audit_service }
+                        - match: { prefix: "/" }
+                          route: { cluster: frontend_spa }
                 http_filters:
-                  - name: envoy.filters.http.ext_authz
-                    typed_config:
-                      "@type": type.googleapis.com/envoy.extensions.filters.http.ext_authz.v3.ExtAuthz
-                      transport_api_version: V3
-                      failure_mode_allow: false
-                      http_service:
-                        server_uri:
-                          uri: http://policy_service:5002
-                          cluster: policy_service
-                          timeout: 0.25s
-                        path_prefix: "/ext-authz"
                   - name: envoy.filters.http.router
                     typed_config:
                       "@type": type.googleapis.com/envoy.extensions.filters.http.router.v3.Router
 
+    - name: l4_ssh_proxy
+      address:
+        socket_address: { address: 0.0.0.0, port_value: 2222 }
+      filter_chains:
+        - filters:
+            - name: envoy.filters.network.tcp_proxy
+              typed_config:
+                "@type": type.googleapis.com/envoy.extensions.filters.network.tcp_proxy.v3.TcpProxy
+                stat_prefix: pam_ssh_tcp
+                cluster: pam_proxy_ssh
+
+    - name: l4_db_proxy
+      address:
+        socket_address: { address: 0.0.0.0, port_value: 3306 }
+      filter_chains:
+        - filters:
+            - name: envoy.filters.network.tcp_proxy
+              typed_config:
+                "@type": type.googleapis.com/envoy.extensions.filters.network.tcp_proxy.v3.TcpProxy
+                stat_prefix: pam_db_tcp
+                cluster: pam_proxy_db
+
   clusters:
     - name: identity_service
-      type: LOGICAL_DNS
+      type: STRICT_DNS
       lb_policy: ROUND_ROBIN
       load_assignment:
         cluster_name: identity_service
         endpoints:
           - lb_endpoints:
               - endpoint:
-                  address:
-                    socket_address:
-                      address: host.docker.internal
-                      port_value: 5001
+                  address: { socket_address: { address: identity-service, port_value: 8080 } }
     - name: policy_service
-      type: LOGICAL_DNS
+      type: STRICT_DNS
       lb_policy: ROUND_ROBIN
       load_assignment:
         cluster_name: policy_service
         endpoints:
           - lb_endpoints:
               - endpoint:
-                  address:
-                    socket_address:
-                      address: host.docker.internal
-                      port_value: 5002
+                  address: { socket_address: { address: policy-service, port_value: 8080 } }
     - name: vault_service
-      type: LOGICAL_DNS
+      type: STRICT_DNS
       lb_policy: ROUND_ROBIN
       load_assignment:
         cluster_name: vault_service
         endpoints:
           - lb_endpoints:
               - endpoint:
-                  address:
-                    socket_address:
-                      address: host.docker.internal
-                      port_value: 5003
+                  address: { socket_address: { address: vault-service, port_value: 8080 } }
     - name: pam_proxy_service
-      type: LOGICAL_DNS
+      type: STRICT_DNS
       lb_policy: ROUND_ROBIN
       load_assignment:
         cluster_name: pam_proxy_service
         endpoints:
           - lb_endpoints:
               - endpoint:
-                  address:
-                    socket_address:
-                      address: host.docker.internal
-                      port_value: 5004
+                  address: { socket_address: { address: pam-proxy-service, port_value: 8080 } }
+    - name: pam_proxy_ssh
+      type: STRICT_DNS
+      lb_policy: ROUND_ROBIN
+      load_assignment:
+        cluster_name: pam_proxy_ssh
+        endpoints:
+          - lb_endpoints:
+              - endpoint:
+                  address: { socket_address: { address: pam-proxy-service, port_value: 2222 } }
+    - name: pam_proxy_db
+      type: STRICT_DNS
+      lb_policy: ROUND_ROBIN
+      load_assignment:
+        cluster_name: pam_proxy_db
+        endpoints:
+          - lb_endpoints:
+              - endpoint:
+                  address: { socket_address: { address: pam-proxy-service, port_value: 3306 } }
     - name: audit_service
-      type: LOGICAL_DNS
+      type: STRICT_DNS
       lb_policy: ROUND_ROBIN
       load_assignment:
         cluster_name: audit_service
         endpoints:
           - lb_endpoints:
               - endpoint:
-                  address:
-                    socket_address:
-                      address: host.docker.internal
-                      port_value: 5005
+                  address: { socket_address: { address: audit-service, port_value: 8080 } }
     - name: frontend_spa
-      type: LOGICAL_DNS
+      type: STRICT_DNS
       lb_policy: ROUND_ROBIN
       load_assignment:
         cluster_name: frontend_spa
         endpoints:
           - lb_endpoints:
               - endpoint:
-                  address:
-                    socket_address:
-                      address: host.docker.internal
-                      port_value: 5173
+                  address: { socket_address: { address: frontend, port_value: 80 } }

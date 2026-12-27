@@ -16,6 +16,7 @@
     <Project Path="tests/Portcullis.PamProxyService.Tests/Portcullis.PamProxyService.Tests.csproj" />
     <Project Path="tests/Portcullis.Phase1.BreakTests/Portcullis.Phase1.BreakTests.csproj" />
     <Project Path="tests/Portcullis.Phase2.BreakTests/Portcullis.Phase2.BreakTests.csproj" />
+    <Project Path="tests/Portcullis.Phase6.BreakTests/Portcullis.Phase6.BreakTests.csproj" />
     <Project Path="tests/Portcullis.PolicyService.Tests/Portcullis.PolicyService.Tests.csproj" />
     <Project Path="tests/Portcullis.VaultService.Tests/Portcullis.VaultService.Tests.csproj" />
   </Folder>
