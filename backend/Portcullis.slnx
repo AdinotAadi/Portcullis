@@ -4,6 +4,7 @@
     <Project Path="src/Portcullis.ControlPlane/Portcullis.ControlPlane.csproj" />
     <Project Path="src/Portcullis.IdentityService/Portcullis.IdentityService.csproj" />
     <Project Path="src/Portcullis.Migrator/Portcullis.Migrator.csproj" />
+    <Project Path="src/Portcullis.PamProxyService/Portcullis.PamProxyService.csproj" />
     <Project Path="src/Portcullis.PolicyService/Portcullis.PolicyService.csproj" />
     <Project Path="src/Portcullis.Shared/Portcullis.Shared.csproj" />
     <Project Path="src/Portcullis.VaultService/Portcullis.VaultService.csproj" />
@@ -12,6 +13,7 @@
     <Project Path="tests/Portcullis.AuditService.Tests/Portcullis.AuditService.Tests.csproj" />
     <Project Path="tests/Portcullis.ControlPlane.Tests/Portcullis.ControlPlane.Tests.csproj" />
     <Project Path="tests/Portcullis.IdentityService.Tests/Portcullis.IdentityService.Tests.csproj" />
+    <Project Path="tests/Portcullis.PamProxyService.Tests/Portcullis.PamProxyService.Tests.csproj" />
     <Project Path="tests/Portcullis.Phase1.BreakTests/Portcullis.Phase1.BreakTests.csproj" />
     <Project Path="tests/Portcullis.Phase2.BreakTests/Portcullis.Phase2.BreakTests.csproj" />
     <Project Path="tests/Portcullis.PolicyService.Tests/Portcullis.PolicyService.Tests.csproj" />
