@@ -24,7 +24,7 @@ public static class DependencyInjection
                 "portcullis_vault_dev"));
 
         services.AddControllers();
-        services.AddSingleton<ITenantKeyRing, InMemoryTenantKeyRing>();
+        AddKeyRing(services, configuration);
         services.AddSingleton<IEnvelopeCryptoProvider, AesGcmEnvelopeCryptoProvider>();
         services.AddSingleton<ISecretGenerator, CryptographicSecretGenerator>();
         services.AddSingleton<IRotationLockProvider, InMemoryRotationLockProvider>();
@@ -32,5 +32,24 @@ public static class DependencyInjection
         services.AddScoped<VaultRotationService>();
 
         return services;
+    }
+
+    // A database without a master key would lose every key at restart, so startup fails.
+    private static void AddKeyRing(IServiceCollection services, IConfiguration configuration)
+    {
+        string? masterKey = configuration[VaultMasterKey.SettingName];
+        if (!string.IsNullOrWhiteSpace(masterKey))
+        {
+            services.AddSingleton(VaultMasterKey.FromBase64(masterKey));
+            services.AddScoped<ITenantKeyRing, DatabaseTenantKeyRing>();
+            return;
+        }
+
+        if (MySqlSiloOptionsBuilder.BuildConnectionString(configuration, "portcullis_control") is not null)
+        {
+            throw new InvalidOperationException($"{VaultMasterKey.SettingName} is required when MySQL is configured.");
+        }
+
+        services.AddSingleton<ITenantKeyRing, InMemoryTenantKeyRing>();
     }
 }

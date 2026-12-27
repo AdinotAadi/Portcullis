@@ -16,6 +16,17 @@ namespace Portcullis.Migrator;
 /// </summary>
 public sealed class MySqlSiloMigrationExecutor(IConfiguration configuration) : ISiloMigrationExecutor
 {
+    private const string CreateTenantKeksSql = """
+        CREATE TABLE IF NOT EXISTS `tenant_keks` (
+            `Version` int NOT NULL,
+            `WrappedKey` varbinary(32) NOT NULL,
+            `Nonce` varbinary(12) NOT NULL,
+            `Tag` varbinary(16) NOT NULL,
+            `CreatedAtUtc` datetime(6) NOT NULL,
+            PRIMARY KEY (`Version`)
+        );
+        """;
+
     public async Task MigrateControlPlaneAsync(CancellationToken ct)
     {
         await EnsureDatabaseExistsAsync("portcullis_control", ct);
@@ -59,6 +70,8 @@ public sealed class MySqlSiloMigrationExecutor(IConfiguration configuration) : I
                 MySqlSiloOptionsBuilder.TryUseMySql(b, configuration, silo.DatabaseName);
                 await using var db = new VaultDbContext(b.Options);
                 await db.Database.EnsureCreatedAsync(ct);
+                // EnsureCreated adds no table to a database that already has tables.
+                await db.Database.ExecuteSqlRawAsync(CreateTenantKeksSql, ct);
                 break;
             }
             case PortcullisService.Pam:
