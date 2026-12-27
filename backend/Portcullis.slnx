@@ -10,5 +10,6 @@
     <Project Path="tests/Portcullis.AuditService.Tests/Portcullis.AuditService.Tests.csproj" />
     <Project Path="tests/Portcullis.ControlPlane.Tests/Portcullis.ControlPlane.Tests.csproj" />
     <Project Path="tests/Portcullis.IdentityService.Tests/Portcullis.IdentityService.Tests.csproj" />
+    <Project Path="tests/Portcullis.Phase1.BreakTests/Portcullis.Phase1.BreakTests.csproj" />
   </Folder>
 </Solution>
