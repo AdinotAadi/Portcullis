@@ -11,6 +11,8 @@ public sealed class IdentityDbContext(DbContextOptions<IdentityDbContext> option
     public DbSet<UserEntity> Users => Set<UserEntity>();
     public DbSet<TotpCredentialEntity> TotpCredentials => Set<TotpCredentialEntity>();
     public DbSet<WebAuthnCredentialEntity> WebAuthnCredentials => Set<WebAuthnCredentialEntity>();
+    public DbSet<NonHumanIdentityEntity> NonHumanIdentities => Set<NonHumanIdentityEntity>();
+    public DbSet<DelegationGrantEntity> DelegationGrants => Set<DelegationGrantEntity>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {

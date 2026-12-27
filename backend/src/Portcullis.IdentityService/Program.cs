@@ -14,6 +14,7 @@ builder.Services.AddDbContext<IdentityDbContext>(options =>
 builder.Services.AddAuthorization();
 builder.Services.AddPortcullisOpenIddict(builder.Environment);
 builder.Services.AddScoped<OidcClientService>();
+builder.Services.AddScoped<WorkloadIdentityService>();
 
 var app = builder.Build();
 
