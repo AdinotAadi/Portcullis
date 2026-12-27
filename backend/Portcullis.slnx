@@ -1,11 +1,13 @@
 <Solution>
   <Folder Name="/src/">
+    <Project Path="src/Portcullis.AuditService/Portcullis.AuditService.csproj" />
     <Project Path="src/Portcullis.ControlPlane/Portcullis.ControlPlane.csproj" />
     <Project Path="src/Portcullis.IdentityService/Portcullis.IdentityService.csproj" />
     <Project Path="src/Portcullis.Migrator/Portcullis.Migrator.csproj" />
     <Project Path="src/Portcullis.Shared/Portcullis.Shared.csproj" />
   </Folder>
   <Folder Name="/tests/">
+    <Project Path="tests/Portcullis.AuditService.Tests/Portcullis.AuditService.Tests.csproj" />
     <Project Path="tests/Portcullis.ControlPlane.Tests/Portcullis.ControlPlane.Tests.csproj" />
     <Project Path="tests/Portcullis.IdentityService.Tests/Portcullis.IdentityService.Tests.csproj" />
   </Folder>
