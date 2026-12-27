@@ -6,6 +6,7 @@
     <Project Path="src/Portcullis.Migrator/Portcullis.Migrator.csproj" />
     <Project Path="src/Portcullis.PolicyService/Portcullis.PolicyService.csproj" />
     <Project Path="src/Portcullis.Shared/Portcullis.Shared.csproj" />
+    <Project Path="src/Portcullis.VaultService/Portcullis.VaultService.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/Portcullis.AuditService.Tests/Portcullis.AuditService.Tests.csproj" />
@@ -14,5 +15,6 @@
     <Project Path="tests/Portcullis.Phase1.BreakTests/Portcullis.Phase1.BreakTests.csproj" />
     <Project Path="tests/Portcullis.Phase2.BreakTests/Portcullis.Phase2.BreakTests.csproj" />
     <Project Path="tests/Portcullis.PolicyService.Tests/Portcullis.PolicyService.Tests.csproj" />
+    <Project Path="tests/Portcullis.VaultService.Tests/Portcullis.VaultService.Tests.csproj" />
   </Folder>
 </Solution>
